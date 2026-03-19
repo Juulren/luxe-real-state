@@ -13,7 +13,7 @@
 - [x] Task: Shadcn/UI Initialization & Theming (a8e2073)
     - [ ] Action: Initialize Shadcn/UI (`npx shadcn@latest init`)
     - [ ] Action: Configure components to match the visual style in `screen.png` (typography, borders, primary colors)
-- [ ] Task: Mock Data Generation (25 Properties)
+- [x] Task: Mock Data Generation (25 Properties) (486a337)
     - [ ] Action: Create mock data with at least 25 entries.
     - [ ] Requirement: Each property MUST have an `images` array (string[]), where the first image is the cover.
     - [ ] Requirement: Include diverse statuses (For Sale, For Rent, Exclusive, New Arrival).
