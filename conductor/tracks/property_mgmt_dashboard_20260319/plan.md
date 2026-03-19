@@ -6,7 +6,7 @@
 
 ---
 
-## Phase 1: Foundation & Setup
+## Phase 1: Foundation & Setup [checkpoint: 0a709b9]
 - [x] Task: Project Structure & Routing Setup (67093dc)
     - [ ] Write Tests: Define basic routing tests for `/dashboard`
     - [ ] Implement: Create the dashboard page route and basic layout shell
@@ -17,7 +17,7 @@
     - [ ] Action: Create mock data with at least 25 entries.
     - [ ] Requirement: Each property MUST have an `images` array (string[]), where the first image is the cover.
     - [ ] Requirement: Include diverse statuses (For Sale, For Rent, Exclusive, New Arrival).
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Setup' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Setup' (Protocol in workflow.md) (0a709b9)
 
 ## Phase 2: Core Dashboard UI
 - [ ] Task: Sidebar & Header Navigation
