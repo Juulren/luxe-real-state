@@ -10,7 +10,7 @@
 - [x] Task: Project Structure & Routing Setup (67093dc)
     - [ ] Write Tests: Define basic routing tests for `/dashboard`
     - [ ] Implement: Create the dashboard page route and basic layout shell
-- [~] Task: Shadcn/UI Initialization & Theming
+- [x] Task: Shadcn/UI Initialization & Theming (a8e2073)
     - [ ] Action: Initialize Shadcn/UI (`npx shadcn@latest init`)
     - [ ] Action: Configure components to match the visual style in `screen.png` (typography, borders, primary colors)
 - [ ] Task: Mock Data Generation (25 Properties)
