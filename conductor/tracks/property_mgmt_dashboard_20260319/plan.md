@@ -7,46 +7,46 @@
 ---
 
 ## Phase 1: Foundation & Setup
-- [ ] Task: Project Structure & Routing Setup
+- [x] Task: Project Structure & Routing Setup (67093dc)
     - [ ] Write Tests: Define basic routing tests for `/dashboard`
-    - [ ] Implement: Create the dashboard page route and basic layout
-- [ ] Task: Mock Data Integration
-    - [ ] Write Tests: Define tests for data fetching/mocking logic
-    - [ ] Implement: Create mock data structures for listings and inquiries
+    - [ ] Implement: Create the dashboard page route and basic layout shell
+- [ ] Task: Shadcn/UI Initialization & Theming
+    - [ ] Action: Initialize Shadcn/UI (`npx shadcn@latest init`)
+    - [ ] Action: Configure components to match the visual style in `screen.png` (typography, borders, primary colors)
+- [ ] Task: Mock Data Generation (25 Properties)
+    - [ ] Action: Create mock data with at least 25 entries.
+    - [ ] Requirement: Each property MUST have an `images` array (string[]), where the first image is the cover.
+    - [ ] Requirement: Include diverse statuses (For Sale, For Rent, Exclusive, New Arrival).
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Setup' (Protocol in workflow.md)
 
 ## Phase 2: Core Dashboard UI
-- [ ] Task: Dashboard Shell Component
-    - [ ] Write Tests: Define unit tests for the dashboard shell (header, sidebar/nav)
-    - [ ] Implement: Create the main dashboard container with responsive layout
-- [ ] Task: Summary Cards (Stats)
-    - [ ] Write Tests: Define tests for stat cards (active listings, new inquiries, etc.)
-    - [ ] Implement: Create components for high-level statistics
+- [ ] Task: Sidebar & Header Navigation
+    - [ ] Action: Implement using Shadcn/UI `Sheet`, `NavigationMenu`, and `Button` components.
+    - [ ] Action: Ensure responsiveness and consistent layout with the main site header.
+- [ ] Task: Summary Stats Cards
+    - [ ] Implement: Create stats cards (Total Listings, Active Inquiries, Total Value) using Shadcn `Card` and `Badge`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Dashboard UI' (Protocol in workflow.md)
 
-## Phase 3: Active Listings Component
-- [ ] Task: Listings Table/List Component
-    - [ ] Write Tests: Define tests for the listings display (sorting, filtering)
-    - [ ] Implement: Create the active listings section with property cards/table rows
-- [ ] Task: Listing Action Buttons
-    - [ ] Write Tests: Define tests for "Add New" and "Edit" navigation/triggers
-    - [ ] Implement: Add action buttons to the listings component
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Active Listings Component' (Protocol in workflow.md)
+## Phase 3: Property Listing Management
+- [ ] Task: Listings Grid & Pagination
+    - [ ] Action: Create a responsive grid displaying property cards (reusing card style from `screen.png`).
+    - [ ] Requirement: Render the first image from the `images` array as the cover.
+    - [ ] Action: Use Shadcn `Pagination` or `ScrollArea` for the 25+ entries.
+- [ ] Task: Property Forms & Actions
+    - [ ] Action: Implement "Add" and "Edit" triggers using Shadcn `Dialog` or `Sheet`.
+    - [ ] Action: Add filters for property type (House, Villa, etc.) as seen in the filters section of `screen.png`.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Property Listing Management' (Protocol in workflow.md)
 
-## Phase 4: Inquiry Overview Component
-- [ ] Task: Inquiry List Component
-    - [ ] Write Tests: Define tests for displaying lead inquiries
-    - [ ] Implement: Create the recent inquiries section with contact info and property links
-- [ ] Task: Inquiry Status Management
-    - [ ] Write Tests: Define tests for marking inquiries as read/replied (mocked)
-    - [ ] Implement: Add basic status indicators to inquiries
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Overview Component' (Protocol in workflow.md)
+## Phase 4: Inquiry Management
+- [ ] Task: Recent Inquiries List
+    - [ ] Action: Create a list view using Shadcn `Table` or `Card` to display messages.
+    - [ ] Action: Include status indicators (New, Responded) and links to the relevant property.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Management' (Protocol in workflow.md)
 
-## Phase 5: Navigation & Final Integration
-- [ ] Task: Global Navigation Integration
-    - [ ] Write Tests: Define tests for navigating to the dashboard from the home page
-    - [ ] Implement: Add dashboard link to the main site navigation
-- [ ] Task: Final Polish & Responsive Check
-    - [ ] Write Tests: Define snapshot or visual regression tests (if applicable)
-    - [ ] Implement: Fine-tune spacing, colors, and mobile responsiveness
-- [ ] Task: Conductor - User Manual Verification 'Phase 5: Navigation & Final Integration' (Protocol in workflow.md)
+## Phase 5: Polish & Final Integration
+- [ ] Task: Global Navigation & Interactivity
+    - [ ] Action: Link the dashboard from the user profile dropdown.
+    - [ ] Action: Add loading states using Shadcn `Skeleton`.
+- [ ] Task: Final Responsive Audit
+    - [ ] Action: Verify mobile and desktop layouts for all dashboard sections.
+- [ ] Task: Conductor - User Manual Verification 'Phase 5: Polish & Final Integration' (Protocol in workflow.md)
