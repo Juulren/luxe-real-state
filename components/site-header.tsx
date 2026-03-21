@@ -1,0 +1,31 @@
+import Link from 'next/link'
+import { UserNav } from './user-nav'
+import { Bell, Search } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex h-16 items-center px-8">
+        <Link href="/" className="flex items-center gap-2 font-bold text-xl mr-10">
+          <span>LuxeEstate</span>
+        </Link>
+        <nav className="flex items-center gap-8 text-sm font-medium">
+          <Link href="/buy" className="text-primary border-b-2 border-primary py-5">Buy</Link>
+          <Link href="/rent" className="text-muted-foreground hover:text-foreground py-5 transition-colors">Rent</Link>
+          <Link href="/sell" className="text-muted-foreground hover:text-foreground py-5 transition-colors">Sell</Link>
+          <Link href="/saved" className="text-muted-foreground hover:text-foreground py-5 transition-colors">Saved Homes</Link>
+        </nav>
+        <div className="ml-auto flex items-center gap-4">
+          <Button variant="ghost" size="icon" aria-label="search">
+            <Search className="h-5 w-5 text-muted-foreground" />
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="notifications">
+            <Bell className="h-5 w-5 text-muted-foreground" />
+          </Button>
+          <UserNav />
+        </div>
+      </div>
+    </header>
+  )
+}
