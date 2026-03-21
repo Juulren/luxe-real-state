@@ -24,9 +24,9 @@ function SidebarItem({ href, icon: Icon, label, isActive }: SidebarItemProps) {
   )
 }
 
-export function DashboardSidebar() {
+export function DashboardSidebar({ className }: { className?: string }) {
   return (
-    <nav aria-label="sidebar" className="flex h-full w-64 flex-col border-r bg-card">
+    <nav aria-label="sidebar" className={cn("flex h-full w-64 flex-col border-r bg-card", className)}>
       <div className="flex h-16 items-center px-6">
         <Link href="/" className="flex items-center gap-2 font-bold text-xl">
           <span>LuxeEstate</span>

@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 export function DashboardHeader() {
   return (
-    <header className="flex h-16 items-center justify-between border-b px-8 bg-card">
+    <div className="flex h-16 w-full items-center justify-between px-4 md:px-8">
       <div className="relative w-full max-w-md">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
         <Input
@@ -31,6 +31,6 @@ export function DashboardHeader() {
           </Avatar>
         </div>
       </div>
-    </header>
+    </div>
   )
 }
