@@ -38,7 +38,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Property Listing Management' (Protocol in workflow.md) (9822312)
 
 ## Phase 4: Inquiry Management
-- [ ] Task: Recent Inquiries List
+- [x] Task: Recent Inquiries List (b27fe6d)
     - [ ] Action: Create a list view using Shadcn `Table` or `Card` to display messages.
     - [ ] Action: Include status indicators (New, Responded) and links to the relevant property.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Management' (Protocol in workflow.md)
