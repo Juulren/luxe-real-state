@@ -19,13 +19,13 @@
     - [ ] Requirement: Include diverse statuses (For Sale, For Rent, Exclusive, New Arrival).
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Setup' (Protocol in workflow.md) (0a709b9)
 
-## Phase 2: Core Dashboard UI
+## Phase 2: Core Dashboard UI [checkpoint: a67ed0b]
 - [x] Task: Sidebar & Header Navigation (7ae1204)
     - [ ] Action: Implement using Shadcn/UI `Sheet`, `NavigationMenu`, and `Button` components.
     - [ ] Action: Ensure responsiveness and consistent layout with the main site header.
 - [x] Task: Summary Stats Cards (635f8d0)
     - [ ] Implement: Create stats cards (Total Listings, Active Inquiries, Total Value) using Shadcn `Card` and `Badge`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Dashboard UI' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Core Dashboard UI' (Protocol in workflow.md) (a67ed0b)
 
 ## Phase 3: Property Listing Management
 - [ ] Task: Listings Grid & Pagination
