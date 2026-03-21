@@ -44,7 +44,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Management' (Protocol in workflow.md) (7f40899)
 
 ## Phase 5: Polish & Final Integration
-- [ ] Task: Global Navigation & Interactivity
+- [x] Task: Global Navigation & Interactivity (0bf32e4)
     - [ ] Action: Link the dashboard from the user profile dropdown.
     - [ ] Action: Add loading states using Shadcn `Skeleton`.
 - [ ] Task: Final Responsive Audit
