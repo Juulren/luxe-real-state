@@ -23,7 +23,7 @@
 - [x] Task: Sidebar & Header Navigation (7ae1204)
     - [ ] Action: Implement using Shadcn/UI `Sheet`, `NavigationMenu`, and `Button` components.
     - [ ] Action: Ensure responsiveness and consistent layout with the main site header.
-- [ ] Task: Summary Stats Cards
+- [x] Task: Summary Stats Cards (635f8d0)
     - [ ] Implement: Create stats cards (Total Listings, Active Inquiries, Total Value) using Shadcn `Card` and `Badge`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Dashboard UI' (Protocol in workflow.md)
 
