@@ -27,7 +27,7 @@
     - [ ] Implement: Create stats cards (Total Listings, Active Inquiries, Total Value) using Shadcn `Card` and `Badge`.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Core Dashboard UI' (Protocol in workflow.md) (a67ed0b)
 
-## Phase 3: Property Listing Management
+## Phase 3: Property Listing Management [checkpoint: 9822312]
 - [x] Task: Listings Grid & Pagination (a8d0b06)
     - [ ] Action: Create a responsive grid displaying property cards (reusing card style from `screen.png`).
     - [ ] Requirement: Render the first image from the `images` array as the cover.
@@ -35,7 +35,7 @@
 - [x] Task: Property Forms & Actions (a8d0b06)
     - [ ] Action: Implement "Add" and "Edit" triggers using Shadcn `Dialog` or `Sheet`.
     - [ ] Action: Add filters for property type (House, Villa, etc.) as seen in the filters section of `screen.png`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Property Listing Management' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Property Listing Management' (Protocol in workflow.md) (9822312)
 
 ## Phase 4: Inquiry Management
 - [ ] Task: Recent Inquiries List
