@@ -7,6 +7,7 @@ import { SummaryStats } from '@/components/summary-stats'
 import { PropertyGrid } from '@/components/property-grid'
 import { PropertyFilters } from '@/components/property-filters'
 import { PropertyForm } from '@/components/property-form'
+import { InquiryList } from '@/components/inquiry-list'
 import {
   Dialog,
   DialogContent,
@@ -15,7 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { mockProperties } from '@/lib/mock-data'
+import { mockProperties, mockInquiries } from '@/lib/mock-data'
 
 export default function DashboardPage() {
   const [selectedType, setSelectedType] = useState('All')
@@ -58,14 +59,25 @@ export default function DashboardPage() {
 
       <SummaryStats />
 
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-foreground">Active Listings</h2>
+      <div className="grid gap-10 lg:grid-cols-1">
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold text-foreground font-heading">Active Listings</h2>
+          </div>
+          
+          <PropertyFilters selectedType={selectedType} onTypeChange={setSelectedType} />
+          
+          <PropertyGrid properties={filteredProperties} />
         </div>
-        
-        <PropertyFilters selectedType={selectedType} onTypeChange={setSelectedType} />
-        
-        <PropertyGrid properties={filteredProperties} />
+
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold text-foreground font-heading">Recent Inquiries</h2>
+            <Button variant="link" className="text-primary font-semibold">View all inquiries</Button>
+          </div>
+          
+          <InquiryList inquiries={mockInquiries} properties={mockProperties} />
+        </div>
       </div>
     </div>
   )
