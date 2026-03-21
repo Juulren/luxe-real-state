@@ -37,11 +37,11 @@
     - [ ] Action: Add filters for property type (House, Villa, etc.) as seen in the filters section of `screen.png`.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Property Listing Management' (Protocol in workflow.md) (9822312)
 
-## Phase 4: Inquiry Management
+## Phase 4: Inquiry Management [checkpoint: 7f40899]
 - [x] Task: Recent Inquiries List (b27fe6d)
     - [ ] Action: Create a list view using Shadcn `Table` or `Card` to display messages.
     - [ ] Action: Include status indicators (New, Responded) and links to the relevant property.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Management' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Management' (Protocol in workflow.md) (7f40899)
 
 ## Phase 5: Polish & Final Integration
 - [ ] Task: Global Navigation & Interactivity
