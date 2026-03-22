@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Implement Property Management Dashboard for Real Estate Agents**
+- [x] **Track: Implement Property Management Dashboard for Real Estate Agents**
   *Link: [./tracks/property_mgmt_dashboard_20260319/](./tracks/property_mgmt_dashboard_20260319/)*
