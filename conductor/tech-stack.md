@@ -6,6 +6,9 @@
 ## Frontend Library
 - **React 19:** The UI is built using React 19, enabling efficient and declarative component-based development.
 
+## UI Component Library
+- **Shadcn/UI:** A collection of re-usable components built with Radix UI and Tailwind CSS, used to build a consistent and accessible interface.
+
 ## Programming Language
 - **TypeScript:** Strong typing and modern language features are used throughout the codebase for improved developer experience and code quality.
 
