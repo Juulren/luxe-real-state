@@ -43,10 +43,10 @@
     - [ ] Action: Include status indicators (New, Responded) and links to the relevant property.
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Inquiry Management' (Protocol in workflow.md) (7f40899)
 
-## Phase 5: Polish & Final Integration
+## Phase 5: Polish & Final Integration [checkpoint: 39fd117]
 - [x] Task: Global Navigation & Interactivity (0bf32e4)
-    - [ ] Action: Link the dashboard from the user profile dropdown.
-    - [ ] Action: Add loading states using Shadcn `Skeleton`.
+    - [x] Action: Link the dashboard from the user profile dropdown.
+    - [x] Action: Add loading states using Shadcn `Skeleton`.
 - [x] Task: Final Responsive Audit (0486d38)
-    - [ ] Action: Verify mobile and desktop layouts for all dashboard sections.
-- [ ] Task: Conductor - User Manual Verification 'Phase 5: Polish & Final Integration' (Protocol in workflow.md)
+    - [x] Action: Verify mobile and desktop layouts for all dashboard sections.
+- [x] Task: Conductor - User Manual Verification 'Phase 5: Polish & Final Integration' (Protocol in workflow.md) (39fd117)
