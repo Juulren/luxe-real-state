@@ -15,13 +15,11 @@ import { LayoutDashboard, LogOut, User, Settings } from 'lucide-react'
 export function UserNav() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <Avatar className="h-8 w-8">
-            <AvatarImage src="/avatars/alex.jpg" alt="Alex Rivera" />
-            <AvatarFallback className="bg-primary/10 text-primary font-medium">AR</AvatarFallback>
-          </Avatar>
-        </Button>
+      <DropdownMenuTrigger className="relative h-8 w-8 rounded-full outline-none hover:opacity-80 transition-opacity">
+        <Avatar className="h-8 w-8">
+          <AvatarImage src="/avatars/alex.jpg" alt="Alex Rivera" />
+          <AvatarFallback className="bg-primary/10 text-primary font-medium">AR</AvatarFallback>
+        </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
