@@ -1,7 +1,7 @@
 # Implementation Plan: Add/Edit Property Form
 
 ## Phase 1: Foundations & Scaffolding
-- [ ] Task: Create new page and layout for property form.
+- [x] Task: Create new page and layout for property form. (bcc6a8e)
     - [ ] Setup `app/dashboard/properties/add/page.tsx` and `app/dashboard/properties/add/layout.tsx`.
     - [ ] Define the overall page structure with the sticky header and mobile navigation.
     - [ ] **TDD:** Write tests to verify the page renders with the correct header and sections.
