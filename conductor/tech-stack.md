@@ -15,6 +15,11 @@
 ## Styling & Layout
 - **Tailwind CSS (v4):** Modern utility-first CSS framework for rapid and consistent styling, utilizing the latest v4 features.
 
+## Backend & Database
+- **Supabase:** An open-source Firebase alternative, providing a PostgreSQL database, authentication, and instant API generation.
+- **PostgreSQL:** The primary relational database used for storing application data, with PostGIS extension for geographic features.
+- **Supabase CLI:** Managed database migrations and local development environment.
+
 ## Tooling & Quality
 - **ESLint (v9):** Static analysis for code quality and consistency, following project-specific rules.
 - **npm:** Package management for project dependencies.

@@ -21,12 +21,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
     <Card className="overflow-hidden border-none shadow-sm transition-all hover:shadow-md bg-card">
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         {/* Cover Image - Using the first image in the array */}
-        <div className="absolute inset-0 bg-muted flex items-center justify-center">
-           {/* Placeholder for real images since they don't exist in public/ yet */}
-          <div className="text-muted-foreground text-xs text-center p-4">
-            [Image: {property.images[0]}]
-          </div>
-          {/* Real Image Tag (will show broken if file doesn't exist) */}
+        <div className="absolute inset-0 bg-muted">
           <Image
             src={property.images[0]}
             alt={property.title}

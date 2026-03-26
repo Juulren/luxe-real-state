@@ -1,4 +1,4 @@
-# Track setup_supabase_config_20260324 Context
+# Track setup_supabase_configuration_20260325 Context
 
 - [Specification](./spec.md)
 - [Implementation Plan](./plan.md)

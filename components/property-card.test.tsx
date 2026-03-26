@@ -15,7 +15,7 @@ describe('PropertyCard', () => {
   it('renders the cover image', () => {
     render(<PropertyCard property={property} />)
     const img = screen.getByRole('img')
-    expect(img).toHaveAttribute('src', expect.stringContaining('glass-pavilion-1.jpg'))
+    expect(img).toHaveAttribute('src', expect.stringContaining('unsplash.com'))
   })
 
   it('renders badges correctly', () => {

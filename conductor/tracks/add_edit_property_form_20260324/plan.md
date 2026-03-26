@@ -5,7 +5,7 @@
     - [ ] Setup `app/dashboard/properties/add/page.tsx` and `app/dashboard/properties/add/layout.tsx`.
     - [ ] Define the overall page structure with the sticky header and mobile navigation.
     - [ ] **TDD:** Write tests to verify the page renders with the correct header and sections.
-- [ ] Task: Implement Base UI Components (shadcn/ui).
+- [~] Task: Implement Base UI Components (shadcn/ui).
     - [ ] Install/Ensure necessary shadcn components are available (Input, Select, Textarea, Checkbox, Button, Card, Label).
     - [ ] Create specialized sub-components for the form sections (e.g., `BasicInfoSection`, `DescriptionSection`, etc.).
     - [ ] **TDD:** Verify base components render correctly with expected props.
