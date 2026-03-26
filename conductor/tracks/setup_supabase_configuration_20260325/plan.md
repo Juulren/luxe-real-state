@@ -9,7 +9,7 @@
 
 ## Phase 2: Database Schema Implementation
 
-- [~] Task: Create a new migration file for the initial schema.
+- [x] Task: Create a new migration file for the initial schema. c45d3c8
 - [ ] Task: Write Failing Tests (Red Phase)
     - [ ] Write a test that fails because the `properties` table does not exist.
 - [ ] Task: Implement to Pass Tests (Green Phase)
