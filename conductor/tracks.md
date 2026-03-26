@@ -9,10 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Setup Supabase Configuration**
-*Link: [./tracks/setup_supabase_config_20260324/](./tracks/setup_supabase_config_20260324/)*
-
----
-
-- [~] **Track: setup supabase configuration**
+- [x] **Track: setup supabase configuration**
 *Link: [./tracks/setup_supabase_configuration_20260325/](./tracks/setup_supabase_configuration_20260325/)*
