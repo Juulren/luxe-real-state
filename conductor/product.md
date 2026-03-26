@@ -14,7 +14,7 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 - **Modern User Experience:** Leverage Next.js 16 and React 19 to deliver a fast, responsive, and visually appealing interface.
 
 ## Key Features
-- **Property Listings Management:** Dynamic forms for adding and editing property details, including high-quality image uploads and rich descriptions.
+- **Property Listings Management:** Dynamic forms for adding and editing property details, including high-quality image uploads, geolocalized positions (PostGIS), and rich descriptions with amenities.
 - **Agent Dashboard:** A comprehensive overview of active listings, lead inquiries, and performance metrics.
 - **Search & Filter (Internal):** Tools for agents to quickly locate and update their own property records.
 
