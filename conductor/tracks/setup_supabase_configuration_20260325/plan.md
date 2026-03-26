@@ -2,7 +2,7 @@
 
 ## Phase 1: Supabase Project Setup
 
-- [~] Task: Initialize Supabase project locally.
+- [x] Task: Initialize Supabase project locally. 3a3c203
 - [ ] Task: Link the local project to the remote Supabase project using credentials from `.env.local`.
 - [ ] Task: Verify the connection by running `supabase status`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Supabase Project Setup' (Protocol in workflow.md)
