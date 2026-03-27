@@ -2,29 +2,32 @@
 
 ## Phase 1: Foundations & Scaffolding
 - [x] Task: Create new page and layout for property form. (bcc6a8e)
-    - [ ] Setup `app/dashboard/properties/add/page.tsx` and `app/dashboard/properties/add/layout.tsx`.
-    - [ ] Define the overall page structure with the sticky header and mobile navigation.
-    - [ ] **TDD:** Write tests to verify the page renders with the correct header and sections.
-- [~] Task: Implement Base UI Components (shadcn/ui).
-    - [ ] Install/Ensure necessary shadcn components are available (Input, Select, Textarea, Checkbox, Button, Card, Label).
-    - [ ] Create specialized sub-components for the form sections (e.g., `BasicInfoSection`, `DescriptionSection`, etc.).
-    - [ ] **TDD:** Verify base components render correctly with expected props.
+    - [x] Setup `app/dashboard/properties/add/page.tsx` and `app/dashboard/properties/add/layout.tsx`.
+    - [x] Define the overall page structure with the sticky header and mobile navigation.
+    - [x] **TDD:** Write tests to verify the page renders with the correct header and sections.
+- [x] Task: Implement Base UI Components (shadcn/ui).
+    - [x] Install/Ensure necessary shadcn components are available (Input, Select, Textarea, Checkbox, Button, Card, Label).
+    - [x] Create specialized sub-components for the form sections (e.g., `BasicInfoSection`, `DescriptionSection`, etc.).
+    - [x] **TDD:** Verify base components render correctly with expected props.
 - [ ] Task: Conductor - User Manual Verification 'Foundations & Scaffolding' (Protocol in workflow.md)
 
 ## Phase 2: Core Form Sections (Basic Info, Description, Details)
-- [ ] Task: Implement Basic Information Section.
-    - [ ] Add Title, Price, Status, and Property Type inputs.
-    - [ ] **TDD:** Write tests for input state changes and formatting (e.g., price prefix).
-- [ ] Task: Implement Description Section with Rich Text.
-    - [ ] Add multi-line textarea with character counter.
-    - [ ] Add rich text formatting buttons (Bold, Italic, Bullets).
-    - [ ] **TDD:** Verify character counter updates and formatting buttons trigger expected state changes.
-- [ ] Task: Implement Details Section (Numeric & Counter controls).
-    - [ ] Add Area and Year Built inputs.
-    - [ ] Implement +/- counter controls for Bedrooms, Bathrooms, and Parking.
-    - [ ] Add Amenities checkbox list.
-    - [ ] **TDD:** Verify counter buttons increment/decrement values and checkboxes toggle state.
+- [x] Task: Implement Basic Information Section.
+    - [x] Add Title, Price, Status, and Property Type inputs.
+    - [x] **TDD:** Write tests for input state changes and formatting (e.g., price prefix).
+- [x] Task: Implement Description Section with Rich Text.
+    - [x] Add multi-line textarea with character counter.
+    - [x] Add rich text formatting buttons (Bold, Italic, Bullets).
+    - [x] **TDD:** Verify character counter updates and formatting buttons trigger expected state changes.
+- [x] Task: Implement Details Section (Numeric & Counter controls).
+    - [x] Add Area and Year Built inputs.
+    - [x] Implement +/- counter controls for Bedrooms, Bathrooms, and Parking.
+    - [x] Add Amenities checkbox list.
+    - [x] **TDD:** Verify counter buttons increment/decrement values and checkboxes toggle state.
 - [ ] Task: Conductor - User Manual Verification 'Core Form Sections' (Protocol in workflow.md)
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions (4f8b4fa)
 
 ## Phase 3: Interactive Components (Gallery & Location)
 - [ ] Task: Implement Gallery Section with Mock Upload.
