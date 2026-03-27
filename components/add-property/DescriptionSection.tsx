@@ -4,6 +4,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { FileText, Bold, Italic, List } from 'lucide-react'
 
+/**
+ * DescriptionSection component for capturing a rich text description
+ * of the property with a character counter.
+ * 
+ * @returns {React.JSX.Element} The rendered description section.
+ */
 export function DescriptionSection() {
   const [description, setDescription] = React.useState('')
   const maxChars = 2000

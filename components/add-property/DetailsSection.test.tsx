@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, act } from '@testing-library/react'
 import { DetailsSection } from './DetailsSection'
 
 describe('DetailsSection', () => {
@@ -29,9 +29,16 @@ describe('DetailsSection', () => {
     const decrementBtn = screen.getByLabelText('decrement-bedrooms')
     
     expect(bedroomValue).toHaveValue('3')
-    fireEvent.click(incrementBtn)
-    expect(bedroomValue).toHaveValue('4')
-    fireEvent.click(decrementBtn)
-    expect(bedroomValue).toHaveValue('3')
+    
+    act(() => {
+      fireEvent.click(incrementBtn)
+    })
+    expect(screen.getByLabelText('bedrooms-count')).toHaveValue('4')
+    
+    const newDecrementBtn = screen.getByLabelText('decrement-bedrooms')
+    act(() => {
+      fireEvent.click(newDecrementBtn)
+    })
+    expect(screen.getByLabelText('bedrooms-count')).toHaveValue('3')
   })
 })

@@ -4,13 +4,22 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
-import { Ruler, Minus, Plus, Bed, ShowerHead, Car } from 'lucide-react'
+import { Ruler, Minus, Plus, Bed, ShowerHead, Car, LucideIcon } from 'lucide-react'
 
+/**
+ * DetailsSection component for property details like area, year built,
+ * counters for rooms, and amenities.
+ * 
+ * @returns {React.JSX.Element} The rendered details section.
+ */
 export function DetailsSection() {
   const [bedrooms, setBedrooms] = React.useState(3)
   const [bathrooms, setBathrooms] = React.useState(2)
   const [parking, setParking] = React.useState(1)
 
+  /**
+   * Helper component for numeric counter controls.
+   */
   const CounterControl = ({ 
     label, 
     value, 
@@ -23,7 +32,7 @@ export function DetailsSection() {
     value: number, 
     onIncrement: () => void, 
     onDecrement: () => void,
-    icon: any,
+    icon: LucideIcon,
     id: string
   }) => (
     <div className="flex items-center justify-between">
@@ -88,8 +97,7 @@ export function DetailsSection() {
             label="Bedrooms" 
             value={bedrooms} 
             onIncrement={() => setBedrooms(v => v + 1)} 
-            onDecrement={() => setBedrooms(v => Math.max(0, v - 1))}
-            icon={Bed}
+          onDecrement={() => setBedrooms(v => Math.max(0, v - 1))}            icon={Bed}
             id="bedrooms"
           />
           <CounterControl 

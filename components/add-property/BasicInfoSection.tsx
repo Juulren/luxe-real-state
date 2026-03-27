@@ -5,6 +5,12 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Info } from 'lucide-react'
 
+/**
+ * BasicInfoSection component for capturing core property details
+ * like title, price, status, and type.
+ * 
+ * @returns {React.JSX.Element} The rendered basic information section.
+ */
 export function BasicInfoSection() {
   return (
     <Card className="shadow-sm border-gray-100 overflow-hidden">
