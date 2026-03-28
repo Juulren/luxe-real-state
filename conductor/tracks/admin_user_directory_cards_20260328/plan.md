@@ -1,0 +1,37 @@
+# Implementation Plan: Admin User Directory Cards
+
+## Phase 1: Foundation & Data Fetching
+- [ ] Task: Set up Supabase query for user data.
+    - [ ] Write tests for the data fetching function.
+    - [ ] Implement the Supabase query to fetch users for admins and agents.
+    - [ ] Verify data retrieval with tests.
+- [ ] Task: Create basic user card component.
+    - [ ] Write tests for the `UserCard` component (rendering basic info).
+    - [ ] Implement the `UserCard` component with placeholders for actions.
+- [ ] Task: Implement user list view container.
+    - [ ] Write tests for the `UserDirectory` container (rendering a list of cards).
+    - [ ] Implement the container that fetches and displays the list of `UserCard` components.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
+
+## Phase 2: User Actions
+- [ ] Task: Implement "View Profile" functionality.
+    - [ ] Write tests for navigating to or displaying the user profile.
+    - [ ] Implement the "View Profile" action on the `UserCard`.
+- [ ] Task: Implement "Edit User" functionality.
+    - [ ] Write tests for the "Edit User" form and submission logic.
+    - [ ] Create the "Edit User" dialog/form.
+    - [ ] Implement the logic to update user data in Supabase.
+- [ ] Task: Implement "Delete User" functionality.
+    - [ ] Write tests for the "Delete User" confirmation and deletion logic.
+    - [ ] Implement the "Delete User" action with a confirmation dialog.
+    - [ ] Implement the logic to delete/soft-delete user data in Supabase.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: User Actions' (Protocol in workflow.md)
+
+## Phase 3: Refinement & UI/UX
+- [ ] Task: Ensure responsive design for list view.
+    - [ ] Verify the list view layout on mobile and tablet devices.
+    - [ ] Adjust styling for optimal display on smaller screens.
+- [ ] Task: Add loading states and error handling.
+    - [ ] Implement skeleton loaders for the user list.
+    - [ ] Add error messages for failed data fetching or actions.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Refinement & UI/UX' (Protocol in workflow.md)
