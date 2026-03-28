@@ -5,7 +5,7 @@
     - [ ] Write tests for the data fetching function.
     - [ ] Implement the Supabase query to fetch users for admins and agents.
     - [ ] Verify data retrieval with tests.
-- [ ] Task: Create basic user card component.
+- [x] Task: Create basic user card component. f3beb95
     - [ ] Write tests for the `UserCard` component (rendering basic info).
     - [ ] Implement the `UserCard` component with placeholders for actions.
 - [ ] Task: Implement user list view container.
