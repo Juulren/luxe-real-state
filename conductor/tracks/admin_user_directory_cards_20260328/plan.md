@@ -1,7 +1,7 @@
 # Implementation Plan: Admin User Directory Cards
 
 ## Phase 1: Foundation & Data Fetching
-- [ ] Task: Set up Supabase query for user data.
+- [x] Task: Set up Supabase query for user data. 8c7daa3
     - [ ] Write tests for the data fetching function.
     - [ ] Implement the Supabase query to fetch users for admins and agents.
     - [ ] Verify data retrieval with tests.
