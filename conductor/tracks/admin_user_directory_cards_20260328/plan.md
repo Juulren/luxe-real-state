@@ -14,7 +14,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
 
 ## Phase 2: User Actions
-- [ ] Task: Implement "View Profile" functionality.
+- [x] Task: Implement "View Profile" functionality. 2b432bf
     - [ ] Write tests for navigating to or displaying the user profile.
     - [ ] Implement the "View Profile" action on the `UserCard`.
 - [ ] Task: Implement "Edit User" functionality.
