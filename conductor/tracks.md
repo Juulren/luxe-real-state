@@ -9,7 +9,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Personal list screen per user who can "favorite" the places they like**
+- [x] **Track: Personal list screen per user who can "favorite" the places they like**
 *Link: [./tracks/favorites_list_screen_20260328/](./tracks/favorites_list_screen_20260328/)*
 
 ---
