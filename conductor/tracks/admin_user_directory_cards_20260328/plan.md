@@ -1,17 +1,17 @@
 # Implementation Plan: Admin User Directory Cards
 
-## Phase 1: Foundation & Data Fetching
+## Phase 1: Foundation & Data Fetching [checkpoint: 4c69a61]
 - [x] Task: Set up Supabase query for user data. 8c7daa3
-    - [ ] Write tests for the data fetching function.
-    - [ ] Implement the Supabase query to fetch users for admins and agents.
-    - [ ] Verify data retrieval with tests.
+    - [x] Write tests for the data fetching function.
+    - [x] Implement the Supabase query to fetch users for admins and agents.
+    - [x] Verify data retrieval with tests.
 - [x] Task: Create basic user card component. f3beb95
-    - [ ] Write tests for the `UserCard` component (rendering basic info).
-    - [ ] Implement the `UserCard` component with placeholders for actions.
+    - [x] Write tests for the `UserCard` component (rendering basic info).
+    - [x] Implement the `UserCard` component with placeholders for actions.
 - [x] Task: Implement user list view container. e61cea4
-    - [ ] Write tests for the `UserDirectory` container (rendering a list of cards).
-    - [ ] Implement the container that fetches and displays the list of `UserCard` components.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
+    - [x] Write tests for the `UserDirectory` container (rendering a list of cards).
+    - [x] Implement the container that fetches and displays the list of `UserCard` components.
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
 
 ## Phase 2: User Actions
 - [ ] Task: Implement "View Profile" functionality.
