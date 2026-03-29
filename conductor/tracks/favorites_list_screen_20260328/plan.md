@@ -1,11 +1,11 @@
 # Implementation Plan: Favorites List Screen
 
-## Phase 1: Database Schema & Migration
-- [ ] Task: Create Supabase migration for `user_favorites` table.
-    - [ ] Write SQL migration to create `user_favorites` (id, user_id, property_id, created_at).
-    - [ ] Enable Row Level Security (RLS) policies for user ownership.
-- [ ] Task: Apply migration and verify table structure.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Database Schema & Migration' (Protocol in workflow.md)
+## Phase 1: Database Schema & Migration [checkpoint: c65af30]
+- [x] Task: Create Supabase migration for `user_favorites` table.
+    - [x] Write SQL migration to create `user_favorites` (id, user_id, property_id, created_at).
+    - [x] Enable Row Level Security (RLS) policies for user ownership.
+- [x] Task: Apply migration and verify table structure.
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Database Schema & Migration' (Protocol in workflow.md)
 
 ## Phase 2: Data Access Layer
 - [ ] Task: Implement `fetchFavorites` function in `lib/user-actions.ts`.
