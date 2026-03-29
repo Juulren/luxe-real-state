@@ -13,19 +13,19 @@
     - [x] Implement the container that fetches and displays the list of `UserCard` components.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
 
-## Phase 2: User Actions
+## Phase 2: User Actions [checkpoint: 394479a]
 - [x] Task: Implement "View Profile" functionality. 2b432bf
-    - [ ] Write tests for navigating to or displaying the user profile.
-    - [ ] Implement the "View Profile" action on the `UserCard`.
+    - [x] Write tests for navigating to or displaying the user profile.
+    - [x] Implement the "View Profile" action on the `UserCard`.
 - [x] Task: Implement "Edit User" functionality. 76ee3cf
-    - [ ] Write tests for the "Edit User" form and submission logic.
-    - [ ] Create the "Edit User" dialog/form.
-    - [ ] Implement the logic to update user data in Supabase.
+    - [x] Write tests for the "Edit User" form and submission logic.
+    - [x] Create the "Edit User" dialog/form.
+    - [x] Implement the logic to update user data in Supabase.
 - [x] Task: Implement "Delete User" functionality. 0fcfe3c
-    - [ ] Write tests for the "Delete User" confirmation and deletion logic.
-    - [ ] Implement the "Delete User" action with a confirmation dialog.
-    - [ ] Implement the logic to delete/soft-delete user data in Supabase.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: User Actions' (Protocol in workflow.md)
+    - [x] Write tests for the "Delete User" confirmation and deletion logic.
+    - [x] Implement the "Delete User" action with a confirmation dialog.
+    - [x] Implement the logic to delete/soft-delete user data in Supabase.
+- [x] Task: Conductor - User Manual Verification 'Phase 2: User Actions' (Protocol in workflow.md)
 
 ## Phase 3: Refinement & UI/UX
 - [ ] Task: Ensure responsive design for list view.
