@@ -28,8 +28,9 @@
 
 
 
-## Phase 4: Refinement & Navigation
+## Phase 4: Refinement & Navigation [checkpoint: 31d0562]
 - [x] Task: Integrate Favorites link into the dashboard sidebar/navigation. c3d4063
     - [x] Update `DashboardSidebar` to include the Favorites link.
 - [x] Task: Verify end-to-end flow and mobile responsiveness. c3d4063
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Navigation' (Protocol in workflow.md)
+
