@@ -6,9 +6,12 @@ import { Eye, Edit, Trash2 } from "lucide-react"
 
 interface UserCardProps {
   user: User
+  onViewProfile?: (userId: string) => void
+  onEditUser?: (userId: string) => void
+  onDeleteUser?: (userId: string) => void
 }
 
-export function UserCard({ user }: UserCardProps) {
+export function UserCard({ user, onViewProfile, onEditUser, onDeleteUser }: UserCardProps) {
   const getInitials = (name: string) => {
     return name
       .split(" ")
@@ -49,13 +52,31 @@ export function UserCard({ user }: UserCardProps) {
       </div>
 
       <div className="flex items-center gap-1">
-        <Button variant="ghost" size="icon" aria-label="View Profile" className="h-9 w-9">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          aria-label="View Profile" 
+          className="h-9 w-9"
+          onClick={() => onViewProfile?.(user.id)}
+        >
           <Eye className="h-4.5 w-4.5 text-slate-500" />
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Edit User" className="h-9 w-9">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          aria-label="Edit User" 
+          className="h-9 w-9"
+          onClick={() => onEditUser?.(user.id)}
+        >
           <Edit className="h-4.5 w-4.5 text-slate-500" />
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Delete User" className="h-9 w-9 hover:bg-red-50 hover:text-red-600">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          aria-label="Delete User" 
+          className="h-9 w-9 hover:bg-red-50 hover:text-red-600"
+          onClick={() => onDeleteUser?.(user.id)}
+        >
           <Trash2 className="h-4.5 w-4.5 text-red-500" />
         </Button>
       </div>

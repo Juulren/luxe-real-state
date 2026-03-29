@@ -19,10 +19,33 @@ describe('UserCard', () => {
         expect(screen.getByText(user.role)).toBeInTheDocument()
     })
 
-    it('renders placeholder actions', () => {
-        render(<UserCard user={user} />)
-        expect(screen.getByRole('button', { name: /view/i })).toBeInTheDocument()
-        expect(screen.getByRole('button', { name: /edit/i })).toBeInTheDocument()
-        expect(screen.getByRole('button', { name: /delete/i })).toBeInTheDocument()
+    it('calls onViewProfile when the view button is clicked', () => {
+        const onViewProfile = jest.fn()
+        render(<UserCard user={user} onViewProfile={onViewProfile} />)
+        
+        const viewButton = screen.getByRole('button', { name: /view/i })
+        viewButton.click()
+        
+        expect(onViewProfile).toHaveBeenCalledWith(user.id)
+    })
+
+    it('calls onEditUser when the edit button is clicked', () => {
+        const onEditUser = jest.fn()
+        render(<UserCard user={user} onEditUser={onEditUser} />)
+        
+        const editButton = screen.getByRole('button', { name: /edit/i })
+        editButton.click()
+        
+        expect(onEditUser).toHaveBeenCalledWith(user.id)
+    })
+
+    it('calls onDeleteUser when the delete button is clicked', () => {
+        const onDeleteUser = jest.fn()
+        render(<UserCard user={user} onDeleteUser={onDeleteUser} />)
+        
+        const deleteButton = screen.getByRole('button', { name: /delete/i })
+        deleteButton.click()
+        
+        expect(onDeleteUser).toHaveBeenCalledWith(user.id)
     })
 })
