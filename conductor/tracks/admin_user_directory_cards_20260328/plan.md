@@ -35,3 +35,6 @@
     - [x] Implement skeleton loaders for the user list.
     - [x] Add error messages for failed data fetching or actions.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Refinement & UI/UX' (Protocol in workflow.md)
+
+## Phase: Review Fixes
+- [x] Task: Apply review suggestions 5b5bd36
