@@ -17,7 +17,7 @@
 - [x] Task: Implement "View Profile" functionality. 2b432bf
     - [ ] Write tests for navigating to or displaying the user profile.
     - [ ] Implement the "View Profile" action on the `UserCard`.
-- [ ] Task: Implement "Edit User" functionality.
+- [x] Task: Implement "Edit User" functionality. 76ee3cf
     - [ ] Write tests for the "Edit User" form and submission logic.
     - [ ] Create the "Edit User" dialog/form.
     - [ ] Implement the logic to update user data in Supabase.
