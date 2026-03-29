@@ -20,4 +20,16 @@ describe('UserDirectory', () => {
         render(<UserDirectory users={[]} />)
         expect(screen.getByText(/no users found/i)).toBeInTheDocument()
     })
+
+    it('renders loading skeletons when loading', () => {
+        render(<UserDirectory users={[]} loading={true} />)
+        const skeletons = screen.getAllByTestId('user-skeleton')
+        expect(skeletons.length).toBeGreaterThan(0)
+    })
+
+    it('renders error message when error occurs', () => {
+        const errorMessage = 'Failed to fetch users'
+        render(<UserDirectory users={[]} error={errorMessage} />)
+        expect(screen.getByText(errorMessage)).toBeInTheDocument()
+    })
 })
