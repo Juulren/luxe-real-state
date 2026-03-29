@@ -21,7 +21,7 @@
     - [ ] Write tests for the "Edit User" form and submission logic.
     - [ ] Create the "Edit User" dialog/form.
     - [ ] Implement the logic to update user data in Supabase.
-- [ ] Task: Implement "Delete User" functionality.
+- [x] Task: Implement "Delete User" functionality. 0fcfe3c
     - [ ] Write tests for the "Delete User" confirmation and deletion logic.
     - [ ] Implement the "Delete User" action with a confirmation dialog.
     - [ ] Implement the logic to delete/soft-delete user data in Supabase.
