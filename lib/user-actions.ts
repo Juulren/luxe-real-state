@@ -40,3 +40,18 @@ export const updateUser = async (userId: string, updates: Partial<User>): Promis
 
     return null;
 };
+
+export const deleteUser = async (userId: string): Promise<any | null> => {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase
+        .from('profiles')
+        .delete()
+        .eq('id', userId);
+
+    if (error) {
+        console.error('Error deleting user:', error);
+        return error;
+    }
+
+    return null;
+};
