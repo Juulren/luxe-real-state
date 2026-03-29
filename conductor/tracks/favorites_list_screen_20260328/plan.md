@@ -1,0 +1,32 @@
+# Implementation Plan: Favorites List Screen
+
+## Phase 1: Database Schema & Migration
+- [ ] Task: Create Supabase migration for `user_favorites` table.
+    - [ ] Write SQL migration to create `user_favorites` (id, user_id, property_id, created_at).
+    - [ ] Enable Row Level Security (RLS) policies for user ownership.
+- [ ] Task: Apply migration and verify table structure.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Database Schema & Migration' (Protocol in workflow.md)
+
+## Phase 2: Data Access Layer
+- [ ] Task: Implement `fetchFavorites` function in `lib/user-actions.ts`.
+    - [ ] Write failing tests for fetching a user's favorited properties.
+    - [ ] Implement function to join `user_favorites` with `properties` table.
+- [ ] Task: Implement `removeFavorite` function in `lib/user-actions.ts`.
+    - [ ] Write failing tests for removing a favorite.
+    - [ ] Implement deletion logic.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Access Layer' (Protocol in workflow.md)
+
+## Phase 3: Favorites Screen UI
+- [ ] Task: Create `FavoritesPage` component in `app/dashboard/favorites/page.tsx`.
+    - [ ] Write tests for rendering the page with mock data.
+    - [ ] Implement the responsive grid layout using `PropertyCard`.
+- [ ] Task: Implement Empty State and removal logic in the UI.
+    - [ ] Add the "Un-favorite" button logic to the property cards on this screen.
+    - [ ] Integrate success notifications (toasts).
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Favorites Screen UI' (Protocol in workflow.md)
+
+## Phase 4: Refinement & Navigation
+- [ ] Task: Integrate Favorites link into the dashboard sidebar/navigation.
+    - [ ] Update `DashboardSidebar` to include the Favorites link.
+- [ ] Task: Verify end-to-end flow and mobile responsiveness.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Navigation' (Protocol in workflow.md)
