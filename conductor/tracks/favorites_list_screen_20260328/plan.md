@@ -29,7 +29,7 @@
 
 
 ## Phase 4: Refinement & Navigation
-- [ ] Task: Integrate Favorites link into the dashboard sidebar/navigation.
-    - [ ] Update `DashboardSidebar` to include the Favorites link.
-- [ ] Task: Verify end-to-end flow and mobile responsiveness.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Navigation' (Protocol in workflow.md)
+- [x] Task: Integrate Favorites link into the dashboard sidebar/navigation. c3d4063
+    - [x] Update `DashboardSidebar` to include the Favorites link.
+- [x] Task: Verify end-to-end flow and mobile responsiveness. c3d4063
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Navigation' (Protocol in workflow.md)
