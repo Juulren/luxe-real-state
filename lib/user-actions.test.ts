@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -7,6 +7,7 @@ jest.mock('./supabase', () => ({
 }));
 
 describe('User Actions', () => {
+    // ... existing tests ...
     describe('fetchUsers', () => {
         it('should fetch a list of users from Supabase', async () => {
             const mockUsers = [
@@ -110,6 +111,77 @@ describe('User Actions', () => {
             });
 
             const error = await deleteUser('1');
+            expect(error).toEqual(mockError);
+        });
+    });
+
+    describe('fetchFavorites', () => {
+        it('should fetch favorited properties for a user', async () => {
+            const userId = 'user-1';
+            const mockFavorites = [
+                { property_id: 'prop-1', properties: { id: 'prop-1', title: 'Prop 1' } },
+            ];
+
+            const mockSelect = jest.fn().mockReturnValue({
+                eq: jest.fn().mockResolvedValue({ data: mockFavorites, error: null }),
+            });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: mockSelect,
+                }),
+            });
+
+            const favorites = await fetchFavorites(userId);
+            expect(Array.isArray(favorites)).toBe(true);
+            expect(favorites.length).toBe(1);
+            expect(favorites[0].title).toBe('Prop 1');
+        });
+
+        it('should return an empty array on error', async () => {
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: jest.fn().mockReturnValue({
+                        eq: jest.fn().mockResolvedValue({ data: null, error: { message: 'Error' } }),
+                    }),
+                }),
+            });
+
+            const favorites = await fetchFavorites('user-1');
+            expect(favorites).toEqual([]);
+        });
+    });
+
+    describe('removeFavorite', () => {
+        it('should remove a favorite for a user', async () => {
+            const userId = 'user-1';
+            const propertyId = 'prop-1';
+
+            const mockDelete = jest.fn().mockReturnValue({
+                match: jest.fn().mockResolvedValue({ error: null }),
+            });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    delete: mockDelete,
+                }),
+            });
+
+            const error = await removeFavorite(userId, propertyId);
+            expect(error).toBeNull();
+        });
+
+        it('should return an error when removal fails', async () => {
+            const mockError = { message: 'Removal failed' };
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    delete: jest.fn().mockReturnValue({
+                        match: jest.fn().mockResolvedValue({ error: mockError }),
+                    }),
+                }),
+            });
+
+            const error = await removeFavorite('user-1', 'prop-1');
             expect(error).toEqual(mockError);
         });
     });

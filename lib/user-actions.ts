@@ -1,7 +1,8 @@
 import { getSupabaseClient } from './supabase';
+import { Property } from './mock-data';
 
 export type UserRole = 'Admin' | 'Agent' | 'Client';
-
+// ... existing User interface ...
 export interface User {
   id: string;
   full_name: string;
@@ -12,6 +13,7 @@ export interface User {
 }
 
 export const fetchUsers = async (): Promise<User[]> => {
+// ... existing fetchUsers ...
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
     .from('profiles')
@@ -27,6 +29,7 @@ export const fetchUsers = async (): Promise<User[]> => {
 };
 
 export const updateUser = async (userId: string, updates: Partial<User>): Promise<any | null> => {
+// ... existing updateUser ...
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('profiles')
@@ -42,6 +45,7 @@ export const updateUser = async (userId: string, updates: Partial<User>): Promis
 };
 
 export const deleteUser = async (userId: string): Promise<any | null> => {
+// ... existing deleteUser ...
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('profiles')
@@ -50,6 +54,37 @@ export const deleteUser = async (userId: string): Promise<any | null> => {
 
   if (error) {
     console.error('Error deleting user:', error);
+    return error;
+  }
+
+  return null;
+};
+
+export const fetchFavorites = async (userId: string): Promise<Property[]> => {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('user_favorites')
+    .select('property_id, properties (*)')
+    .eq('user_id', userId);
+
+  if (error) {
+    console.error('Error fetching favorites:', error);
+    return [];
+  }
+
+  // Map the join result to a flat array of properties
+  return (data as any[]).map((fav) => fav.properties) || [];
+};
+
+export const removeFavorite = async (userId: string, propertyId: string): Promise<any | null> => {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase
+    .from('user_favorites')
+    .delete()
+    .match({ user_id: userId, property_id: propertyId });
+
+  if (error) {
+    console.error('Error removing favorite:', error);
     return error;
   }
 
