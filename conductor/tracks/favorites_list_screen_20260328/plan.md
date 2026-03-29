@@ -7,7 +7,7 @@
 - [x] Task: Apply migration and verify table structure.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Database Schema & Migration' (Protocol in workflow.md)
 
-## Phase 2: Data Access Layer
+## Phase 2: Data Access Layer [checkpoint: 92a3047]
 - [x] Task: Implement `fetchFavorites` function in `lib/user-actions.ts`. 51c164f
     - [x] Write failing tests for fetching a user's favorited properties.
     - [x] Implement function to join `user_favorites` with `properties` table.
@@ -15,6 +15,7 @@
     - [x] Write failing tests for removing a favorite.
     - [x] Implement deletion logic.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data Access Layer' (Protocol in workflow.md)
+
 
 ## Phase 3: Favorites Screen UI
 - [ ] Task: Create `FavoritesPage` component in `app/dashboard/favorites/page.tsx`.
