@@ -17,7 +17,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data Access Layer' (Protocol in workflow.md)
 
 
-## Phase 3: Favorites Screen UI
+## Phase 3: Favorites Screen UI [checkpoint: d125c23]
 - [x] Task: Create `FavoritesPage` component in `app/dashboard/favorites/page.tsx`. 4d373ab
     - [x] Write tests for rendering the page with mock data.
     - [x] Implement the responsive grid layout using `PropertyCard`.
@@ -25,6 +25,7 @@
     - [x] Add the "Un-favorite" button logic to the property cards on this screen.
     - [x] Integrate success notifications (toasts).
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Favorites Screen UI' (Protocol in workflow.md)
+
 
 
 ## Phase 4: Refinement & Navigation
