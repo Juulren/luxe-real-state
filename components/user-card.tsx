@@ -32,26 +32,26 @@ export function UserCard({ user, onViewProfile, onEditUser, onDeleteUser }: User
   }
 
   return (
-    <div className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:shadow-sm transition-shadow">
-      <div className="flex items-center gap-4">
-        <Avatar className="h-12 w-12 border border-slate-100">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:shadow-sm transition-shadow gap-4 sm:gap-0">
+      <div className="flex items-center gap-4 min-w-0">
+        <Avatar className="h-12 w-12 border border-slate-100 flex-shrink-0">
           <AvatarImage src={user.avatar_url} alt={user.full_name} />
           <AvatarFallback className="bg-slate-50 text-slate-600 font-medium">
             {getInitials(user.full_name)}
           </AvatarFallback>
         </Avatar>
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
-            <span className="text-base font-semibold text-slate-900">{user.full_name}</span>
-            <Badge variant="outline" className={`${getRoleColor(user.role)} font-medium text-[10px] h-5`}>
+        <div className="flex flex-col min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-base font-semibold text-slate-900 truncate">{user.full_name}</span>
+            <Badge variant="outline" className={`${getRoleColor(user.role)} font-medium text-[10px] h-5 flex-shrink-0`}>
               {user.role}
             </Badge>
           </div>
-          <span className="text-sm text-slate-500">{user.email}</span>
+          <span className="text-sm text-slate-500 truncate">{user.email}</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 self-end sm:self-center">
         <Button 
           variant="ghost" 
           size="icon" 
