@@ -25,3 +25,18 @@ export const fetchUsers = async (): Promise<User[]> => {
 
     return (data as any[]) || [];
 };
+
+export const updateUser = async (userId: string, updates: Partial<User>): Promise<any | null> => {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase
+        .from('profiles')
+        .update(updates)
+        .eq('id', userId);
+
+    if (error) {
+        console.error('Error updating user:', error);
+        return error;
+    }
+
+    return null;
+};
