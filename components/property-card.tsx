@@ -1,15 +1,20 @@
 import Image from 'next/image'
-import { Bed, Bath, Maximize2, MapPin } from 'lucide-react'
+import { Bed, Bath, Maximize2, MapPin, HeartOff } from 'lucide-react'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Property } from '@/lib/mock-data'
 
 interface PropertyCardProps {
   property: Property
+  onAction?: (id: string) => void
+  actionLabel?: string
+  actionIcon?: React.ElementType
 }
 
-export function PropertyCard({ property }: PropertyCardProps) {
+export function PropertyCard({ property, onAction, actionLabel, actionIcon: ActionIcon }: PropertyCardProps) {
   const formattedPrice = new Intl.NumberFormat('en-US', {
+// ...
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
@@ -42,6 +47,24 @@ export function PropertyCard({ property }: PropertyCardProps) {
             {property.status}
           </Badge>
         </div>
+
+        {/* Action Button (e.g. Unfavorite) */}
+        {onAction && (
+          <div className="absolute top-3 right-3">
+            <Button
+              variant="secondary"
+              size="icon-sm"
+              className="rounded-full bg-white/90 hover:bg-white text-destructive border-none shadow-sm"
+              onClick={(e) => {
+                e.preventDefault()
+                onAction(property.id)
+              }}
+              aria-label={actionLabel || "Action"}
+            >
+              {ActionIcon ? <ActionIcon className="h-4 w-4" /> : <HeartOff className="h-4 w-4" />}
+            </Button>
+          </div>
+        )}
       </div>
 
       <CardContent className="p-4 pt-5">
