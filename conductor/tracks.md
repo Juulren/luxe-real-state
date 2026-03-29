@@ -9,12 +9,12 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+## Archive
+
 - [x] **Track: Admin User Directory Cards**
-*Link: [./tracks/admin_user_directory_cards_20260328/](./tracks/admin_user_directory_cards_20260328/)*
+*Link: [./archive/admin_user_directory_cards_20260328/](./archive/admin_user_directory_cards_20260328/)*
 
 ---
-
-## Archive
 
 - [x] **Track: Implement the Add/Edit Property Form**
 *Link: [./archive/add_edit_property_form_20260324/](./archive/add_edit_property_form_20260324/)*
