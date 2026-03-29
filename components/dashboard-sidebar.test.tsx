@@ -6,6 +6,7 @@ describe('DashboardSidebar', () => {
     render(<DashboardSidebar />)
     expect(screen.getByText(/dashboard/i)).toBeInTheDocument()
     expect(screen.getByText(/listings/i)).toBeInTheDocument()
+    expect(screen.getByText(/favorites/i)).toBeInTheDocument()
     expect(screen.getByText(/inquiries/i)).toBeInTheDocument()
     expect(screen.getByText(/settings/i)).toBeInTheDocument()
   })

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { LayoutDashboard, List, MessageSquare, Settings } from 'lucide-react'
+import { LayoutDashboard, List, MessageSquare, Settings, Heart } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface SidebarItemProps {
@@ -36,6 +36,7 @@ export function DashboardSidebar({ className }: { className?: string }) {
         <div className="grid gap-1 px-2">
           <SidebarItem href="/dashboard" icon={LayoutDashboard} label="Dashboard" isActive />
           <SidebarItem href="/dashboard/listings" icon={List} label="Listings" />
+          <SidebarItem href="/dashboard/favorites" icon={Heart} label="Favorites" />
           <SidebarItem href="/dashboard/inquiries" icon={MessageSquare} label="Inquiries" />
           <SidebarItem href="/dashboard/settings" icon={Settings} label="Settings" />
         </div>
