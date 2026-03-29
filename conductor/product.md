@@ -16,6 +16,7 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 ## Key Features
 - **Property Listings Management:** Dynamic forms for adding and editing property details, including high-quality image uploads, geolocalized positions (PostGIS), and rich descriptions with amenities.
 - **Agent Dashboard:** A comprehensive overview of active listings, lead inquiries, and performance metrics.
+- **Favorites Management:** A dedicated space for users to save and manage properties they are interested in, with real-time updates and persistence.
 - **User Management (Admin/Agent):** A centralized directory for managing user roles and profiles, allowing admins and agents to view, edit, and delete user information.
 - **Search & Filter (Internal):** Tools for agents to quickly locate and update their own property records.
 
