@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, fetchPropertyById } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -7,7 +7,6 @@ jest.mock('./supabase', () => ({
 }));
 
 describe('User Actions', () => {
-    // ... existing tests ...
     describe('fetchUsers', () => {
         it('should fetch a list of users from Supabase', async () => {
             const mockUsers = [
@@ -183,6 +182,44 @@ describe('User Actions', () => {
 
             const error = await removeFavorite('user-1', 'prop-1');
             expect(error).toEqual(mockError);
+        });
+    });
+
+    describe('fetchPropertyById', () => {
+        it('should fetch a single property by ID', async () => {
+            const propertyId = 'prop-1';
+            const mockProperty = { id: 'prop-1', title: 'Test Property' };
+
+            const mockSingle = jest.fn().mockResolvedValue({ data: mockProperty, error: null });
+            const mockEq = jest.fn().mockReturnValue({
+                single: mockSingle,
+            });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: jest.fn().mockReturnValue({
+                        eq: mockEq,
+                    }),
+                }),
+            });
+
+            const property = await fetchPropertyById(propertyId);
+            expect(property).toEqual(mockProperty);
+        });
+
+        it('should return null when property is not found', async () => {
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: jest.fn().mockReturnValue({
+                        eq: jest.fn().mockReturnValue({
+                            single: jest.fn().mockResolvedValue({ data: null, error: { message: 'Not found' } }),
+                        }),
+                    }),
+                }),
+            });
+
+            const property = await fetchPropertyById('non-existent');
+            expect(property).toBeNull();
         });
     });
 });

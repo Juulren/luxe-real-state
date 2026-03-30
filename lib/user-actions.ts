@@ -90,3 +90,19 @@ export const removeFavorite = async (userId: string, propertyId: string): Promis
 
   return null;
 };
+
+export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .eq('id', propertyId)
+    .single();
+
+  if (error) {
+    console.error(`Error fetching property ${propertyId}:`, error);
+    return null;
+  }
+
+  return data as Property;
+};
