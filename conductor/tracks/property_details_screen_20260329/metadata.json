@@ -1,0 +1,8 @@
+{
+  "track_id": "property_details_screen_20260329",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-03-29T10:00:00Z",
+  "updated_at": "2026-03-29T10:00:00Z",
+  "description": "Implement a comprehensive Property Details screen with dynamic data from Supabase and interactive forms."
+}
