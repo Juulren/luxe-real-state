@@ -1,9 +1,9 @@
 # Implementation Plan: Property Details Screen
 
 ## Phase 1: Data Model & Dynamic Routing
-- [ ] Task: Define property fetching logic in `lib/user-actions.ts`.
-    - [ ] Write tests for fetching property details by ID from Supabase.
-    - [ ] Implement `fetchPropertyById` function.
+- [x] Task: Define property fetching logic in `lib/user-actions.ts`. [bbe7cc7]
+    - [x] Write tests for fetching property details by ID from Supabase.
+    - [x] Implement `fetchPropertyById` function.
 - [ ] Task: Create dynamic route and SEO metadata.
     - [ ] Write tests for `generateMetadata` in the property details page.
     - [ ] Create `app/properties/[id]/page.tsx` with dynamic metadata support.
