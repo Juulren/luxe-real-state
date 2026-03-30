@@ -73,7 +73,7 @@ export const fetchFavorites = async (userId: string): Promise<Property[]> => {
   }
 
   // Map the join result to a flat array of properties
-  return (data as any[]).map((fav) => fav.properties) || [];
+  return (data as unknown as { properties: Property }[] | null)?.map((fav) => fav.properties) || [];
 };
 
 export const removeFavorite = async (userId: string, propertyId: string): Promise<any | null> => {

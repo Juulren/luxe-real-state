@@ -1,41 +1,83 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import FavoritesPage from './page'
 import { fetchFavorites, removeFavorite } from '../../../lib/user-actions'
+import '@testing-library/jest-dom'
 
-// Mock the actions
+// Mock the user-actions module
 jest.mock('../../../lib/user-actions', () => ({
   fetchFavorites: jest.fn(),
   removeFavorite: jest.fn(),
 }))
 
+const mockProperties = [
+  {
+    id: '1',
+    title: 'Modern Apartment',
+    price: 1200,
+    location: '123 Main St',
+    beds: 2,
+    baths: 2,
+    area: 1200,
+    images: ['/properties/placeholder.svg'],
+    type: 'Apartment' as const,
+    status: 'For Rent' as const,
+    badge: 'None' as const,
+  },
+]
+
 describe('FavoritesPage', () => {
-  it('renders the favorites heading', async () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
+  it('renders the page title and description', async () => {
     (fetchFavorites as jest.Mock).mockResolvedValue([])
     render(<FavoritesPage />)
-    const heading = await screen.findByRole('heading', { name: /my favorites/i })
-    expect(heading).toBeInTheDocument()
+    
+    expect(screen.getByText(/loading your favorites/i)).toBeInTheDocument()
+    
+    await waitFor(() => {
+      expect(screen.getByText(/my favorites/i)).toBeInTheDocument()
+      expect(screen.getByText(/manage the properties you've saved for later/i)).toBeInTheDocument()
+    })
   })
 
-  it('renders a list of favorite properties', async () => {
-    const mockFavs = [
-      { id: '1', title: 'Test Property', price: 100000, location: 'Test Loc', images: [], beds: 1, baths: 1, area: 100, status: 'For Sale', badge: 'None', type: 'House' },
-    ];
-    (fetchFavorites as jest.Mock).mockResolvedValue(mockFavs)
+  it('renders favorites when they exist', async () => {
+    (fetchFavorites as jest.Mock).mockResolvedValue(mockProperties)
     render(<FavoritesPage />)
-    const propertyTitle = await screen.findByText(/test property/i)
-    expect(propertyTitle).toBeInTheDocument()
+
+    await waitFor(() => {
+      expect(screen.getByText('Modern Apartment')).toBeInTheDocument()
+    })
   })
 
-  it('calls removeFavorite when unfavorite button is clicked', async () => {
-    const mockFavs = [
-      { id: '1', title: 'Test Property', price: 100000, location: 'Test Loc', images: [], beds: 1, baths: 1, area: 100, status: 'For Sale', badge: 'None', type: 'House' },
-    ];
-    (fetchFavorites as jest.Mock).mockResolvedValue(mockFavs)
+  it('renders empty state when no favorites exist', async () => {
+    (fetchFavorites as jest.Mock).mockResolvedValue([])
     render(<FavoritesPage />)
+
+    await waitFor(() => {
+      expect(screen.getByText(/no favorites yet/i)).toBeInTheDocument()
+      expect(screen.getByText(/browse properties/i)).toBeInTheDocument()
+    })
+  })
+
+  it('handles removal of a favorite', async () => {
+    (fetchFavorites as jest.Mock).mockResolvedValue(mockProperties);
+    (removeFavorite as jest.Mock).mockResolvedValue(null)
     
-    const unfavoriteButton = await screen.findByLabelText(/remove from favorites/i)
-    unfavoriteButton.click()
-    
-    expect(removeFavorite).toHaveBeenCalledWith('user-1', '1')
+    render(<FavoritesPage />)
+
+    await waitFor(() => {
+      expect(screen.getByText('Modern Apartment')).toBeInTheDocument()
+    })
+
+    const unfavoriteButton = screen.getByLabelText(/remove from favorites/i)
+    fireEvent.click(unfavoriteButton)
+
+    await waitFor(() => {
+      expect(removeFavorite).toHaveBeenCalledWith('user-1', '1')
+      expect(screen.queryByText('Modern Apartment')).not.toBeInTheDocument()
+      expect(screen.getByText(/property removed from favorites/i)).toBeInTheDocument()
+    })
   })
 })
