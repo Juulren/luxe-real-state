@@ -9,12 +9,12 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+## Archive
+
 - [x] **Track: Personal list screen per user who can "favorite" the places they like**
-*Link: [./tracks/favorites_list_screen_20260328/](./tracks/favorites_list_screen_20260328/)*
+*Link: [./archive/favorites_list_screen_20260328/](./archive/favorites_list_screen_20260328/)*
 
 ---
-
-## Archive
 
 - [x] **Track: Admin User Directory Cards**
 *Link: [./archive/admin_user_directory_cards_20260328/](./archive/admin_user_directory_cards_20260328/)*
