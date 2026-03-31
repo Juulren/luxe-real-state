@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, fetchPropertyById } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, fetchPropertyById } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -212,6 +212,46 @@ describe('User Actions', () => {
             });
 
             const error = await addFavorite('user-1', 'prop-1');
+            expect(error).toEqual(mockError);
+        });
+    });
+
+    describe('submitInquiry', () => {
+        it('should submit an inquiry to Supabase', async () => {
+            const inquiryData = {
+                property_id: 'prop-1',
+                user_name: 'John Doe',
+                user_email: 'john@test.com',
+                type: 'Inquiry' as const,
+            };
+
+            const mockInsert = jest.fn().mockResolvedValue({ error: null });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    insert: mockInsert,
+                }),
+            });
+
+            const error = await submitInquiry(inquiryData);
+            expect(error).toBeNull();
+            expect(mockInsert).toHaveBeenCalledWith(inquiryData);
+        });
+
+        it('should return an error when submission fails', async () => {
+            const mockError = { message: 'Submission failed' };
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    insert: jest.fn().mockResolvedValue({ error: mockError }),
+                }),
+            });
+
+            const error = await submitInquiry({
+                property_id: 'prop-1',
+                user_name: 'Name',
+                user_email: 'email@test.com',
+                type: 'Inquiry',
+            });
             expect(error).toEqual(mockError);
         });
     });
