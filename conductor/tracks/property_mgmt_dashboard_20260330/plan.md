@@ -4,7 +4,7 @@
 - [x] Task: Create dynamic route `/agent/dashboard`. [d1fb6d9]
     - [ ] Write tests for page accessibility and initial render.
     - [ ] Set up the page component structure with Layout, Header, and Main content area.
-- [ ] Task: Implement Dashboard Sidebar/Navigation.
+- [x] Task: Implement Dashboard Sidebar/Navigation. [31aac46]
     - [ ] Write tests for navigation links and active states.
     - [ ] Build the sidebar component with links to Dashboard, Listings, Tenants, and Finance.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Routing & Base Structure' (Protocol in workflow.md)
