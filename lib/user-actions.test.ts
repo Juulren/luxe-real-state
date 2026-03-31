@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, fetchPropertyById, deleteProperty } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, deleteProperty, fetchAgentProperties } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -318,7 +318,6 @@ describe('User Actions', () => {
                 }),
             });
 
-            const { fetchAgentProperties } = require('./user-actions');
             const result = await fetchAgentProperties({ page: 1, pageSize: 5 });
             
             expect(result.data).toEqual(mockProperties);
@@ -338,7 +337,6 @@ describe('User Actions', () => {
                 }),
             });
 
-            const { fetchAgentProperties } = require('./user-actions');
             await fetchAgentProperties({ page: 3, pageSize: 10 });
             
             expect(mockRange).toHaveBeenCalledWith(20, 29); // Page 3, size 10: 20-29
