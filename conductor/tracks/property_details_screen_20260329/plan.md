@@ -36,10 +36,10 @@
     - [x] Connect "Contact Agent" and "Schedule Visit" buttons to the `InquiryModal`.
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Inquiry & Scheduling' (Protocol in workflow.md) [258f9d9]
 
-## Phase 5: Final Polish & Refinement
+## Phase 5: Final Polish & Refinement [checkpoint: e10a484]
 - [x] Task: Verify Responsiveness and Accessibility. [ddd06e1]
     - [x] Audit the page on mobile and tablet viewports.
     - [x] Ensure proper ARIA labels and keyboard navigation for interactive elements.
-- [~] Task: Final end-to-end testing and linting.
-    - [ ] Run full test suite and `npm run lint`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 5: Final Polish & Refinement' (Protocol in workflow.md)
+- [x] Task: Final end-to-end testing and linting. [ac0bb3b]
+    - [x] Run full test suite and `npm run lint`.
+- [x] Task: Conductor - User Manual Verification 'Phase 5: Final Polish & Refinement' (Protocol in workflow.md) [e10a484]
