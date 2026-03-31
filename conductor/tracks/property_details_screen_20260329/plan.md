@@ -4,9 +4,9 @@
 - [x] Task: Define property fetching logic in `lib/user-actions.ts`. [bbe7cc7]
     - [x] Write tests for fetching property details by ID from Supabase.
     - [x] Implement `fetchPropertyById` function.
-- [ ] Task: Create dynamic route and SEO metadata.
-    - [ ] Write tests for `generateMetadata` in the property details page.
-    - [ ] Create `app/properties/[id]/page.tsx` with dynamic metadata support.
+- [x] Task: Create dynamic route and SEO metadata. [d5ea07d]
+    - [x] Write tests for `generateMetadata` in the property details page.
+    - [x] Create `app/properties/[id]/page.tsx` with dynamic metadata support.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Data Model & Dynamic Routing' (Protocol in workflow.md)
 
 ## Phase 2: UI - Property Information Display
