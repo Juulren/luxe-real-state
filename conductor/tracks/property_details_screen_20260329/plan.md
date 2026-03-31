@@ -28,9 +28,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Interactive Features' (Protocol in workflow.md) [092b859]
 
 ## Phase 4: Inquiry & Scheduling (Modals)
-- [~] Task: Create Reusable Modal and Inquiry Form.
-    - [ ] Write tests for form validation and submission.
-    - [ ] Build `InquiryModal` with fields for name, email, phone, and message/date.
+- [x] Task: Create Reusable Modal and Inquiry Form. [ade0172]
+    - [x] Write tests for form validation and submission.
+    - [x] Build `InquiryModal` with fields for name, email, phone, and message/date.
 - [ ] Task: Integrate Modals into Property Page.
     - [ ] Write tests for modal open/close states.
     - [ ] Connect "Contact Agent" and "Schedule Visit" buttons to the `InquiryModal`.
