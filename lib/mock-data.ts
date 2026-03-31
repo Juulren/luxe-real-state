@@ -14,6 +14,8 @@ export interface Property {
   status: PropertyStatus;
   badge: PropertyBadge;
   type: PropertyType;
+  description: string;
+  amenities: string[];
 }
 
 export interface Inquiry {
@@ -39,6 +41,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'Exclusive',
     type: 'House',
+    description: 'A masterpiece of modern architecture, The Glass Pavilion offers unparalleled luxury with floor-to-ceiling glass walls, an open-concept living space, and stunning views of the surrounding hills.',
+    amenities: ['Private Pool', 'Smart Home System', 'Home Theater', 'Wine Cellar', 'Gated Security'],
   },
   {
     id: '2',
@@ -52,6 +56,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'New Arrival',
     type: 'Penthouse',
+    description: 'Experience the pinnacle of urban living in this exquisite penthouse. Featuring panoramic city and mountain views, high-end finishes, and a private rooftop terrace.',
+    amenities: ['Rooftop Terrace', 'Concierge Service', 'Fitness Center', 'Private Elevator', 'Underground Parking'],
   },
   {
     id: '3',

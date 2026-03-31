@@ -47,6 +47,18 @@ describe('PropertyDetailsPage', () => {
 
       expect(screen.getByText(mockProperty.title)).toBeInTheDocument();
       expect(screen.getByText(mockProperty.location)).toBeInTheDocument();
+      expect(screen.getByText(/\$5,250,000/)).toBeInTheDocument();
+      expect(screen.getByText(mockProperty.beds.toString())).toBeInTheDocument();
+      expect(screen.getAllByText('Beds').length).toBeGreaterThan(0);
+      expect(screen.getByText(mockProperty.baths.toString())).toBeInTheDocument();
+      expect(screen.getAllByText('Baths').length).toBeGreaterThan(0);
+      expect(screen.getByText('4,200 sqft')).toBeInTheDocument();
+      expect(screen.getByText(mockProperty.description)).toBeInTheDocument();
+      
+      mockProperty.amenities.forEach(amenity => {
+        expect(screen.getByText(amenity)).toBeInTheDocument();
+      });
+      
       expect(userActions.fetchPropertyById).toHaveBeenCalledWith('1');
     });
 
