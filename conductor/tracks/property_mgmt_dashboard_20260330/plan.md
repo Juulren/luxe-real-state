@@ -22,7 +22,7 @@
 - [x] Task: Implement Property List fetching with Pagination. [dcc1444]
     - [ ] Write tests for paginated data retrieval.
     - [ ] Create a service/hook to fetch property records with limit and offset.
-- [ ] Task: Build Property List Component.
+- [x] Task: Build Property List Component. [a80ae4d]
     - [ ] Write tests for list item rendering (Title, Specs, Badge).
     - [ ] Implement `PropertyList` using a table or grid format based on viewport.
 - [ ] Task: Implement Pagination Controls.
