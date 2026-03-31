@@ -18,7 +18,7 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 - **Property Listings Management:** Dynamic forms for adding and editing property details, including high-quality image uploads, geolocalized positions (PostGIS), and rich descriptions with amenities.
 - **Public Property Listings:** Comprehensive, SEO-optimized details for each property, including image galleries and specifications.
 - **Lead Generation:** Interactive tools for users to submit inquiries and schedule property visits directly from the listings.
-- **Agent Dashboard:** A comprehensive overview of active listings, lead inquiries, and performance metrics.
+- **Agent Dashboard:** A comprehensive central hub for agents to manage their portfolio, including summary statistics, paginated property listings, and CRUD actions (Add, Edit, Delete) with live data synchronization.
 - **Favorites Management:** A dedicated space for users to save and manage properties they are interested in, with real-time updates and persistence.
 - **User Management (Admin/Agent):** A centralized directory for managing user roles and profiles, allowing admins and agents to view, edit, and delete user information.
 - **Search & Filter (Internal):** Tools for agents to quickly locate and update their own property records.
