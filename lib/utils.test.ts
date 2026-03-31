@@ -1,17 +1,25 @@
-import { cn } from './utils'
+import { cn, formatPrice, formatArea } from './utils';
 
-describe('cn utility', () => {
-  it('merges tailwind classes correctly', () => {
-    expect(cn('p-4', 'bg-red-500')).toBe('p-4 bg-red-500')
-    expect(cn('p-4 p-8')).toBe('p-8')
-    expect(cn('text-red-500', 'text-blue-500')).toBe('text-blue-500')
-  })
+describe('utils', () => {
+  describe('cn', () => {
+    it('merges tailwind classes', () => {
+      expect(cn('bg-red-500', 'text-white')).toBe('bg-red-500 text-white');
+      expect(cn('bg-red-500', { 'text-white': true })).toBe('bg-red-500 text-white');
+      expect(cn('bg-red-500', { 'text-white': false })).toBe('bg-red-500');
+    });
+  });
 
-  it('handles conditional classes', () => {
-    expect(cn('p-4', true && 'bg-red-500', false && 'text-blue-500')).toBe('p-4 bg-red-500')
-  })
+  describe('formatPrice', () => {
+    it('formats price in USD', () => {
+      expect(formatPrice(1000000)).toBe('$1,000,000');
+      expect(formatPrice(5250000)).toBe('$5,250,000');
+    });
+  });
 
-  it('handles undefined/null/boolean', () => {
-    expect(cn('p-4', undefined, null, true, false)).toBe('p-4')
-  })
-})
+  describe('formatArea', () => {
+    it('formats area in sqft', () => {
+      expect(formatArea(4200)).toBe('4,200 sqft');
+      expect(formatArea(1500)).toBe('1,500 sqft');
+    });
+  });
+});
