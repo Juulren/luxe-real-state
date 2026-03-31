@@ -18,17 +18,17 @@
     - [x] Implement `SummaryStats` component with responsive grid layout.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Data Access & Stats' (Protocol in workflow.md) [a028d88]
 
-## Phase 3: Property List & Pagination
+## Phase 3: Property List & Pagination [checkpoint: a51a923]
 - [x] Task: Implement Property List fetching with Pagination. [dcc1444]
-    - [ ] Write tests for paginated data retrieval.
-    - [ ] Create a service/hook to fetch property records with limit and offset.
+    - [x] Write tests for paginated data retrieval.
+    - [x] Create a service/hook to fetch property records with limit and offset.
 - [x] Task: Build Property List Component. [a80ae4d]
-    - [ ] Write tests for list item rendering (Title, Specs, Badge).
-    - [ ] Implement `PropertyList` using a table or grid format based on viewport.
+    - [x] Write tests for list item rendering (Title, Specs, Badge).
+    - [x] Implement `PropertyList` using a table or grid format based on viewport.
 - [x] Task: Implement Pagination Controls. [2da7b06]
-    - [ ] Write tests for page switching logic.
-    - [ ] Build `Pagination` component and integrate with the list.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Property List & Pagination' (Protocol in workflow.md)
+    - [x] Write tests for page switching logic.
+    - [x] Build `Pagination` component and integrate with the list.
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Property List & Pagination' (Protocol in workflow.md) [a51a923]
 
 ## Phase 4: CRUD Actions & Interactivity
 - [ ] Task: Implement Delete Functionality.
