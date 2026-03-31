@@ -1,7 +1,9 @@
+"use client"
+
 import Image from 'next/image'
 import { Property } from '@/lib/mock-data'
 import { formatPrice } from '@/lib/utils'
-import { Bed, Bath, Maximize, Edit, Trash2 } from 'lucide-react'
+import { Bed, Bath, Edit, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -15,9 +17,10 @@ import {
 
 interface AgentPropertyListProps {
   properties: Property[]
+  onDelete?: (property: Property) => void
 }
 
-export function AgentPropertyList({ properties }: AgentPropertyListProps) {
+export function AgentPropertyList({ properties, onDelete }: AgentPropertyListProps) {
   if (properties.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 bg-white rounded-xl border border-dashed border-gray-300 text-center">
@@ -84,7 +87,12 @@ export function AgentPropertyList({ properties }: AgentPropertyListProps) {
                     <Edit className="h-4 w-4" />
                     <span className="sr-only">Edit</span>
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/5">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/5"
+                    onClick={() => onDelete?.(property)}
+                  >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Delete</span>
                   </Button>

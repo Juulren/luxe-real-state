@@ -9,8 +9,16 @@ jest.mock('../../../lib/user-actions', () => ({
 }))
 
 // Mock components
-jest.mock('../../../components/agent-pagination', () => ({
-  AgentPagination: () => <div data-testid="mock-pagination">Pagination</div>
+jest.mock('../../../components/agent-property-management', () => ({
+  AgentPropertyManagement: ({ properties }: { properties: any[] }) => (
+    <div data-testid="mock-property-management">
+      {properties.map((p: any) => (
+        <div key={p.id}>
+          {p.title} - ${p.price.toLocaleString()}
+        </div>
+      ))}
+    </div>
+  )
 }))
 
 describe('AgentDashboardPage', () => {
@@ -68,7 +76,8 @@ describe('AgentDashboardPage', () => {
   it('renders the property list', async () => {
     const Page = await AgentDashboardPage({ searchParams: Promise.resolve({}) })
     render(Page)
-    expect(screen.getByText('The Glass Pavilion')).toBeInTheDocument()
+    expect(screen.getByTestId('mock-property-management')).toBeInTheDocument()
+    expect(screen.getByText(/The Glass Pavilion/)).toBeInTheDocument()
     expect(screen.getByText(/\$5,250,000/)).toBeInTheDocument()
   })
 })

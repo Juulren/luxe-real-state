@@ -1,8 +1,6 @@
 import { fetchDashboardStats, fetchAgentProperties } from '@/lib/user-actions'
 import { AgentStats } from '@/components/agent-stats'
-import { AgentPropertyList } from '@/components/agent-property-list'
-import { AgentPagination } from '@/components/agent-pagination'
-import Link from 'next/link'
+import { AgentPropertyManagement } from '@/components/agent-property-management'
 import { Plus, Filter } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -49,13 +47,11 @@ export default async function AgentDashboardPage({
           <h2 className="text-xl font-bold text-nordic">Recent Listings</h2>
         </div>
         
-        <AgentPropertyList properties={properties} />
-        
-        <AgentPagination 
+        <AgentPropertyManagement 
+          properties={properties}
+          totalCount={totalCount}
           currentPage={currentPage}
           pageSize={pageSize}
-          totalCount={totalCount}
-          onPageChange={() => {}} // Note: Client-side navigation handled by Link or router
         />
       </div>
     </div>

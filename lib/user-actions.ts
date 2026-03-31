@@ -196,3 +196,18 @@ export const fetchPropertyById = async (propertyId: string): Promise<Property | 
 
   return data as Property;
 };
+
+export const deleteProperty = async (propertyId: string): Promise<PostgrestError | null> => {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase
+    .from('properties')
+    .delete()
+    .eq('id', propertyId);
+
+  if (error) {
+    console.error('Error deleting property:', error);
+    return error;
+  }
+
+  return null;
+};

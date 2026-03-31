@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, fetchPropertyById } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, fetchPropertyById, deleteProperty } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -7,6 +7,40 @@ jest.mock('./supabase', () => ({
 }));
 
 describe('User Actions', () => {
+    describe('deleteProperty', () => {
+        it('should delete a property from Supabase', async () => {
+            const propertyId = 'prop-1';
+
+            const mockDelete = jest.fn().mockReturnValue({
+                eq: jest.fn().mockResolvedValue({ error: null }),
+            });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    delete: mockDelete,
+                }),
+            });
+
+            const error = await deleteProperty(propertyId);
+            expect(error).toBeNull();
+            expect(mockDelete).toHaveBeenCalled();
+        });
+
+        it('should return an error when deletion fails', async () => {
+            const mockError = { message: 'Property deletion failed' };
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    delete: jest.fn().mockReturnValue({
+                        eq: jest.fn().mockResolvedValue({ error: mockError }),
+                    }),
+                }),
+            });
+
+            const error = await deleteProperty('prop-1');
+            expect(error).toEqual(mockError);
+        });
+    });
+
     describe('fetchUsers', () => {
         it('should fetch a list of users from Supabase', async () => {
             const mockUsers = [
