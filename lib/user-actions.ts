@@ -105,6 +105,30 @@ export const addFavorite = async (userId: string, propertyId: string): Promise<a
   return null;
 };
 
+export interface InquiryData {
+  property_id: string;
+  user_name: string;
+  user_email: string;
+  phone?: string;
+  message?: string;
+  preferred_date?: string;
+  type: 'Inquiry' | 'Visit';
+}
+
+export const submitInquiry = async (inquiryData: InquiryData): Promise<any | null> => {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase
+    .from('inquiries')
+    .insert(inquiryData);
+
+  if (error) {
+    console.error('Error submitting inquiry:', error);
+    return error;
+  }
+
+  return null;
+};
+
 export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
