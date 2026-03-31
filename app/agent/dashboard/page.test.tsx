@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import AgentDashboardPage from './page'
-import { fetchDashboardStats } from '../../../lib/user-actions'
+import { fetchDashboardStats, fetchAgentProperties } from '../../../lib/user-actions'
 
 // Mock the user actions
 jest.mock('../../../lib/user-actions', () => ({
-  fetchDashboardStats: jest.fn()
+  fetchDashboardStats: jest.fn(),
+  fetchAgentProperties: jest.fn()
 }))
 
 describe('AgentDashboardPage', () => {
@@ -14,8 +15,27 @@ describe('AgentDashboardPage', () => {
     pending: 4
   }
 
+  const mockProperties = [
+    {
+      id: '1',
+      title: 'The Glass Pavilion',
+      price: 5250000,
+      location: 'Beverly Hills, California',
+      beds: 5,
+      baths: 4.5,
+      area: 4200,
+      images: ['/img1.jpg'],
+      status: 'Active',
+      badge: 'Exclusive',
+      type: 'House',
+      description: 'Desc 1',
+      amenities: ['Pool']
+    }
+  ]
+
   beforeEach(() => {
-    (fetchDashboardStats as jest.Mock).mockResolvedValue(mockStats)
+    (fetchDashboardStats as jest.Mock).mockResolvedValue(mockStats);
+    (fetchAgentProperties as jest.Mock).mockResolvedValue({ data: mockProperties, totalCount: 1 })
   })
 
   it('renders the agent dashboard heading', async () => {
@@ -38,5 +58,12 @@ describe('AgentDashboardPage', () => {
     expect(screen.getByText('24')).toBeInTheDocument()
     expect(screen.getByText('18')).toBeInTheDocument()
     expect(screen.getByText('4')).toBeInTheDocument()
+  })
+
+  it('renders the property list', async () => {
+    const Page = await AgentDashboardPage()
+    render(Page)
+    expect(screen.getByText('The Glass Pavilion')).toBeInTheDocument()
+    expect(screen.getByText(/\$5,250,000/)).toBeInTheDocument()
   })
 })
