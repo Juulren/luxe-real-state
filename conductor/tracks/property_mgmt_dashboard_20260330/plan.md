@@ -1,13 +1,13 @@
 # Implementation Plan: Property Management Dashboard
 
-## Phase 1: Routing & Base Structure
+## Phase 1: Routing & Base Structure [checkpoint: f7006ae]
 - [x] Task: Create dynamic route `/agent/dashboard`. [d1fb6d9]
-    - [ ] Write tests for page accessibility and initial render.
-    - [ ] Set up the page component structure with Layout, Header, and Main content area.
+    - [x] Write tests for page accessibility and initial render.
+    - [x] Set up the page component structure with Layout, Header, and Main content area.
 - [x] Task: Implement Dashboard Sidebar/Navigation. [31aac46]
-    - [ ] Write tests for navigation links and active states.
-    - [ ] Build the sidebar component with links to Dashboard, Listings, Tenants, and Finance.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Routing & Base Structure' (Protocol in workflow.md)
+    - [x] Write tests for navigation links and active states.
+    - [x] Build the sidebar component with links to Dashboard, Listings, Tenants, and Finance.
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Routing & Base Structure' (Protocol in workflow.md) [f7006ae]
 
 ## Phase 2: Data Access & Stats
 - [ ] Task: Implement data fetching logic for Dashboard statistics.
