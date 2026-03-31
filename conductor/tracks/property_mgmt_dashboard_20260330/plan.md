@@ -1,7 +1,7 @@
 # Implementation Plan: Property Management Dashboard
 
 ## Phase 1: Routing & Base Structure
-- [ ] Task: Create dynamic route `/agent/dashboard`.
+- [x] Task: Create dynamic route `/agent/dashboard`. [d1fb6d9]
     - [ ] Write tests for page accessibility and initial render.
     - [ ] Set up the page component structure with Layout, Header, and Main content area.
 - [ ] Task: Implement Dashboard Sidebar/Navigation.
