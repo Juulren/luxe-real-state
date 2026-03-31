@@ -1,0 +1,45 @@
+# Implementation Plan: Property Details Screen
+
+## Phase 1: Data Model & Dynamic Routing
+- [ ] Task: Define property fetching logic in `lib/user-actions.ts`.
+    - [ ] Write tests for fetching property details by ID from Supabase.
+    - [ ] Implement `fetchPropertyById` function.
+- [ ] Task: Create dynamic route and SEO metadata.
+    - [ ] Write tests for `generateMetadata` in the property details page.
+    - [ ] Create `app/properties/[id]/page.tsx` with dynamic metadata support.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Data Model & Dynamic Routing' (Protocol in workflow.md)
+
+## Phase 2: UI - Property Information Display
+- [ ] Task: Implement Image Gallery component.
+    - [ ] Write tests for the gallery rendering and interaction.
+    - [ ] Build `PropertyGallery` component with responsive design.
+- [ ] Task: Build Property Details Layout.
+    - [ ] Write tests for rendering property price, title, specs, and description.
+    - [ ] Implement the main content section of the property page.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI - Property Information Display' (Protocol in workflow.md)
+
+## Phase 3: Interactive Features
+- [ ] Task: Implement 'Favorite/Save' functionality.
+    - [ ] Write tests for toggling favorite status.
+    - [ ] Integrate favorite toggle into the property details page.
+- [ ] Task: Implement 'Share' functionality.
+    - [ ] Write tests for the share feature (copy to clipboard).
+    - [ ] Add the Share button with a feedback toast.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Interactive Features' (Protocol in workflow.md)
+
+## Phase 4: Inquiry & Scheduling (Modals)
+- [ ] Task: Create Reusable Modal and Inquiry Form.
+    - [ ] Write tests for form validation and submission.
+    - [ ] Build `InquiryModal` with fields for name, email, phone, and message/date.
+- [ ] Task: Integrate Modals into Property Page.
+    - [ ] Write tests for modal open/close states.
+    - [ ] Connect "Contact Agent" and "Schedule Visit" buttons to the `InquiryModal`.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry & Scheduling' (Protocol in workflow.md)
+
+## Phase 5: Final Polish & Refinement
+- [ ] Task: Verify Responsiveness and Accessibility.
+    - [ ] Audit the page on mobile and tablet viewports.
+    - [ ] Ensure proper ARIA labels and keyboard navigation for interactive elements.
+- [ ] Task: Final end-to-end testing and linting.
+    - [ ] Run full test suite and `npm run lint`.
+- [ ] Task: Conductor - User Manual Verification 'Phase 5: Final Polish & Refinement' (Protocol in workflow.md)
