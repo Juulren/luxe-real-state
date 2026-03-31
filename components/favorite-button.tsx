@@ -54,6 +54,8 @@ export function FavoriteButton({
       variant={variant}
       disabled={isLoading}
       onClick={toggleFavorite}
+      aria-label={isFavorite ? "Remove from favorites" : "Save to favorites"}
+      aria-pressed={isFavorite}
       className={cn("flex-1 flex gap-2", className)}
     >
       <Heart 

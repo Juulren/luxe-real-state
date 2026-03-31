@@ -15,18 +15,22 @@ describe('FavoriteButton', () => {
 
   it('renders correctly with initial favorite status', () => {
     const { unmount } = render(<FavoriteButton propertyId={propertyId} initialIsFavorite={false} userId={userId} />);
-    expect(screen.getByRole('button', { name: /save/i })).toBeInTheDocument();
+    const saveButton = screen.getByRole('button', { name: /save to favorites/i });
+    expect(saveButton).toBeInTheDocument();
+    expect(saveButton).toHaveAttribute('aria-pressed', 'false');
     unmount();
     
     render(<FavoriteButton propertyId={propertyId} initialIsFavorite={true} userId={userId} />);
-    expect(screen.getByRole('button', { name: /saved/i })).toBeInTheDocument();
+    const savedButton = screen.getByRole('button', { name: /remove from favorites/i });
+    expect(savedButton).toBeInTheDocument();
+    expect(savedButton).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('toggles from not favorite to favorite when clicked', async () => {
     (userActions.addFavorite as jest.Mock).mockResolvedValue(null);
     
     render(<FavoriteButton propertyId={propertyId} initialIsFavorite={false} userId={userId} />);
-    const button = screen.getByRole('button', { name: /save/i });
+    const button = screen.getByRole('button', { name: /save to favorites/i });
     
     fireEvent.click(button);
     
@@ -34,14 +38,14 @@ describe('FavoriteButton', () => {
       expect(userActions.addFavorite).toHaveBeenCalledWith(userId, propertyId);
     });
     
-    expect(screen.getByRole('button', { name: /saved/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /remove from favorites/i })).toBeInTheDocument();
   });
 
   it('toggles from favorite to not favorite when clicked', async () => {
     (userActions.removeFavorite as jest.Mock).mockResolvedValue(null);
     
     render(<FavoriteButton propertyId={propertyId} initialIsFavorite={true} userId={userId} />);
-    const button = screen.getByRole('button', { name: /saved/i });
+    const button = screen.getByRole('button', { name: /remove from favorites/i });
     
     fireEvent.click(button);
     
@@ -49,13 +53,13 @@ describe('FavoriteButton', () => {
       expect(userActions.removeFavorite).toHaveBeenCalledWith(userId, propertyId);
     });
     
-    expect(screen.getByRole('button', { name: /save/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /save to favorites/i })).toBeInTheDocument();
   });
 
   it('shows alert if not logged in', () => {
     window.alert = jest.fn();
     render(<FavoriteButton propertyId={propertyId} initialIsFavorite={false} />);
-    const button = screen.getByRole('button', { name: /save/i });
+    const button = screen.getByRole('button', { name: /save to favorites/i });
     
     fireEvent.click(button);
     

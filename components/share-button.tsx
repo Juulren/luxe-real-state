@@ -33,6 +33,7 @@ export function ShareButton({
     <Button
       variant={variant}
       onClick={handleShare}
+      aria-label={copied ? "URL copied to clipboard" : "Share property listing"}
       className={cn("flex-1 flex gap-2", className)}
     >
       {copied ? (

@@ -45,6 +45,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
             <button
               key={index}
               onClick={() => setActiveImageIndex(index)}
+              aria-label={`View image ${index + 1}`}
               className={cn(
                 "relative aspect-square w-20 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all",
                 activeImageIndex === index ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"
