@@ -31,7 +31,7 @@
 - [x] Task: Create Reusable Modal and Inquiry Form. [ade0172]
     - [x] Write tests for form validation and submission.
     - [x] Build `InquiryModal` with fields for name, email, phone, and message/date.
-- [ ] Task: Integrate Modals into Property Page.
+- [~] Task: Integrate Modals into Property Page.
     - [ ] Write tests for modal open/close states.
     - [ ] Connect "Contact Agent" and "Schedule Visit" buttons to the `InquiryModal`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry & Scheduling' (Protocol in workflow.md)

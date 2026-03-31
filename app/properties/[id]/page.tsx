@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { PropertyGallery } from '@/components/property-gallery';
 import { FavoriteButton } from '@/components/favorite-button';
 import { ShareButton } from '@/components/share-button';
+import { PropertyActions } from '@/components/property-actions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -118,14 +119,10 @@ export default async function PropertyDetailsPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 mt-2">
-                <Button size="lg" className="w-full text-lg font-semibold py-6">
-                  Schedule a Visit
-                </Button>
-                <Button size="lg" variant="outline" className="w-full text-lg font-semibold py-6">
-                  Contact Agent
-                </Button>
-              </div>
+              <PropertyActions 
+                propertyId={property.id} 
+                propertyTitle={property.title} 
+              />
 
               <div className="flex gap-2 mt-2">
                 <FavoriteButton 
