@@ -13,6 +13,11 @@ export interface User {
   created_at?: string;
 }
 
+/**
+ * Fetches all users from the profiles table.
+ * 
+ * @returns {Promise<User[]>} A list of users.
+ */
 export const fetchUsers = async (): Promise<User[]> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
@@ -28,6 +33,13 @@ export const fetchUsers = async (): Promise<User[]> => {
   return (data as User[]) || [];
 };
 
+/**
+ * Updates a user's profile information.
+ * 
+ * @param {string} userId - The ID of the user to update.
+ * @param {Partial<User>} updates - The fields to update.
+ * @returns {Promise<PostgrestError | null>} An error object if the update failed, or null if successful.
+ */
 export const updateUser = async (userId: string, updates: Partial<User>): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
@@ -43,6 +55,12 @@ export const updateUser = async (userId: string, updates: Partial<User>): Promis
   return null;
 };
 
+/**
+ * Deletes a user profile.
+ * 
+ * @param {string} userId - The ID of the user to delete.
+ * @returns {Promise<PostgrestError | null>} An error object if the deletion failed, or null if successful.
+ */
 export const deleteUser = async (userId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
@@ -58,6 +76,12 @@ export const deleteUser = async (userId: string): Promise<PostgrestError | null>
   return null;
 };
 
+/**
+ * Fetches all favorite properties for a specific user.
+ * 
+ * @param {string} userId - The ID of the user.
+ * @returns {Promise<Property[]>} A list of favorite properties.
+ */
 export const fetchFavorites = async (userId: string): Promise<Property[]> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
@@ -74,6 +98,13 @@ export const fetchFavorites = async (userId: string): Promise<Property[]> => {
   return (data as unknown as { properties: Property }[] | null)?.map((fav) => fav.properties) || [];
 };
 
+/**
+ * Removes a property from a user's favorites.
+ * 
+ * @param {string} userId - The ID of the user.
+ * @param {string} propertyId - The ID of the property to remove.
+ * @returns {Promise<PostgrestError | null>} An error object if the removal failed, or null if successful.
+ */
 export const removeFavorite = async (userId: string, propertyId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
@@ -89,6 +120,13 @@ export const removeFavorite = async (userId: string, propertyId: string): Promis
   return null;
 };
 
+/**
+ * Adds a property to a user's favorites.
+ * 
+ * @param {string} userId - The ID of the user.
+ * @param {string} propertyId - The ID of the property to add.
+ * @returns {Promise<PostgrestError | null>} An error object if the addition failed, or null if successful.
+ */
 export const addFavorite = async (userId: string, propertyId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
@@ -113,6 +151,12 @@ export interface InquiryData {
   type: 'Inquiry' | 'Visit';
 }
 
+/**
+ * Submits a property inquiry or visit request.
+ * 
+ * @param {InquiryData} inquiryData - The inquiry details.
+ * @returns {Promise<PostgrestError | null>} An error object if the submission failed, or null if successful.
+ */
 export const submitInquiry = async (inquiryData: InquiryData): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
@@ -127,6 +171,11 @@ export const submitInquiry = async (inquiryData: InquiryData): Promise<Postgrest
   return null;
 };
 
+/**
+ * Fetches dashboard statistics for the current agent.
+ * 
+ * @returns {Promise<{ total: number; active: number; pending: number }>} Dashboard stats.
+ */
 export const fetchDashboardStats = async (): Promise<{ total: number; active: number; pending: number }> => {
   const supabase = getSupabaseClient();
   
@@ -159,6 +208,14 @@ export const fetchDashboardStats = async (): Promise<{ total: number; active: nu
   };
 };
 
+/**
+ * Fetches a paginated list of properties for the agent's portfolio.
+ * 
+ * @param {Object} params - Pagination parameters.
+ * @param {number} [params.page=1] - The page number to fetch.
+ * @param {number} [params.pageSize=10] - The number of items per page.
+ * @returns {Promise<{ data: Property[]; totalCount: number }>} A list of properties and the total count.
+ */
 export const fetchAgentProperties = async ({ page = 1, pageSize = 10 }: { page?: number; pageSize?: number }): Promise<{ data: Property[]; totalCount: number }> => {
   const supabase = getSupabaseClient();
   const from = (page - 1) * pageSize;
@@ -181,6 +238,12 @@ export const fetchAgentProperties = async ({ page = 1, pageSize = 10 }: { page?:
   };
 };
 
+/**
+ * Fetches a single property by its ID.
+ * 
+ * @param {string} propertyId - The ID of the property to fetch.
+ * @returns {Promise<Property | null>} The property data, or null if not found.
+ */
 export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
@@ -197,6 +260,12 @@ export const fetchPropertyById = async (propertyId: string): Promise<Property | 
   return data as Property;
 };
 
+/**
+ * Deletes a property by its ID.
+ * 
+ * @param {string} propertyId - The ID of the property to delete.
+ * @returns {Promise<PostgrestError | null>} An error object if the deletion failed, or null if successful.
+ */
 export const deleteProperty = async (propertyId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
