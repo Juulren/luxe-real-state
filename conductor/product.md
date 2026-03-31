@@ -8,6 +8,7 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 
 ## Target Audience
 - **Real Estate Agents:** Primary users focused on listing properties, tracking analytics, and managing potential buyers.
+- **Potential Buyers/Renters:** Users looking for properties, viewing details, and submitting inquiries.
 
 ## Core Goals
 - **Efficient Management:** Provide a centralized dashboard for real estate agents to manage all their listings and interactions in one place.
@@ -15,6 +16,8 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 
 ## Key Features
 - **Property Listings Management:** Dynamic forms for adding and editing property details, including high-quality image uploads, geolocalized positions (PostGIS), and rich descriptions with amenities.
+- **Public Property Listings:** Comprehensive, SEO-optimized details for each property, including image galleries and specifications.
+- **Lead Generation:** Interactive tools for users to submit inquiries and schedule property visits directly from the listings.
 - **Agent Dashboard:** A comprehensive overview of active listings, lead inquiries, and performance metrics.
 - **Favorites Management:** A dedicated space for users to save and manage properties they are interested in, with real-time updates and persistence.
 - **User Management (Admin/Agent):** A centralized directory for managing user roles and profiles, allowing admins and agents to view, edit, and delete user information.
