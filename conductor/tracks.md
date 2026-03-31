@@ -9,7 +9,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Implement the Property Details Screen**
+- [x] **Track: Implement the Property Details Screen**
 *Link: [./tracks/property_details_screen_20260329/](./tracks/property_details_screen_20260329/)*
 
 ---
