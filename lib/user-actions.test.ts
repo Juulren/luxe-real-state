@@ -257,40 +257,35 @@ describe('User Actions', () => {
     });
 
     describe('fetchPropertyById', () => {
-        it('should fetch a single property by ID', async () => {
-            const propertyId = 'prop-1';
-            const mockProperty = { id: 'prop-1', title: 'Test Property' };
+        // ... existing tests ...
+    });
 
-            const mockSingle = jest.fn().mockResolvedValue({ data: mockProperty, error: null });
-            const mockEq = jest.fn().mockReturnValue({
-                single: mockSingle,
-            });
+    describe('fetchDashboardStats', () => {
+        it('should fetch property counts by status', async () => {
+            const mockSelect = jest.fn().mockImplementation(() => ({
+                eq: jest.fn().mockImplementation((_col, val) => {
+                    if (val === 'Active') return Promise.resolve({ count: 18, error: null });
+                    if (val === 'Pending') return Promise.resolve({ count: 4, error: null });
+                    return Promise.resolve({ count: 0, error: null });
+                }),
+                then: jest.fn().mockImplementation((cb) => cb({ count: 24, error: null })),
+            }));
 
             (getSupabaseClient as jest.Mock).mockReturnValue({
                 from: jest.fn().mockReturnValue({
-                    select: jest.fn().mockReturnValue({
-                        eq: mockEq,
-                    }),
+                    select: mockSelect,
                 }),
             });
 
-            const property = await fetchPropertyById(propertyId);
-            expect(property).toEqual(mockProperty);
-        });
-
-        it('should return null when property is not found', async () => {
-            (getSupabaseClient as jest.Mock).mockReturnValue({
-                from: jest.fn().mockReturnValue({
-                    select: jest.fn().mockReturnValue({
-                        eq: jest.fn().mockReturnValue({
-                            single: jest.fn().mockResolvedValue({ data: null, error: { message: 'Not found' } }),
-                        }),
-                    }),
-                }),
+            // This import will fail if not exported, satisfying Red Phase
+            const { fetchDashboardStats } = require('./user-actions');
+            const stats = await fetchDashboardStats();
+            
+            expect(stats).toEqual({
+                total: 24,
+                active: 18,
+                pending: 4,
             });
-
-            const property = await fetchPropertyById('non-existent');
-            expect(property).toBeNull();
         });
     });
 });

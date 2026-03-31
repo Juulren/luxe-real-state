@@ -127,6 +127,38 @@ export const submitInquiry = async (inquiryData: InquiryData): Promise<Postgrest
   return null;
 };
 
+export const fetchDashboardStats = async (): Promise<{ total: number; active: number; pending: number }> => {
+  const supabase = getSupabaseClient();
+  
+  // Total properties
+  const { count: total, error: totalError } = await supabase
+    .from('properties')
+    .select('*', { count: 'exact', head: true });
+
+  // Active properties
+  const { count: active, error: activeError } = await supabase
+    .from('properties')
+    .select('*', { count: 'exact', head: true })
+    .eq('status', 'Active');
+
+  // Pending properties
+  const { count: pending, error: pendingError } = await supabase
+    .from('properties')
+    .select('*', { count: 'exact', head: true })
+    .eq('status', 'Pending');
+
+  if (totalError || activeError || pendingError) {
+    console.error('Error fetching dashboard stats:', totalError || activeError || pendingError);
+    return { total: 0, active: 0, pending: 0 };
+  }
+
+  return {
+    total: total || 0,
+    active: active || 0,
+    pending: pending || 0,
+  };
+};
+
 export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
