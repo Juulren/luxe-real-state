@@ -30,7 +30,7 @@
     - [x] Build `Pagination` component and integrate with the list.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Property List & Pagination' (Protocol in workflow.md) [a51a923]
 
-## Phase 4: CRUD Actions & Interactivity
+## Phase 4: CRUD Actions & Interactivity [checkpoint: dfdf457]
 - [x] Task: Implement Delete Functionality. [cdcaca5]
     - [x] Write tests for delete service and confirmation dialog logic.
     - [x] Build `DeleteConfirmationDialog` component.
@@ -38,7 +38,7 @@
 - [x] Task: Implement Action Header (Filter & Add). [289985a]
     - [x] Write tests for button clicks and navigation.
     - [x] Build the header with "Filter" and "Add New Property" triggers.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: CRUD Actions & Interactivity' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: CRUD Actions & Interactivity' (Protocol in workflow.md) [dfdf457]
 
 ## Phase 5: Final Refinement
 - [ ] Task: Accessibility and Performance Audit.
