@@ -9,14 +9,14 @@
     - [x] Create `app/properties/[id]/page.tsx` with dynamic metadata support.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Data Model & Dynamic Routing' (Protocol in workflow.md) [2fa9655]
 
-## Phase 2: UI - Property Information Display
+## Phase 2: UI - Property Information Display [checkpoint: 3430a28]
 - [x] Task: Implement Image Gallery component. [8910506]
     - [x] Write tests for the gallery rendering and interaction.
     - [x] Build `PropertyGallery` component with responsive design.
 - [x] Task: Build Property Details Layout. [fff49bb]
     - [x] Write tests for rendering property price, title, specs, and description.
     - [x] Implement the main content section of the property page.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI - Property Information Display' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: UI - Property Information Display' (Protocol in workflow.md) [3430a28]
 
 ## Phase 3: Interactive Features
 - [ ] Task: Implement 'Favorite/Save' functionality.
