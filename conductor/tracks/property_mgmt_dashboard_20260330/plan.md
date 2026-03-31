@@ -44,6 +44,6 @@
 - [x] Task: Accessibility and Performance Audit. [31fe51f]
     - [x] Ensure correct ARIA roles and keyboard navigation for all interactive elements.
     - [x] Verify image optimization and loading states.
-- [ ] Task: Final end-to-end testing and linting.
+- [~] Task: Final end-to-end testing and linting.
     - [ ] Run full test suite and `npm run lint`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Final Refinement' (Protocol in workflow.md)

@@ -2,6 +2,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react"
 import { AgentPropertyManagement } from "./agent-property-management"
 import { deleteProperty } from "../lib/user-actions"
 import { useRouter } from "next/navigation"
+import { Property } from "../lib/mock-data"
 
 jest.mock("../lib/user-actions", () => ({
   deleteProperty: jest.fn(),
@@ -34,7 +35,7 @@ describe("AgentPropertyManagement", () => {
     (useRouter as jest.Mock).mockReturnValue({ refresh: jest.fn() })
     render(
       <AgentPropertyManagement
-        properties={mockProperties as any}
+        properties={mockProperties as unknown as Property[]}
         totalCount={1}
         currentPage={1}
         pageSize={5}
@@ -49,7 +50,7 @@ describe("AgentPropertyManagement", () => {
     (useRouter as jest.Mock).mockReturnValue({ refresh: jest.fn() })
     render(
       <AgentPropertyManagement
-        properties={mockProperties as any}
+        properties={mockProperties as unknown as Property[]}
         totalCount={1}
         currentPage={1}
         pageSize={5}
@@ -67,7 +68,7 @@ describe("AgentPropertyManagement", () => {
 
     render(
       <AgentPropertyManagement
-        properties={mockProperties as any}
+        properties={mockProperties as unknown as Property[]}
         totalCount={1}
         currentPage={1}
         pageSize={5}
