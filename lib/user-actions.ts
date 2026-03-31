@@ -159,6 +159,28 @@ export const fetchDashboardStats = async (): Promise<{ total: number; active: nu
   };
 };
 
+export const fetchAgentProperties = async ({ page = 1, pageSize = 10 }: { page?: number; pageSize?: number }): Promise<{ data: Property[]; totalCount: number }> => {
+  const supabase = getSupabaseClient();
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+
+  const { data, error, count } = await supabase
+    .from('properties')
+    .select('*', { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .range(from, to);
+
+  if (error) {
+    console.error('Error fetching agent properties:', error);
+    return { data: [], totalCount: 0 };
+  }
+
+  return {
+    data: (data as Property[]) || [],
+    totalCount: count || 0,
+  };
+};
+
 export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase

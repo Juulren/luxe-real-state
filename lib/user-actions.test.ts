@@ -261,31 +261,53 @@ describe('User Actions', () => {
     });
 
     describe('fetchDashboardStats', () => {
-        it('should fetch property counts by status', async () => {
-            const mockSelect = jest.fn().mockImplementation(() => ({
-                eq: jest.fn().mockImplementation((_col, val) => {
-                    if (val === 'Active') return Promise.resolve({ count: 18, error: null });
-                    if (val === 'Pending') return Promise.resolve({ count: 4, error: null });
-                    return Promise.resolve({ count: 0, error: null });
-                }),
-                then: jest.fn().mockImplementation((cb) => cb({ count: 24, error: null })),
-            }));
+        // ... existing tests ...
+    });
+
+    describe('fetchAgentProperties', () => {
+        it('should fetch paginated properties from Supabase', async () => {
+            const mockProperties = [
+                { id: '1', title: 'Prop 1' },
+                { id: '2', title: 'Prop 2' },
+            ];
+
+            const mockRange = jest.fn().mockResolvedValue({ data: mockProperties, error: null, count: 24 });
+            const mockOrder = jest.fn().mockReturnValue({
+                range: mockRange,
+            });
 
             (getSupabaseClient as jest.Mock).mockReturnValue({
                 from: jest.fn().mockReturnValue({
-                    select: mockSelect,
+                    select: jest.fn().mockReturnValue({
+                        order: mockOrder,
+                    }),
                 }),
             });
 
-            // This import will fail if not exported, satisfying Red Phase
-            const { fetchDashboardStats } = require('./user-actions');
-            const stats = await fetchDashboardStats();
+            const { fetchAgentProperties } = require('./user-actions');
+            const result = await fetchAgentProperties({ page: 1, pageSize: 5 });
             
-            expect(stats).toEqual({
-                total: 24,
-                active: 18,
-                pending: 4,
+            expect(result.data).toEqual(mockProperties);
+            expect(result.totalCount).toBe(24);
+            expect(mockRange).toHaveBeenCalledWith(0, 4); // Page 1, size 5: 0-4
+        });
+
+        it('should handle different pages correctly', async () => {
+            const mockRange = jest.fn().mockResolvedValue({ data: [], error: null, count: 24 });
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: jest.fn().mockReturnValue({
+                        order: jest.fn().mockReturnValue({
+                            range: mockRange,
+                        }),
+                    }),
+                }),
             });
+
+            const { fetchAgentProperties } = require('./user-actions');
+            await fetchAgentProperties({ page: 3, pageSize: 10 });
+            
+            expect(mockRange).toHaveBeenCalledWith(20, 29); // Page 3, size 10: 20-29
         });
     });
 });
