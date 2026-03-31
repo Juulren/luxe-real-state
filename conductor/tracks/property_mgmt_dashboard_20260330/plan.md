@@ -35,9 +35,9 @@
     - [x] Write tests for delete service and confirmation dialog logic.
     - [x] Build `DeleteConfirmationDialog` component.
     - [x] Integrate deletion with the property list and Supabase.
-- [ ] Task: Implement Action Header (Filter & Add).
-    - [ ] Write tests for button clicks and navigation.
-    - [ ] Build the header with "Filter" and "Add New Property" triggers.
+- [x] Task: Implement Action Header (Filter & Add). [289985a]
+    - [x] Write tests for button clicks and navigation.
+    - [x] Build the header with "Filter" and "Add New Property" triggers.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: CRUD Actions & Interactivity' (Protocol in workflow.md)
 
 ## Phase 5: Final Refinement
