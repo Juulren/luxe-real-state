@@ -1,8 +1,9 @@
 import { getSupabaseClient } from './supabase';
 import { Property } from './mock-data';
+import { PostgrestError } from '@supabase/supabase-js';
 
 export type UserRole = 'Admin' | 'Agent' | 'Client';
-// ... existing User interface ...
+
 export interface User {
   id: string;
   full_name: string;
@@ -13,7 +14,6 @@ export interface User {
 }
 
 export const fetchUsers = async (): Promise<User[]> => {
-// ... existing fetchUsers ...
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
     .from('profiles')
@@ -28,8 +28,7 @@ export const fetchUsers = async (): Promise<User[]> => {
   return (data as User[]) || [];
 };
 
-export const updateUser = async (userId: string, updates: Partial<User>): Promise<any | null> => {
-// ... existing updateUser ...
+export const updateUser = async (userId: string, updates: Partial<User>): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('profiles')
@@ -44,8 +43,7 @@ export const updateUser = async (userId: string, updates: Partial<User>): Promis
   return null;
 };
 
-export const deleteUser = async (userId: string): Promise<any | null> => {
-// ... existing deleteUser ...
+export const deleteUser = async (userId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('profiles')
@@ -76,7 +74,7 @@ export const fetchFavorites = async (userId: string): Promise<Property[]> => {
   return (data as unknown as { properties: Property }[] | null)?.map((fav) => fav.properties) || [];
 };
 
-export const removeFavorite = async (userId: string, propertyId: string): Promise<any | null> => {
+export const removeFavorite = async (userId: string, propertyId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('user_favorites')
@@ -91,7 +89,7 @@ export const removeFavorite = async (userId: string, propertyId: string): Promis
   return null;
 };
 
-export const addFavorite = async (userId: string, propertyId: string): Promise<any | null> => {
+export const addFavorite = async (userId: string, propertyId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('user_favorites')
@@ -115,7 +113,7 @@ export interface InquiryData {
   type: 'Inquiry' | 'Visit';
 }
 
-export const submitInquiry = async (inquiryData: InquiryData): Promise<any | null> => {
+export const submitInquiry = async (inquiryData: InquiryData): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
   const { error } = await supabase
     .from('inquiries')

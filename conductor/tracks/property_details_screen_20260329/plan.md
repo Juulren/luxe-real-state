@@ -40,6 +40,6 @@
 - [x] Task: Verify Responsiveness and Accessibility. [ddd06e1]
     - [x] Audit the page on mobile and tablet viewports.
     - [x] Ensure proper ARIA labels and keyboard navigation for interactive elements.
-- [ ] Task: Final end-to-end testing and linting.
+- [~] Task: Final end-to-end testing and linting.
     - [ ] Run full test suite and `npm run lint`.
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Final Polish & Refinement' (Protocol in workflow.md)

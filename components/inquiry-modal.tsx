@@ -84,7 +84,7 @@ export function InquiryModal({
             <div>
               <h2 className="text-2xl font-bold">Inquiry sent successfully!</h2>
               <p className="text-muted-foreground mt-2">
-                We've received your request for {propertyTitle}. An agent will contact you shortly.
+                We&apos;ve received your request for {propertyTitle}. An agent will contact you shortly.
               </p>
             </div>
           </div>
@@ -93,7 +93,7 @@ export function InquiryModal({
             <DialogHeader>
               <DialogTitle>{type === 'Inquiry' ? 'Contact Agent' : 'Schedule a Visit'}</DialogTitle>
               <DialogDescription>
-                Interested in {propertyTitle}? Fill out the form below and we'll get back to you.
+                Interested in {propertyTitle}? Fill out the form below and we&apos;ll get back to you.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="grid gap-4 py-4">

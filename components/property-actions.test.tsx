@@ -3,7 +3,7 @@ import { PropertyActions } from './property-actions';
 
 // Mock InquiryModal to avoid rendering its internals
 jest.mock('./inquiry-modal', () => ({
-  InquiryModal: ({ isOpen, type }: any) => isOpen ? <div data-testid="mock-modal">{type}</div> : null
+  InquiryModal: ({ isOpen, type }: { isOpen: boolean; type: string }) => isOpen ? <div data-testid="mock-modal">{type}</div> : null
 }));
 
 describe('PropertyActions', () => {

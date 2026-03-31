@@ -1,12 +1,10 @@
 import { fetchPropertyById, fetchFavorites } from '@/lib/user-actions';
-import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { PropertyGallery } from '@/components/property-gallery';
 import { FavoriteButton } from '@/components/favorite-button';
 import { ShareButton } from '@/components/share-button';
 import { PropertyActions } from '@/components/property-actions';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatPrice, formatArea } from '@/lib/utils';
 import { Bed, Bath, Maximize, MapPin } from 'lucide-react';

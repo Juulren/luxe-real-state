@@ -2,8 +2,6 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { ShareButton } from './share-button';
 
 describe('ShareButton', () => {
-  const propertyTitle = 'The Glass Pavilion';
-
   beforeEach(() => {
     // Mock clipboard API
     Object.assign(navigator, {
