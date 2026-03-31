@@ -9,12 +9,12 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+## Archive
+
 - [x] **Track: Implement the Property Details Screen**
-*Link: [./tracks/property_details_screen_20260329/](./tracks/property_details_screen_20260329/)*
+*Link: [./archive/property_details_screen_20260329/](./archive/property_details_screen_20260329/)*
 
 ---
-
-## Archive
 
 - [x] **Track: Personal list screen per user who can "favorite" the places they like**
 *Link: [./archive/favorites_list_screen_20260328/](./archive/favorites_list_screen_20260328/)*
