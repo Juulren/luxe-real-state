@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, fetchPropertyById } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, fetchPropertyById } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -181,6 +181,37 @@ describe('User Actions', () => {
             });
 
             const error = await removeFavorite('user-1', 'prop-1');
+            expect(error).toEqual(mockError);
+        });
+    });
+
+    describe('addFavorite', () => {
+        it('should add a favorite for a user', async () => {
+            const userId = 'user-1';
+            const propertyId = 'prop-1';
+
+            const mockInsert = jest.fn().mockResolvedValue({ error: null });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    insert: mockInsert,
+                }),
+            });
+
+            const error = await addFavorite(userId, propertyId);
+            expect(error).toBeNull();
+            expect(mockInsert).toHaveBeenCalledWith({ user_id: userId, property_id: propertyId });
+        });
+
+        it('should return an error when addition fails', async () => {
+            const mockError = { message: 'Addition failed' };
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    insert: jest.fn().mockResolvedValue({ error: mockError }),
+                }),
+            });
+
+            const error = await addFavorite('user-1', 'prop-1');
             expect(error).toEqual(mockError);
         });
     });
