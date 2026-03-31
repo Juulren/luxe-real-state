@@ -27,14 +27,14 @@
     - [x] Add the Share button with a feedback toast.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Interactive Features' (Protocol in workflow.md) [092b859]
 
-## Phase 4: Inquiry & Scheduling (Modals)
+## Phase 4: Inquiry & Scheduling (Modals) [checkpoint: 258f9d9]
 - [x] Task: Create Reusable Modal and Inquiry Form. [ade0172]
     - [x] Write tests for form validation and submission.
     - [x] Build `InquiryModal` with fields for name, email, phone, and message/date.
 - [x] Task: Integrate Modals into Property Page. [5627723]
     - [x] Write tests for modal open/close states.
     - [x] Connect "Contact Agent" and "Schedule Visit" buttons to the `InquiryModal`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Inquiry & Scheduling' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Inquiry & Scheduling' (Protocol in workflow.md) [258f9d9]
 
 ## Phase 5: Final Polish & Refinement
 - [ ] Task: Verify Responsiveness and Accessibility.
