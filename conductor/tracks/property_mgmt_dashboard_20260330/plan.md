@@ -9,14 +9,14 @@
     - [x] Build the sidebar component with links to Dashboard, Listings, Tenants, and Finance.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Routing & Base Structure' (Protocol in workflow.md) [f7006ae]
 
-## Phase 2: Data Access & Stats
+## Phase 2: Data Access & Stats [checkpoint: a028d88]
 - [x] Task: Implement data fetching logic for Dashboard statistics. [c5a3154]
-    - [ ] Write unit tests for the fetching service (mock Supabase).
-    - [ ] Create a service to retrieve Total, Active, and Pending counts from Supabase.
+    - [x] Write unit tests for the fetching service (mock Supabase).
+    - [x] Create a service to retrieve Total, Active, and Pending counts from Supabase.
 - [x] Task: Build Summary Stats Section. [4b5760c]
-    - [ ] Write tests for rendering stats cards with correct labels and values.
-    - [ ] Implement `SummaryStats` component with responsive grid layout.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Access & Stats' (Protocol in workflow.md)
+    - [x] Write tests for rendering stats cards with correct labels and values.
+    - [x] Implement `SummaryStats` component with responsive grid layout.
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Data Access & Stats' (Protocol in workflow.md) [a028d88]
 
 ## Phase 3: Property List & Pagination
 - [ ] Task: Implement Property List fetching with Pagination.
