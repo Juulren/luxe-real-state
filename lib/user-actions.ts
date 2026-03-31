@@ -91,6 +91,20 @@ export const removeFavorite = async (userId: string, propertyId: string): Promis
   return null;
 };
 
+export const addFavorite = async (userId: string, propertyId: string): Promise<any | null> => {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase
+    .from('user_favorites')
+    .insert({ user_id: userId, property_id: propertyId });
+
+  if (error) {
+    console.error('Error adding favorite:', error);
+    return error;
+  }
+
+  return null;
+};
+
 export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase

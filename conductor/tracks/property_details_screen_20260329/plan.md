@@ -19,7 +19,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: UI - Property Information Display' (Protocol in workflow.md) [3430a28]
 
 ## Phase 3: Interactive Features
-- [ ] Task: Implement 'Favorite/Save' functionality.
+- [~] Task: Implement 'Favorite/Save' functionality.
     - [ ] Write tests for toggling favorite status.
     - [ ] Integrate favorite toggle into the property details page.
 - [ ] Task: Implement 'Share' functionality.

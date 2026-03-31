@@ -1,12 +1,13 @@
-import { fetchPropertyById } from '@/lib/user-actions';
+import { fetchPropertyById, fetchFavorites } from '@/lib/user-actions';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { PropertyGallery } from '@/components/property-gallery';
+import { FavoriteButton } from '@/components/favorite-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatPrice, formatArea } from '@/lib/utils';
-import { Bed, Bath, Maximize, MapPin, Share2, Heart } from 'lucide-react';
+import { Bed, Bath, Maximize, MapPin, Share2 } from 'lucide-react';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -41,6 +42,11 @@ export default async function PropertyDetailsPage({ params }: Props) {
       </div>
     );
   }
+
+  // Mock user for now - in a real app, this would come from an auth session
+  const userId = 'user_123';
+  const favorites = await fetchFavorites(userId);
+  const isFavorite = favorites.some(fav => fav.id === property.id);
 
   return (
     <div className="container mx-auto py-8 px-4 max-w-7xl">
@@ -121,10 +127,11 @@ export default async function PropertyDetailsPage({ params }: Props) {
               </div>
 
               <div className="flex gap-2 mt-2">
-                <Button variant="ghost" className="flex-1 flex gap-2">
-                  <Heart className="h-5 w-5" />
-                  Save
-                </Button>
+                <FavoriteButton 
+                  propertyId={property.id} 
+                  initialIsFavorite={isFavorite} 
+                  userId={userId} 
+                />
                 <Button variant="ghost" className="flex-1 flex gap-2">
                   <Share2 className="h-5 w-5" />
                   Share

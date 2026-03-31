@@ -41,6 +41,7 @@ describe('PropertyDetailsPage', () => {
   describe('Page Component', () => {
     it('should render property details when property exists', async () => {
       (userActions.fetchPropertyById as jest.Mock).mockResolvedValue(mockProperty);
+      (userActions.fetchFavorites as jest.Mock).mockResolvedValue([]);
 
       const Page = await PropertyDetailsPage({ params: Promise.resolve({ id: '1' }) });
       render(Page);
