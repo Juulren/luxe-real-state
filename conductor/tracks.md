@@ -4,12 +4,12 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+## Archive
+
 - [x] **Track: setup supabase configuration**
-*Link: [./tracks/setup_supabase_configuration_20260325/](./tracks/setup_supabase_configuration_20260325/)*
+*Link: [./archive/setup_supabase_configuration_20260325/](./archive/setup_supabase_configuration_20260325/)*
 
 ---
-
-## Archive
 
 - [x] **Track: Implement the Property Details Screen**
 *Link: [./archive/property_details_screen_20260329/](./archive/property_details_screen_20260329/)*
