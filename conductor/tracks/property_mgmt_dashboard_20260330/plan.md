@@ -13,7 +13,7 @@
 - [x] Task: Implement data fetching logic for Dashboard statistics. [c5a3154]
     - [ ] Write unit tests for the fetching service (mock Supabase).
     - [ ] Create a service to retrieve Total, Active, and Pending counts from Supabase.
-- [ ] Task: Build Summary Stats Section.
+- [x] Task: Build Summary Stats Section. [4b5760c]
     - [ ] Write tests for rendering stats cards with correct labels and values.
     - [ ] Implement `SummaryStats` component with responsive grid layout.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Access & Stats' (Protocol in workflow.md)
