@@ -31,10 +31,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Property List & Pagination' (Protocol in workflow.md) [a51a923]
 
 ## Phase 4: CRUD Actions & Interactivity
-- [ ] Task: Implement Delete Functionality.
-    - [ ] Write tests for delete service and confirmation dialog logic.
-    - [ ] Build `DeleteConfirmationDialog` component.
-    - [ ] Integrate deletion with the property list and Supabase.
+- [x] Task: Implement Delete Functionality. [cdcaca5]
+    - [x] Write tests for delete service and confirmation dialog logic.
+    - [x] Build `DeleteConfirmationDialog` component.
+    - [x] Integrate deletion with the property list and Supabase.
 - [ ] Task: Implement Action Header (Filter & Add).
     - [ ] Write tests for button clicks and navigation.
     - [ ] Build the header with "Filter" and "Add New Property" triggers.
