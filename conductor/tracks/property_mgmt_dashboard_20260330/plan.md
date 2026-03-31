@@ -10,7 +10,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Routing & Base Structure' (Protocol in workflow.md) [f7006ae]
 
 ## Phase 2: Data Access & Stats
-- [ ] Task: Implement data fetching logic for Dashboard statistics.
+- [x] Task: Implement data fetching logic for Dashboard statistics. [c5a3154]
     - [ ] Write unit tests for the fetching service (mock Supabase).
     - [ ] Create a service to retrieve Total, Active, and Pending counts from Supabase.
 - [ ] Task: Build Summary Stats Section.
