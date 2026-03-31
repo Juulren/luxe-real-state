@@ -1,0 +1,8 @@
+{
+  "track_id": "property_mgmt_dashboard_20260330",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-03-30T09:00:00Z",
+  "updated_at": "2026-03-30T09:00:00Z",
+  "description": "Implement the Property Management Dashboard for agents to manage their property listings."
+}

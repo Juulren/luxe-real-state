@@ -4,6 +4,11 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+- [ ] **Track: Implement the Property Management Dashboard**
+*Link: [./tracks/property_mgmt_dashboard_20260330/](./tracks/property_mgmt_dashboard_20260330/)*
+
+---
+
 ## Archive
 
 - [x] **Track: setup supabase configuration**

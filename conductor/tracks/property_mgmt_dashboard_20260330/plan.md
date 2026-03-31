@@ -1,0 +1,49 @@
+# Implementation Plan: Property Management Dashboard
+
+## Phase 1: Routing & Base Structure
+- [ ] Task: Create dynamic route `/agent/dashboard`.
+    - [ ] Write tests for page accessibility and initial render.
+    - [ ] Set up the page component structure with Layout, Header, and Main content area.
+- [ ] Task: Implement Dashboard Sidebar/Navigation.
+    - [ ] Write tests for navigation links and active states.
+    - [ ] Build the sidebar component with links to Dashboard, Listings, Tenants, and Finance.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Routing & Base Structure' (Protocol in workflow.md)
+
+## Phase 2: Data Access & Stats
+- [ ] Task: Implement data fetching logic for Dashboard statistics.
+    - [ ] Write unit tests for the fetching service (mock Supabase).
+    - [ ] Create a service to retrieve Total, Active, and Pending counts from Supabase.
+- [ ] Task: Build Summary Stats Section.
+    - [ ] Write tests for rendering stats cards with correct labels and values.
+    - [ ] Implement `SummaryStats` component with responsive grid layout.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Data Access & Stats' (Protocol in workflow.md)
+
+## Phase 3: Property List & Pagination
+- [ ] Task: Implement Property List fetching with Pagination.
+    - [ ] Write tests for paginated data retrieval.
+    - [ ] Create a service/hook to fetch property records with limit and offset.
+- [ ] Task: Build Property List Component.
+    - [ ] Write tests for list item rendering (Title, Specs, Badge).
+    - [ ] Implement `PropertyList` using a table or grid format based on viewport.
+- [ ] Task: Implement Pagination Controls.
+    - [ ] Write tests for page switching logic.
+    - [ ] Build `Pagination` component and integrate with the list.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Property List & Pagination' (Protocol in workflow.md)
+
+## Phase 4: CRUD Actions & Interactivity
+- [ ] Task: Implement Delete Functionality.
+    - [ ] Write tests for delete service and confirmation dialog logic.
+    - [ ] Build `DeleteConfirmationDialog` component.
+    - [ ] Integrate deletion with the property list and Supabase.
+- [ ] Task: Implement Action Header (Filter & Add).
+    - [ ] Write tests for button clicks and navigation.
+    - [ ] Build the header with "Filter" and "Add New Property" triggers.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: CRUD Actions & Interactivity' (Protocol in workflow.md)
+
+## Phase 5: Final Refinement
+- [ ] Task: Accessibility and Performance Audit.
+    - [ ] Ensure correct ARIA roles and keyboard navigation for all interactive elements.
+    - [ ] Verify image optimization and loading states.
+- [ ] Task: Final end-to-end testing and linting.
+    - [ ] Run full test suite and `npm run lint`.
+- [ ] Task: Conductor - User Manual Verification 'Phase 5: Final Refinement' (Protocol in workflow.md)
