@@ -1,8 +1,7 @@
 import { fetchDashboardStats, fetchAgentProperties } from '@/lib/user-actions'
 import { AgentStats } from '@/components/agent-stats'
 import { AgentPropertyManagement } from '@/components/agent-property-management'
-import { Plus, Filter } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { AgentDashboardActions } from '@/components/agent-dashboard-actions'
 
 export default async function AgentDashboardPage({
   searchParams,
@@ -28,16 +27,7 @@ export default async function AgentDashboardPage({
             Manage your portfolio and track performance.
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <Button variant="outline" className="hidden sm:flex items-center gap-2">
-            <Filter className="h-4 w-4" />
-            Filter
-          </Button>
-          <Button className="rounded-lg px-4 font-semibold flex items-center gap-2">
-            <Plus className="h-5 w-5" />
-            Add New Property
-          </Button>
-        </div>
+        <AgentDashboardActions />
       </div>
 
       <AgentStats stats={stats} />

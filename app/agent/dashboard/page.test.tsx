@@ -10,15 +10,19 @@ jest.mock('../../../lib/user-actions', () => ({
 
 // Mock components
 jest.mock('../../../components/agent-property-management', () => ({
-  AgentPropertyManagement: ({ properties }: { properties: any[] }) => (
+  AgentPropertyManagement: ({ properties }: { properties: { id: string, title: string, price: number }[] }) => (
     <div data-testid="mock-property-management">
-      {properties.map((p: any) => (
+      {properties.map((p) => (
         <div key={p.id}>
           {p.title} - ${p.price.toLocaleString()}
         </div>
       ))}
     </div>
   )
+}))
+
+jest.mock('../../../components/agent-dashboard-actions', () => ({
+  AgentDashboardActions: () => <div data-testid="mock-dashboard-actions">Actions</div>
 }))
 
 describe('AgentDashboardPage', () => {
