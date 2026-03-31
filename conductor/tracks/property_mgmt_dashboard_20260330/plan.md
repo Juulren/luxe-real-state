@@ -25,7 +25,7 @@
 - [x] Task: Build Property List Component. [a80ae4d]
     - [ ] Write tests for list item rendering (Title, Specs, Badge).
     - [ ] Implement `PropertyList` using a table or grid format based on viewport.
-- [ ] Task: Implement Pagination Controls.
+- [x] Task: Implement Pagination Controls. [2da7b06]
     - [ ] Write tests for page switching logic.
     - [ ] Build `Pagination` component and integrate with the list.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Property List & Pagination' (Protocol in workflow.md)
