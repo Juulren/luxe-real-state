@@ -3,11 +3,12 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { PropertyGallery } from '@/components/property-gallery';
 import { FavoriteButton } from '@/components/favorite-button';
+import { ShareButton } from '@/components/share-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatPrice, formatArea } from '@/lib/utils';
-import { Bed, Bath, Maximize, MapPin, Share2 } from 'lucide-react';
+import { Bed, Bath, Maximize, MapPin } from 'lucide-react';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -132,10 +133,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
                   initialIsFavorite={isFavorite} 
                   userId={userId} 
                 />
-                <Button variant="ghost" className="flex-1 flex gap-2">
-                  <Share2 className="h-5 w-5" />
-                  Share
-                </Button>
+                <ShareButton />
               </div>
             </CardContent>
           </Card>

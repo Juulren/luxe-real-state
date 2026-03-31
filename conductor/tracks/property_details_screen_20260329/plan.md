@@ -22,7 +22,7 @@
 - [x] Task: Implement 'Favorite/Save' functionality. [4122684]
     - [x] Write tests for toggling favorite status.
     - [x] Integrate favorite toggle into the property details page.
-- [ ] Task: Implement 'Share' functionality.
+- [~] Task: Implement 'Share' functionality.
     - [ ] Write tests for the share feature (copy to clipboard).
     - [ ] Add the Share button with a feedback toast.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Interactive Features' (Protocol in workflow.md)
