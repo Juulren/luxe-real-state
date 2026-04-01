@@ -12,7 +12,7 @@
     - [x] Implement `useFilters` hook to encapsulate filter logic and state.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Filter Logic & State Management' (Protocol in workflow.md)
 
-## Phase 2: Reusable UI Components
+## Phase 2: Reusable UI Components [checkpoint: a2e1f6f]
 - [x] Task: Build `FiltersModal` using Shadcn/UI Dialog. [b01f435]
     - [x] Write component tests for modal visibility and children rendering.
     - [x] Implement the base `FiltersModal` component structure.
@@ -25,7 +25,7 @@
 - [x] Task: Implement Property Type & Specs (Beds/Baths) Selectors. [94c3882]
     - [x] Write tests for multiple selection and radio/select state.
     - [x] Build `PropertyTypeFilter` and `SpecsFilter` components.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Reusable UI Components' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Reusable UI Components' (Protocol in workflow.md)
 
 ## Phase 3: Integration & Entry Points
 - [ ] Task: Integrate Filter Button in Home Page Hero.
