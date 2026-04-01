@@ -1,6 +1,6 @@
 # Implementation Plan: Social Login and Registration
 
-## Phase 1: Authentication & Providers Configuration
+## Phase 1: Authentication & Providers Configuration [checkpoint: d1b4c8d]
 - [x] Task: Configure Supabase Auth for Google, GitHub, LinkedIn, and Facebook. [8bca448]
     - [x] Create and configure OAuth applications for each provider.
     - [x] Update `.env.local` with client IDs and secrets.
@@ -8,7 +8,7 @@
 - [x] Task: Create custom hook `useSocialAuth` for handling login and redirects. [ceda744]
     - [x] Write unit tests for the `useSocialAuth` hook.
     - [x] Implement `useSocialAuth` to encapsulate login and state management.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Authentication & Providers Configuration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Authentication & Providers Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Onboarding Flow & Profile Completion
 - [ ] Task: Implement Onboarding Redirect Logic.
