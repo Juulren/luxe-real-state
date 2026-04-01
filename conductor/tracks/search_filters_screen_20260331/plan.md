@@ -22,9 +22,9 @@
 - [x] Task: Implement Price Range Slider/Inputs. [489e99b]
     - [x] Write tests for min/max value boundaries and updates.
     - [x] Build the `PriceRangeFilter` component using Shadcn/UI Slider.
-- [ ] Task: Implement Property Type & Specs (Beds/Baths) Selectors.
-    - [ ] Write tests for multiple selection and radio/select state.
-    - [ ] Build `PropertyTypeFilter` and `SpecsFilter` components.
+- [x] Task: Implement Property Type & Specs (Beds/Baths) Selectors. [94c3882]
+    - [x] Write tests for multiple selection and radio/select state.
+    - [x] Build `PropertyTypeFilter` and `SpecsFilter` components.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Reusable UI Components' (Protocol in workflow.md)
 
 ## Phase 3: Integration & Entry Points
