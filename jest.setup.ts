@@ -8,3 +8,12 @@ dotenv.config({ path: path.resolve(__dirname, '.env.local') });
 if (!global.fetch) {
     (global as any).fetch = fetch;
 }
+
+if (typeof window !== 'undefined' && !window.PointerEvent) {
+    class PointerEvent extends MouseEvent {
+        constructor(type: string, params: PointerEventInit = {}) {
+            super(type, params);
+        }
+    }
+    (window as any).PointerEvent = PointerEvent;
+}

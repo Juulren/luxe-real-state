@@ -16,6 +16,8 @@ import { useFilters } from '../hooks/use-filters';
 import { cn } from '@/lib/utils';
 import { LocationFilter } from './location-filter';
 import { PriceRangeFilter } from './price-range-filter';
+import { PropertyTypeFilter } from './property-type-filter';
+import { SpecsFilter } from './specs-filter';
 
 /**
  * Reusable modal component for property search filters.
@@ -38,18 +40,32 @@ export function FiltersModal() {
         </DialogHeader>
         
         <div className='py-4 space-y-6'>
-          <div className='space-y-2'>
+          <div className='space-y-3'>
             <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
               Location
             </label>
             <LocationFilter />
           </div>
 
-          <div className='space-y-2'>
+          <div className='space-y-3'>
             <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
               Price Range
             </label>
             <PriceRangeFilter />
+          </div>
+
+          <div className='space-y-3'>
+            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+              Property Type
+            </label>
+            <PropertyTypeFilter />
+          </div>
+
+          <div className='space-y-3'>
+            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+              Rooms
+            </label>
+            <SpecsFilter />
           </div>
         </div>
 
