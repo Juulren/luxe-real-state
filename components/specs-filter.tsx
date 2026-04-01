@@ -23,7 +23,7 @@ export function SpecsFilter() {
           value={filters.beds?.toString() || 'any'}
           onValueChange={(value) => setFilters({ beds: value === 'any' ? undefined : parseInt(value, 10) })}
         >
-          <SelectTrigger className='w-full h-10' data-testid='beds-trigger'>
+          <SelectTrigger className='w-full h-10' data-testid='beds-trigger' aria-label='Number of bedrooms'>
             <SelectValue placeholder='Any Beds' />
           </SelectTrigger>
           <SelectContent>
@@ -42,7 +42,7 @@ export function SpecsFilter() {
           value={filters.baths?.toString() || 'any'}
           onValueChange={(value) => setFilters({ baths: value === 'any' ? undefined : parseInt(value, 10) })}
         >
-          <SelectTrigger className='w-full h-10' data-testid='baths-trigger'>
+          <SelectTrigger className='w-full h-10' data-testid='baths-trigger' aria-label='Number of bathrooms'>
             <SelectValue placeholder='Any Baths' />
           </SelectTrigger>
           <SelectContent>

@@ -29,9 +29,10 @@ export function PriceRangeFilter() {
           value={filters.minPrice ?? ''}
           onChange={handleMinChange}
           className='h-10'
+          aria-label='Minimum price'
         />
       </div>
-      <span className='text-muted-foreground'>–</span>
+      <span className='text-muted-foreground' aria-hidden='true'>–</span>
       <div className='flex-1 space-y-1.5'>
         <Input
           type='number'
@@ -39,6 +40,7 @@ export function PriceRangeFilter() {
           value={filters.maxPrice ?? ''}
           onChange={handleMaxChange}
           className='h-10'
+          aria-label='Maximum price'
         />
       </div>
     </div>
