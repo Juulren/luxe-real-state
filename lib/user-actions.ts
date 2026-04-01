@@ -1,6 +1,7 @@
 import { getSupabaseClient } from './supabase';
 import { Property } from './mock-data';
 import { PostgrestError } from '@supabase/supabase-js';
+import { FilterState, applyFilters } from './filters';
 
 export type UserRole = 'Admin' | 'Agent' | 'Client';
 
@@ -273,10 +274,29 @@ export const deleteProperty = async (propertyId: string): Promise<PostgrestError
     .delete()
     .eq('id', propertyId);
 
-  if (error) {
-    console.error('Error deleting property:', error);
-    return error;
+  return null;
+};
+
+/**
+ * Fetches a list of properties with optional filtering.
+ * 
+ * @param filters - The filter state to apply.
+ * @returns {Promise<Property[]>} A list of properties.
+ */
+export const fetchProperties = async (filters?: FilterState): Promise<Property[]> => {
+  const supabase = getSupabaseClient();
+  let query = supabase.from('properties').select('*');
+
+  if (filters) {
+    query = applyFilters(query, filters);
   }
 
-  return null;
+  const { data, error } = await query.order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching properties:', error);
+    return [];
+  }
+
+  return (data as Property[]) || [];
 };
