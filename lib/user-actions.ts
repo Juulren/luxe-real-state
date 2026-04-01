@@ -212,19 +212,32 @@ export const fetchDashboardStats = async (): Promise<{ total: number; active: nu
 /**
  * Fetches a paginated list of properties for the agent's portfolio.
  * 
- * @param {Object} params - Pagination parameters.
+ * @param {Object} params - Pagination parameters and filters.
  * @param {number} [params.page=1] - The page number to fetch.
  * @param {number} [params.pageSize=10] - The number of items per page.
+ * @param {FilterState} [params.filters] - Optional filters to apply.
  * @returns {Promise<{ data: Property[]; totalCount: number }>} A list of properties and the total count.
  */
-export const fetchAgentProperties = async ({ page = 1, pageSize = 10 }: { page?: number; pageSize?: number }): Promise<{ data: Property[]; totalCount: number }> => {
+export const fetchAgentProperties = async ({ 
+  page = 1, 
+  pageSize = 10,
+  filters
+}: { 
+  page?: number; 
+  pageSize?: number;
+  filters?: FilterState;
+}): Promise<{ data: Property[]; totalCount: number }> => {
   const supabase = getSupabaseClient();
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
-  const { data, error, count } = await supabase
-    .from('properties')
-    .select('*', { count: 'exact' })
+  let query = supabase.from('properties').select('*', { count: 'exact' });
+
+  if (filters) {
+    query = applyFilters(query, filters);
+  }
+
+  const { data, error, count } = await query
     .order('created_at', { ascending: false })
     .range(from, to);
 

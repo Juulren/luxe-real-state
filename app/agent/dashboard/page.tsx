@@ -2,6 +2,7 @@ import { fetchDashboardStats, fetchAgentProperties } from '@/lib/user-actions';
 import { AgentStats } from '@/components/agent-stats';
 import { AgentPropertyManagement } from '@/components/agent-property-management';
 import { AgentDashboardActions } from '@/components/agent-dashboard-actions';
+import { parseFilters } from '@/lib/filters';
 
 /**
  * Page component for the agent dashboard.
@@ -11,16 +12,37 @@ import { AgentDashboardActions } from '@/components/agent-dashboard-actions';
 export default async function AgentDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ 
+    page?: string;
+    location?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    beds?: string;
+    baths?: string;
+    propertyType?: string | string[];
+  }>;
 }) {
-  const { page } = await searchParams;
-  const currentPage = Number(page) || 1;
+  const params = await searchParams;
+  const currentPage = Number(params.page) || 1;
   const pageSize = 5;
+
+  // Convert plain searchParams object to URLSearchParams for parseFilters
+  const urlParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.forEach(v => urlParams.append(key, v));
+    } else if (value) {
+      urlParams.append(key, value);
+    }
+  });
+
+  const filters = parseFilters(urlParams);
 
   const stats = await fetchDashboardStats();
   const { data: properties, totalCount } = await fetchAgentProperties({ 
     page: currentPage, 
-    pageSize 
+    pageSize,
+    filters
   });
 
   return (

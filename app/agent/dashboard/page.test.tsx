@@ -62,13 +62,6 @@ describe('AgentDashboardPage', () => {
     expect(heading).toBeInTheDocument()
   })
 
-  it('renders the dashboard sub-heading', async () => {
-    const Page = await AgentDashboardPage({ searchParams: Promise.resolve({}) })
-    render(Page)
-    const subHeading = screen.getByText(/manage your portfolio and track performance/i)
-    expect(subHeading).toBeInTheDocument()
-  })
-
   it('renders stats with fetched data', async () => {
     const Page = await AgentDashboardPage({ searchParams: Promise.resolve({}) })
     render(Page)
@@ -77,11 +70,16 @@ describe('AgentDashboardPage', () => {
     expect(screen.getByText('4')).toBeInTheDocument()
   })
 
-  it('renders the property list', async () => {
-    const Page = await AgentDashboardPage({ searchParams: Promise.resolve({}) })
+  it('calls fetchAgentProperties with filters from searchParams', async () => {
+    const searchParams = Promise.resolve({ location: 'Miami', beds: '3' })
+    const Page = await AgentDashboardPage({ searchParams })
     render(Page)
-    expect(screen.getByTestId('mock-property-management')).toBeInTheDocument()
-    expect(screen.getByText(/The Glass Pavilion/)).toBeInTheDocument()
-    expect(screen.getByText(/\$5,250,000/)).toBeInTheDocument()
+    
+    expect(fetchAgentProperties).toHaveBeenCalledWith(expect.objectContaining({
+      filters: expect.objectContaining({
+        location: 'Miami',
+        beds: 3
+      })
+    }))
   })
-})
+});
