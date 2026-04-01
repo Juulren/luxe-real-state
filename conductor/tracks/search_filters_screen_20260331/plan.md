@@ -1,9 +1,9 @@
 # Implementation Plan: Search Filters Screen
 
 ## Phase 1: Filter Logic & State Management
-- [ ] Task: Define Filter State Schema & URL Sync Logic.
-    - [ ] Write tests for state-to-URL and URL-to-state synchronization.
-    - [ ] Implement utility functions for parsing and serializing filter state.
+- [x] Task: Define Filter State Schema & URL Sync Logic. [0df7d7c]
+    - [x] Write tests for state-to-URL and URL-to-state synchronization.
+    - [x] Implement utility functions for parsing and serializing filter state.
 - [ ] Task: Implement Core Filtering Logic (Supabase helper).
     - [ ] Write unit tests for the filtering helper with mocked Supabase responses.
     - [ ] Create a reusable helper function to apply filters to Supabase queries.
