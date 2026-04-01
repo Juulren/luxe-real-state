@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { FiltersModal } from './filters-modal';
 import { useFilters } from '../hooks/use-filters';
 
@@ -31,17 +31,23 @@ describe('FiltersModal Component', () => {
     expect(screen.getByTestId('filters-trigger')).toBeInTheDocument();
   });
 
-  it('should open the modal when clicking the trigger', () => {
+  it('should open the modal when clicking the trigger', async () => {
     render(<FiltersModal />);
-    fireEvent.click(screen.getByTestId('filters-trigger'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('filters-trigger'));
+    });
     expect(screen.getByRole('heading', { name: 'Filters' })).toBeInTheDocument();
     expect(screen.getByText('Location')).toBeInTheDocument();
   });
 
-  it('should call clearFilters when clicking the clear button', () => {
+  it('should call clearFilters when clicking the clear button', async () => {
     render(<FiltersModal />);
-    fireEvent.click(screen.getByTestId('filters-trigger'));
-    fireEvent.click(screen.getByRole('button', { name: /clear all/i }));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('filters-trigger'));
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /clear all/i }));
+    });
     expect(mockClearFilters).toHaveBeenCalled();
   });
 });

@@ -18,6 +18,7 @@ import { LocationFilter } from './location-filter';
 import { PriceRangeFilter } from './price-range-filter';
 import { PropertyTypeFilter } from './property-type-filter';
 import { SpecsFilter } from './specs-filter';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 /**
  * Reusable modal component for property search filters.
@@ -34,42 +35,44 @@ export function FiltersModal() {
         <SlidersHorizontal className='h-4 w-4' />
         Filters
       </DialogTrigger>
-      <DialogContent className='sm:max-w-md'>
-        <DialogHeader>
-          <DialogTitle>Filters</DialogTitle>
+      <DialogContent className='sm:max-w-xl p-0 gap-0'>
+        <DialogHeader className='p-6 pb-2'>
+          <DialogTitle className='text-xl'>Filters</DialogTitle>
         </DialogHeader>
         
-        <div className='py-4 space-y-6'>
-          <div className='space-y-3'>
-            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
-              Location
-            </label>
-            <LocationFilter />
-          </div>
+        <ScrollArea className='max-h-[70vh] px-6'>
+          <div className='py-4 space-y-8'>
+            <div className='space-y-3'>
+              <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+                Location
+              </label>
+              <LocationFilter />
+            </div>
 
-          <div className='space-y-3'>
-            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
-              Price Range
-            </label>
-            <PriceRangeFilter />
-          </div>
+            <div className='space-y-3'>
+              <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+                Price Range
+              </label>
+              <PriceRangeFilter />
+            </div>
 
-          <div className='space-y-3'>
-            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
-              Property Type
-            </label>
-            <PropertyTypeFilter />
-          </div>
+            <div className='space-y-3'>
+              <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+                Property Type
+              </label>
+              <PropertyTypeFilter />
+            </div>
 
-          <div className='space-y-3'>
-            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
-              Rooms
-            </label>
-            <SpecsFilter />
+            <div className='space-y-3'>
+              <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+                Rooms
+              </label>
+              <SpecsFilter />
+            </div>
           </div>
-        </div>
+        </ScrollArea>
 
-        <DialogFooter className='sm:justify-between'>
+        <DialogFooter className='p-6 pt-2 sm:justify-between border-t mt-4'>
           <Button 
             variant='ghost' 
             onClick={clearFilters}
