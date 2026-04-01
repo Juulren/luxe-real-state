@@ -1,4 +1,4 @@
-import { parseFilters, serializeFilters, FilterState } from './filters';
+import { parseFilters, serializeFilters, applyFilters, FilterState } from './filters';
 
 describe('Filter State Schema & URL Sync Logic', () => {
   const defaultFilters: FilterState = {
@@ -74,6 +74,51 @@ describe('Filter State Schema & URL Sync Logic', () => {
     it('should serialize multiple property types', () => {
       const filters = { ...defaultFilters, propertyType: ['House', 'Apartment'] };
       expect(serializeFilters(filters)).toBe('propertyType=House&propertyType=Apartment');
+    });
+  });
+
+  describe('applyFilters', () => {
+    let mockQuery: any;
+
+    beforeEach(() => {
+      mockQuery = {
+        ilike: jest.fn().mockReturnThis(),
+        gte: jest.fn().mockReturnThis(),
+        lte: jest.fn().mockReturnThis(),
+        eq: jest.fn().mockReturnThis(),
+        in: jest.fn().mockReturnThis(),
+      };
+    });
+
+    it('should not apply any filters if they are empty', () => {
+      applyFilters(mockQuery, defaultFilters);
+      expect(mockQuery.ilike).not.toHaveBeenCalled();
+      expect(mockQuery.gte).not.toHaveBeenCalled();
+      expect(mockQuery.lte).not.toHaveBeenCalled();
+      expect(mockQuery.eq).not.toHaveBeenCalled();
+      expect(mockQuery.in).not.toHaveBeenCalled();
+    });
+
+    it('should apply location filter', () => {
+      applyFilters(mockQuery, { ...defaultFilters, location: 'San Francisco' });
+      expect(mockQuery.ilike).toHaveBeenCalledWith('location', '%San Francisco%');
+    });
+
+    it('should apply price range filters', () => {
+      applyFilters(mockQuery, { ...defaultFilters, minPrice: 100000, maxPrice: 500000 });
+      expect(mockQuery.gte).toHaveBeenCalledWith('price', 100000);
+      expect(mockQuery.lte).toHaveBeenCalledWith('price', 500000);
+    });
+
+    it('should apply beds and baths filters', () => {
+      applyFilters(mockQuery, { ...defaultFilters, beds: 3, baths: 2 });
+      expect(mockQuery.gte).toHaveBeenCalledWith('beds', 3);
+      expect(mockQuery.gte).toHaveBeenCalledWith('baths', 2);
+    });
+
+    it('should apply property type filter', () => {
+      applyFilters(mockQuery, { ...defaultFilters, propertyType: ['House', 'Apartment'] });
+      expect(mockQuery.in).toHaveBeenCalledWith('type', ['House', 'Apartment']);
     });
   });
 });

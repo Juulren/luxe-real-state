@@ -66,3 +66,40 @@ export function serializeFilters(filters: FilterState): string {
 
   return params.toString();
 }
+
+/**
+ * Applies filters to a Supabase query builder.
+ * 
+ * @param query - The Supabase query builder.
+ * @param filters - The filter state to apply.
+ * @returns The updated query builder.
+ */
+export function applyFilters(query: any, filters: FilterState): any {
+  let updatedQuery = query;
+
+  if (filters.location) {
+    updatedQuery = updatedQuery.ilike('location', `%${filters.location}%`);
+  }
+
+  if (filters.minPrice !== undefined) {
+    updatedQuery = updatedQuery.gte('price', filters.minPrice);
+  }
+
+  if (filters.maxPrice !== undefined) {
+    updatedQuery = updatedQuery.lte('price', filters.maxPrice);
+  }
+
+  if (filters.beds !== undefined) {
+    updatedQuery = updatedQuery.gte('beds', filters.beds);
+  }
+
+  if (filters.baths !== undefined) {
+    updatedQuery = updatedQuery.gte('baths', filters.baths);
+  }
+
+  if (filters.propertyType && filters.propertyType.length > 0) {
+    updatedQuery = updatedQuery.in('type', filters.propertyType);
+  }
+
+  return updatedQuery;
+}
