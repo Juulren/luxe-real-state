@@ -10,7 +10,7 @@
     - [x] Implement `useSocialAuth` to encapsulate login and state management.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Authentication & Providers Configuration' (Protocol in workflow.md)
 
-## Phase 2: Onboarding Flow & Profile Completion
+## Phase 2: Onboarding Flow & Profile Completion [checkpoint: 3790525]
 - [x] Task: Implement Onboarding Redirect Logic. [28aeb45]
     - [x] Write tests for detecting new social users and redirecting to onboarding.
     - [x] Build the redirect logic within the authentication flow.
@@ -18,7 +18,7 @@
     - [x] Write tests for role selection and profile data submission.
     - [x] Build the `CompletionForm` component using Shadcn/UI Form.
     - [x] Implement the `completeProfile` action to persist user role and details.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Onboarding Flow & Profile Completion' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Onboarding Flow & Profile Completion' (Protocol in workflow.md) [3790525]
 
 ## Phase 3: UI Integration & Components
 - [ ] Task: Build reusable `SocialLoginButtons` component.
