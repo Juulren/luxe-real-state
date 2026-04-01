@@ -287,6 +287,11 @@ export const deleteProperty = async (propertyId: string): Promise<PostgrestError
     .delete()
     .eq('id', propertyId);
 
+  if (error) {
+    console.error('Error deleting property:', error);
+    return error;
+  }
+
   return null;
 };
 
