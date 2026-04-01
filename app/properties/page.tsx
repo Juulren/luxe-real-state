@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { SiteHeader } from '@/components/site-header';
 import { PropertyGrid } from '@/components/property-grid';
-import { mockProperties, Property } from '@/lib/mock-data';
+import { Property } from '@/lib/mock-data';
 import { useFilters } from '@/hooks/use-filters';
 import { FiltersModal } from '@/components/filters-modal';
 import { fetchProperties } from '@/lib/user-actions';
@@ -19,32 +19,8 @@ export default function PropertiesPage() {
   React.useEffect(() => {
     const loadProperties = async () => {
       setLoading(true);
-      // In a real app, we would fetch from Supabase:
-      // const data = await fetchProperties(filters);
-      
-      // For now, we filter the mock data locally to demonstrate functionality:
-      let filtered = [...mockProperties];
-      
-      if (filters.location) {
-        filtered = filtered.filter(p => p.location.toLowerCase().includes(filters.location!.toLowerCase()));
-      }
-      if (filters.minPrice !== undefined) {
-        filtered = filtered.filter(p => p.price >= filters.minPrice!);
-      }
-      if (filters.maxPrice !== undefined) {
-        filtered = filtered.filter(p => p.price <= filters.maxPrice!);
-      }
-      if (filters.beds !== undefined) {
-        filtered = filtered.filter(p => p.beds >= filters.beds!);
-      }
-      if (filters.baths !== undefined) {
-        filtered = filtered.filter(p => p.baths >= filters.baths!);
-      }
-      if (filters.propertyType && filters.propertyType.length > 0) {
-        filtered = filtered.filter(p => filters.propertyType!.includes(p.type));
-      }
-
-      setProperties(filtered);
+      const data = await fetchProperties(filters);
+      setProperties(data);
       setLoading(false);
     };
 

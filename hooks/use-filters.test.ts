@@ -9,8 +9,8 @@ jest.mock('next/navigation', () => ({
 }));
 
 describe('useFilters Hook', () => {
-  let mockRouter: any;
-  let mockSearchParams: any;
+  let mockRouter: { replace: jest.Mock; push: jest.Mock };
+  let mockSearchParams: URLSearchParams;
   let mockPathname: string;
 
   beforeEach(() => {

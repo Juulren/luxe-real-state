@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogFooter,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/button';
@@ -80,7 +81,9 @@ export function FiltersModal() {
           >
             Clear All
           </Button>
-          <Button type='submit'>Show Results</Button>
+          <DialogClose asChild>
+            <Button type='submit'>Show Results</Button>
+          </DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

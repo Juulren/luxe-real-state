@@ -10,7 +10,7 @@ export default function Home() {
       <main className="container mx-auto px-8 py-12">
         <div className="flex flex-col gap-12 text-center items-center mb-16 pt-8">
           <h1 className="text-6xl font-bold tracking-tighter max-w-3xl font-heading leading-[1.1]">
-            Find your <span className="text-primary border-b-4 border-primary/20">sanctuary</span> in the world's most desirable locations.
+            Find your <span className="text-primary border-b-4 border-primary/20">sanctuary</span> in the world&apos;s most desirable locations.
           </h1>
           <HeroSearch />
         </div>

@@ -74,7 +74,12 @@ export function serializeFilters(filters: FilterState): string {
  * @param filters - The filter state to apply.
  * @returns The updated query builder.
  */
-export function applyFilters(query: any, filters: FilterState): any {
+export function applyFilters<T extends { 
+  ilike: (col: string, val: string) => T; 
+  gte: (col: string, val: any) => T; 
+  lte: (col: string, val: any) => T; 
+  in: (col: string, val: any[]) => T; 
+}>(query: T, filters: FilterState): T {
   let updatedQuery = query;
 
   if (filters.location) {

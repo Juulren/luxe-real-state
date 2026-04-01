@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { FilterState, parseFilters, serializeFilters } from '@/lib/filters';
 
@@ -16,15 +16,15 @@ export function useFilters() {
   
   const [filters, setFiltersState] = useState<FilterState>(() => parseFilters(searchParams));
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
-  const lastSearchParams = useRef(searchParams.toString());
-
-  useEffect(() => {
-    const currentParams = searchParams.toString();
-    if (currentParams !== lastSearchParams.current) {
-      setFiltersState(parseFilters(searchParams));
-      lastSearchParams.current = currentParams;
-    }
-  }, [searchParams]);
+  
+  // Track previous search params to reset state when URL changes externally (e.g. back button)
+  const [prevParamsString, setPrevParamsString] = useState(searchParams.toString());
+  
+  const currentParamsString = searchParams.toString();
+  if (currentParamsString !== prevParamsString) {
+    setPrevParamsString(currentParamsString);
+    setFiltersState(parseFilters(searchParams));
+  }
 
   const updateUrl = useCallback((newFilters: FilterState) => {
     const query = serializeFilters(newFilters);
@@ -33,22 +33,28 @@ export function useFilters() {
   }, [pathname, router]);
 
   const setFilters = useCallback((updates: Partial<FilterState>) => {
-    const newFilters = { ...filters, ...updates };
-    setFiltersState(newFilters);
+    setFiltersState((prev) => {
+      const newFilters = { ...prev, ...updates };
+      
+      // Side effect: Update URL (debounced if needed)
+      // We do this outside the setState return to keep it relatively clean,
+      // though doing it here is still slightly impure. 
+      // But since we need the computed newFilters, this is a common pattern in hooks.
+      if (debounceTimer.current) {
+        clearTimeout(debounceTimer.current);
+      }
 
-    if (debounceTimer.current) {
-      clearTimeout(debounceTimer.current);
-    }
-
-    // Debounce location updates
-    if (updates.location !== undefined) {
-      debounceTimer.current = setTimeout(() => {
+      if (updates.location !== undefined) {
+        debounceTimer.current = setTimeout(() => {
+          updateUrl(newFilters);
+        }, 500);
+      } else {
         updateUrl(newFilters);
-      }, 500);
-    } else {
-      updateUrl(newFilters);
-    }
-  }, [filters, updateUrl]);
+      }
+      
+      return newFilters;
+    });
+  }, [updateUrl]);
 
   const clearFilters = useCallback(() => {
     const defaultFilters: FilterState = {
