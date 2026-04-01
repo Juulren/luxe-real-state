@@ -1,6 +1,6 @@
 import { SiteHeader } from '@/components/site-header'
 import { PropertyGrid } from '@/components/property-grid'
-import { PropertyFilters } from '@/components/property-filters'
+import { HeroSearch } from '@/components/hero-search'
 import { mockProperties } from '@/lib/mock-data'
 
 export default function Home() {
@@ -8,11 +8,11 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="container mx-auto px-8 py-12">
-        <div className="flex flex-col gap-12 text-center items-center mb-16">
-          <h1 className="text-6xl font-bold tracking-tighter max-w-2xl font-heading">
-            Find your <span className="text-primary/80 border-b-4 border-primary/20">sanctuary</span>.
+        <div className="flex flex-col gap-12 text-center items-center mb-16 pt-8">
+          <h1 className="text-6xl font-bold tracking-tighter max-w-3xl font-heading leading-[1.1]">
+            Find your <span className="text-primary border-b-4 border-primary/20">sanctuary</span> in the world's most desirable locations.
           </h1>
-          {/* Hero search and other elements would go here */}
+          <HeroSearch />
         </div>
 
         <div className="space-y-8">

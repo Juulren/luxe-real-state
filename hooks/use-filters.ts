@@ -16,9 +16,14 @@ export function useFilters() {
   
   const [filters, setFiltersState] = useState<FilterState>(() => parseFilters(searchParams));
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
+  const lastSearchParams = useRef(searchParams.toString());
 
   useEffect(() => {
-    setFiltersState(parseFilters(searchParams));
+    const currentParams = searchParams.toString();
+    if (currentParams !== lastSearchParams.current) {
+      setFiltersState(parseFilters(searchParams));
+      lastSearchParams.current = currentParams;
+    }
   }, [searchParams]);
 
   const updateUrl = useCallback((newFilters: FilterState) => {
@@ -58,9 +63,17 @@ export function useFilters() {
     updateUrl(defaultFilters);
   }, [updateUrl]);
 
+  const submitFilters = useCallback((basePath?: string) => {
+    const query = serializeFilters(filters);
+    const targetPath = basePath || pathname;
+    const url = query ? `${targetPath}?${query}` : targetPath;
+    router.push(url);
+  }, [filters, pathname, router]);
+
   return {
     filters,
     setFilters,
     clearFilters,
+    submitFilters,
   };
 }

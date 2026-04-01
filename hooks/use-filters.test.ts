@@ -16,6 +16,7 @@ describe('useFilters Hook', () => {
   beforeEach(() => {
     mockRouter = {
       replace: jest.fn(),
+      push: jest.fn(),
     };
     mockSearchParams = new URLSearchParams('');
     mockPathname = '/test';
@@ -109,5 +110,16 @@ describe('useFilters Hook', () => {
     rerender();
 
     expect(result.current.filters.location).toBe('Paris');
+  });
+
+  it('should navigate to target path when submitFilters is called', () => {
+    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('location=Berlin'));
+    const { result } = renderHook(() => useFilters());
+    
+    act(() => {
+      result.current.submitFilters('/properties');
+    });
+
+    expect(mockRouter.push).toHaveBeenCalledWith('/properties?location=Berlin');
   });
 });
