@@ -21,7 +21,7 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 - **Agent Dashboard:** A comprehensive central hub for agents to manage their portfolio, including summary statistics, paginated property listings, and CRUD actions (Add, Edit, Delete) with live data synchronization.
 - **Favorites Management:** A dedicated space for users to save and manage properties they are interested in, with real-time updates and persistence.
 - **User Management (Admin/Agent):** A centralized directory for managing user roles and profiles, allowing admins and agents to view, edit, and delete user information.
-- **Search & Filter (Internal):** Tools for agents to quickly locate and update their own property records.
+- **Advanced Search & Filtering:** Comprehensive, real-time filtering system for both public property search and internal agent portfolio management, supporting location, price, and property specifications.
 
 ## Design Philosophy
 The application will prioritize professional aesthetics, clean layouts, and intuitive navigation to enhance productivity for real estate professionals.
