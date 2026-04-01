@@ -14,6 +14,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { SlidersHorizontal } from 'lucide-react';
 import { useFilters } from '../hooks/use-filters';
 import { cn } from '@/lib/utils';
+import { LocationFilter } from './location-filter';
 
 /**
  * Reusable modal component for property search filters.
@@ -40,8 +41,7 @@ export function FiltersModal() {
             <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
               Location
             </label>
-            {/* Location filter will go here */}
-            <p className='text-sm text-muted-foreground'>Location input placeholder</p>
+            <LocationFilter />
           </div>
         </div>
 
