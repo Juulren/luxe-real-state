@@ -7,9 +7,9 @@
 - [x] Task: Implement Core Filtering Logic (Supabase helper). [f32f7c6]
     - [x] Write unit tests for the filtering helper with mocked Supabase responses.
     - [x] Create a reusable helper function to apply filters to Supabase queries.
-- [ ] Task: Create custom hook `useFilters` for managing real-time state.
-    - [ ] Write tests for state updates, debouncing, and clearing filters.
-    - [ ] Implement `useFilters` hook to encapsulate filter logic and state.
+- [x] Task: Create custom hook `useFilters` for managing real-time state. [961526d]
+    - [x] Write tests for state updates, debouncing, and clearing filters.
+    - [x] Implement `useFilters` hook to encapsulate filter logic and state.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Filter Logic & State Management' (Protocol in workflow.md)
 
 ## Phase 2: Reusable UI Components
