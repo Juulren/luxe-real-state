@@ -1,9 +1,17 @@
+"use client"
+
+import * as React from 'react'
 import Link from 'next/link'
 import { UserNav } from './user-nav'
 import { Bell, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useSocialAuth } from '@/hooks/use-social-auth'
+import { AuthModals } from './auth-modals'
 
 export function SiteHeader() {
+  const { user } = useSocialAuth()
+  const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false)
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center px-8">
@@ -23,9 +31,20 @@ export function SiteHeader() {
           <Button variant="ghost" size="icon" aria-label="notifications">
             <Bell className="h-5 w-5 text-muted-foreground" />
           </Button>
-          <UserNav />
+          
+          {user ? (
+            <UserNav />
+          ) : (
+            <Button onClick={() => setIsAuthModalOpen(true)}>
+              Log In
+            </Button>
+          )}
         </div>
       </div>
+      <AuthModals 
+        isOpen={isAuthModalOpen} 
+        onOpenChange={setIsAuthModalOpen} 
+      />
     </header>
   )
 }
