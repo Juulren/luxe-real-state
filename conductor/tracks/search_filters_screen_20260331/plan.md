@@ -16,9 +16,9 @@
 - [x] Task: Build `FiltersModal` using Shadcn/UI Dialog. [b01f435]
     - [x] Write component tests for modal visibility and children rendering.
     - [x] Implement the base `FiltersModal` component structure.
-- [ ] Task: Implement Location Input with Debounced Search.
-    - [ ] Write tests for input change and debounced callback.
-    - [ ] Build the `LocationFilter` component with real-time feedback.
+- [x] Task: Implement Location Input with Debounced Search. [f67d2d6]
+    - [x] Write tests for input change and debounced callback.
+    - [x] Build the `LocationFilter` component with real-time feedback.
 - [ ] Task: Implement Price Range Slider/Inputs.
     - [ ] Write tests for min/max value boundaries and updates.
     - [ ] Build the `PriceRangeFilter` component using Shadcn/UI Slider.
