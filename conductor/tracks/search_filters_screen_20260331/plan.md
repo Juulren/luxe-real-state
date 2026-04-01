@@ -4,9 +4,9 @@
 - [x] Task: Define Filter State Schema & URL Sync Logic. [0df7d7c]
     - [x] Write tests for state-to-URL and URL-to-state synchronization.
     - [x] Implement utility functions for parsing and serializing filter state.
-- [ ] Task: Implement Core Filtering Logic (Supabase helper).
-    - [ ] Write unit tests for the filtering helper with mocked Supabase responses.
-    - [ ] Create a reusable helper function to apply filters to Supabase queries.
+- [x] Task: Implement Core Filtering Logic (Supabase helper). [f32f7c6]
+    - [x] Write unit tests for the filtering helper with mocked Supabase responses.
+    - [x] Create a reusable helper function to apply filters to Supabase queries.
 - [ ] Task: Create custom hook `useFilters` for managing real-time state.
     - [ ] Write tests for state updates, debouncing, and clearing filters.
     - [ ] Implement `useFilters` hook to encapsulate filter logic and state.
