@@ -1,0 +1,45 @@
+# Implementation Plan: Social Login and Registration
+
+## Phase 1: Authentication & Providers Configuration
+- [ ] Task: Configure Supabase Auth for Google, GitHub, LinkedIn, and Facebook.
+    - [ ] Create and configure OAuth applications for each provider.
+    - [ ] Update `.env.local` with client IDs and secrets.
+    - [ ] Test Supabase Auth redirect flow with a simple test page.
+- [ ] Task: Create custom hook `useSocialAuth` for handling login and redirects.
+    - [ ] Write unit tests for the `useSocialAuth` hook.
+    - [ ] Implement `useSocialAuth` to encapsulate login and state management.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Authentication & Providers Configuration' (Protocol in workflow.md)
+
+## Phase 2: Onboarding Flow & Profile Completion
+- [ ] Task: Implement Onboarding Redirect Logic.
+    - [ ] Write tests for detecting new social users and redirecting to onboarding.
+    - [ ] Build the redirect logic within the authentication flow.
+- [ ] Task: Create `Completion Form` Page (`/auth/complete-profile`).
+    - [ ] Write tests for role selection and profile data submission.
+    - [ ] Build the `CompletionForm` component using Shadcn/UI Form.
+    - [ ] Implement the `completeProfile` action to persist user role and details.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Onboarding Flow & Profile Completion' (Protocol in workflow.md)
+
+## Phase 3: UI Integration & Components
+- [ ] Task: Build reusable `SocialLoginButtons` component.
+    - [ ] Write tests for button rendering and click handlers.
+    - [ ] Build the `SocialLoginButtons` component with provider icons.
+- [ ] Task: Integrate Social Login into Auth Modals and Site Header.
+    - [ ] Write tests for modal interaction and social login triggers.
+    - [ ] Update `AuthModals` and `SiteHeader` with social login options.
+- [ ] Task: Create dedicated `Login Page` (`/auth/login`).
+    - [ ] Write tests for the `LoginPage` layout and social login section.
+    - [ ] Build the `LoginPage` component with prominent social buttons.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI Integration & Components' (Protocol in workflow.md)
+
+## Phase 4: Refinement & Mobile Optimization
+- [ ] Task: Accessibility & ARIA Audit for Social Login UI.
+    - [ ] Verify keyboard navigation and screen reader support for social buttons.
+    - [ ] Fix any identified accessibility issues.
+- [ ] Task: Mobile Layout Optimization for Auth Flow.
+    - [ ] Test the social login and onboarding flow on various mobile screen sizes.
+    - [ ] Apply responsive styles to ensure a smooth mobile UX.
+- [ ] Task: Final End-to-End Testing & Performance Check.
+    - [ ] Perform E2E tests for the complete social login and onboarding flow.
+    - [ ] Verify that redirects and profile persistence are smooth and performant.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Mobile Optimization' (Protocol in workflow.md)
