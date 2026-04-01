@@ -31,9 +31,9 @@
 - [x] Task: Integrate Filter Button in Home Page Hero. [bfa9bf8]
     - [x] Write tests for button click and modal opening on Home Page.
     - [x] Update Home Page component to include the Filter trigger.
-- [ ] Task: Integrate Filter Sidebar/Button in Search Results Page.
-    - [ ] Write tests for filter interaction and result updates on Search Page.
-    - [ ] Update Search Results page to reflect filter changes in real-time.
+- [x] Task: Integrate Filter Sidebar/Button in Search Results Page. [beb8868]
+    - [x] Write tests for filter interaction and result updates on Search Page.
+    - [x] Update Search Results page to reflect filter changes in real-time.
 - [ ] Task: Integrate Filter Button in Agent Dashboard.
     - [ ] Write tests for filtering agent-specific property listings.
     - [ ] Add Filter trigger to the Agent Dashboard header.
