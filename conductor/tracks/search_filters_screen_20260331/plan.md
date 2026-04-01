@@ -27,7 +27,7 @@
     - [x] Build `PropertyTypeFilter` and `SpecsFilter` components.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Reusable UI Components' (Protocol in workflow.md)
 
-## Phase 3: Integration & Entry Points
+## Phase 3: Integration & Entry Points [checkpoint: 2cbfbe4]
 - [x] Task: Integrate Filter Button in Home Page Hero. [bfa9bf8]
     - [x] Write tests for button click and modal opening on Home Page.
     - [x] Update Home Page component to include the Filter trigger.
@@ -37,7 +37,7 @@
 - [x] Task: Integrate Filter Button in Agent Dashboard. [56649fc]
     - [x] Write tests for filtering agent-specific property listings.
     - [x] Add Filter trigger to the Agent Dashboard header.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Integration & Entry Points' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Integration & Entry Points' (Protocol in workflow.md)
 
 ## Phase 4: Refinement & Mobile Optimization
 - [ ] Task: Accessibility & ARIA Audit for Filters.
