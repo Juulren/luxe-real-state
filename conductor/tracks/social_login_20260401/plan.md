@@ -21,9 +21,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Onboarding Flow & Profile Completion' (Protocol in workflow.md) [3790525]
 
 ## Phase 3: UI Integration & Components
-- [ ] Task: Build reusable `SocialLoginButtons` component.
-    - [ ] Write tests for button rendering and click handlers.
-    - [ ] Build the `SocialLoginButtons` component with provider icons.
+- [x] Task: Build reusable `SocialLoginButtons` component. [0670683]
+    - [x] Write tests for button rendering and click handlers.
+    - [x] Build the `SocialLoginButtons` component with provider icons.
 - [ ] Task: Integrate Social Login into Auth Modals and Site Header.
     - [ ] Write tests for modal interaction and social login triggers.
     - [ ] Update `AuthModals` and `SiteHeader` with social login options.
