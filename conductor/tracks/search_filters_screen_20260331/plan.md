@@ -34,9 +34,9 @@
 - [x] Task: Integrate Filter Sidebar/Button in Search Results Page. [beb8868]
     - [x] Write tests for filter interaction and result updates on Search Page.
     - [x] Update Search Results page to reflect filter changes in real-time.
-- [ ] Task: Integrate Filter Button in Agent Dashboard.
-    - [ ] Write tests for filtering agent-specific property listings.
-    - [ ] Add Filter trigger to the Agent Dashboard header.
+- [x] Task: Integrate Filter Button in Agent Dashboard. [56649fc]
+    - [x] Write tests for filtering agent-specific property listings.
+    - [x] Add Filter trigger to the Agent Dashboard header.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Integration & Entry Points' (Protocol in workflow.md)
 
 ## Phase 4: Refinement & Mobile Optimization
