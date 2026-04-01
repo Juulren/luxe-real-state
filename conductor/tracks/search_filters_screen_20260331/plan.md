@@ -1,0 +1,52 @@
+# Implementation Plan: Search Filters Screen
+
+## Phase 1: Filter Logic & State Management
+- [ ] Task: Define Filter State Schema & URL Sync Logic.
+    - [ ] Write tests for state-to-URL and URL-to-state synchronization.
+    - [ ] Implement utility functions for parsing and serializing filter state.
+- [ ] Task: Implement Core Filtering Logic (Supabase helper).
+    - [ ] Write unit tests for the filtering helper with mocked Supabase responses.
+    - [ ] Create a reusable helper function to apply filters to Supabase queries.
+- [ ] Task: Create custom hook `useFilters` for managing real-time state.
+    - [ ] Write tests for state updates, debouncing, and clearing filters.
+    - [ ] Implement `useFilters` hook to encapsulate filter logic and state.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Filter Logic & State Management' (Protocol in workflow.md)
+
+## Phase 2: Reusable UI Components
+- [ ] Task: Build `FiltersModal` using Shadcn/UI Dialog.
+    - [ ] Write component tests for modal visibility and children rendering.
+    - [ ] Implement the base `FiltersModal` component structure.
+- [ ] Task: Implement Location Input with Debounced Search.
+    - [ ] Write tests for input change and debounced callback.
+    - [ ] Build the `LocationFilter` component with real-time feedback.
+- [ ] Task: Implement Price Range Slider/Inputs.
+    - [ ] Write tests for min/max value boundaries and updates.
+    - [ ] Build the `PriceRangeFilter` component using Shadcn/UI Slider.
+- [ ] Task: Implement Property Type & Specs (Beds/Baths) Selectors.
+    - [ ] Write tests for multiple selection and radio/select state.
+    - [ ] Build `PropertyTypeFilter` and `SpecsFilter` components.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Reusable UI Components' (Protocol in workflow.md)
+
+## Phase 3: Integration & Entry Points
+- [ ] Task: Integrate Filter Button in Home Page Hero.
+    - [ ] Write tests for button click and modal opening on Home Page.
+    - [ ] Update Home Page component to include the Filter trigger.
+- [ ] Task: Integrate Filter Sidebar/Button in Search Results Page.
+    - [ ] Write tests for filter interaction and result updates on Search Page.
+    - [ ] Update Search Results page to reflect filter changes in real-time.
+- [ ] Task: Integrate Filter Button in Agent Dashboard.
+    - [ ] Write tests for filtering agent-specific property listings.
+    - [ ] Add Filter trigger to the Agent Dashboard header.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Integration & Entry Points' (Protocol in workflow.md)
+
+## Phase 4: Refinement & Mobile Optimization
+- [ ] Task: Accessibility & ARIA Audit for Filters.
+    - [ ] Verify keyboard navigation and screen reader support for all controls.
+    - [ ] Fix any identified accessibility issues.
+- [ ] Task: Mobile Layout Optimization for Filters Modal.
+    - [ ] Test modal layout on various mobile screen sizes.
+    - [ ] Apply responsive styles to ensure a clean mobile UX.
+- [ ] Task: Final End-to-End Testing & Performance Check.
+    - [ ] Perform E2E tests for the complete filtering flow.
+    - [ ] Verify that real-time updates are smooth and performant.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Mobile Optimization' (Protocol in workflow.md)
