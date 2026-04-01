@@ -1,0 +1,61 @@
+'use client';
+
+import * as React from 'react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
+import { SlidersHorizontal } from 'lucide-react';
+import { useFilters } from '../hooks/use-filters';
+import { cn } from '@/lib/utils';
+
+/**
+ * Reusable modal component for property search filters.
+ */
+export function FiltersModal() {
+  const { filters, setFilters, clearFilters } = useFilters();
+
+  return (
+    <Dialog>
+      <DialogTrigger 
+        className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-9 font-medium flex items-center gap-2')}
+        data-testid='filters-trigger'
+      >
+        <SlidersHorizontal className='h-4 w-4' />
+        Filters
+      </DialogTrigger>
+      <DialogContent className='sm:max-w-md'>
+        <DialogHeader>
+          <DialogTitle>Filters</DialogTitle>
+        </DialogHeader>
+        
+        <div className='py-4 space-y-6'>
+          <div className='space-y-2'>
+            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+              Location
+            </label>
+            {/* Location filter will go here */}
+            <p className='text-sm text-muted-foreground'>Location input placeholder</p>
+          </div>
+        </div>
+
+        <DialogFooter className='sm:justify-between'>
+          <Button 
+            variant='ghost' 
+            onClick={clearFilters}
+            className='text-muted-foreground hover:text-foreground'
+          >
+            Clear All
+          </Button>
+          <Button type='submit'>Show Results</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
