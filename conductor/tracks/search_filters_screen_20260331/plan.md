@@ -28,9 +28,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Reusable UI Components' (Protocol in workflow.md)
 
 ## Phase 3: Integration & Entry Points
-- [ ] Task: Integrate Filter Button in Home Page Hero.
-    - [ ] Write tests for button click and modal opening on Home Page.
-    - [ ] Update Home Page component to include the Filter trigger.
+- [x] Task: Integrate Filter Button in Home Page Hero. [bfa9bf8]
+    - [x] Write tests for button click and modal opening on Home Page.
+    - [x] Update Home Page component to include the Filter trigger.
 - [ ] Task: Integrate Filter Sidebar/Button in Search Results Page.
     - [ ] Write tests for filter interaction and result updates on Search Page.
     - [ ] Update Search Results page to reflect filter changes in real-time.
