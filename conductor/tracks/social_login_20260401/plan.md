@@ -11,9 +11,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Authentication & Providers Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Onboarding Flow & Profile Completion
-- [ ] Task: Implement Onboarding Redirect Logic.
-    - [ ] Write tests for detecting new social users and redirecting to onboarding.
-    - [ ] Build the redirect logic within the authentication flow.
+- [x] Task: Implement Onboarding Redirect Logic. [28aeb45]
+    - [x] Write tests for detecting new social users and redirecting to onboarding.
+    - [x] Build the redirect logic within the authentication flow.
 - [ ] Task: Create `Completion Form` Page (`/auth/complete-profile`).
     - [ ] Write tests for role selection and profile data submission.
     - [ ] Build the `CompletionForm` component using Shadcn/UI Form.
