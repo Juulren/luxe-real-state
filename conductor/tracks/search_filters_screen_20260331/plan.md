@@ -13,9 +13,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Filter Logic & State Management' (Protocol in workflow.md)
 
 ## Phase 2: Reusable UI Components
-- [ ] Task: Build `FiltersModal` using Shadcn/UI Dialog.
-    - [ ] Write component tests for modal visibility and children rendering.
-    - [ ] Implement the base `FiltersModal` component structure.
+- [x] Task: Build `FiltersModal` using Shadcn/UI Dialog. [b01f435]
+    - [x] Write component tests for modal visibility and children rendering.
+    - [x] Implement the base `FiltersModal` component structure.
 - [ ] Task: Implement Location Input with Debounced Search.
     - [ ] Write tests for input change and debounced callback.
     - [ ] Build the `LocationFilter` component with real-time feedback.
