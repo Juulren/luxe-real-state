@@ -4,12 +4,12 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
+## Archive
+
 - [x] **Track: Implement Search Filters Screen**
-*Link: [./tracks/search_filters_screen_20260331/](./tracks/search_filters_screen_20260331/)*
+*Link: [./archive/search_filters_screen_20260331/](./archive/search_filters_screen_20260331/)*
 
 ---
-
-## Archive
 
 - [x] **Track: Implement the Property Management Dashboard**
 *Link: [./archive/property_mgmt_dashboard_20260330/](./archive/property_mgmt_dashboard_20260330/)*
