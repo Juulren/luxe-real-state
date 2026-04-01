@@ -14,10 +14,10 @@
 - [x] Task: Implement Onboarding Redirect Logic. [28aeb45]
     - [x] Write tests for detecting new social users and redirecting to onboarding.
     - [x] Build the redirect logic within the authentication flow.
-- [ ] Task: Create `Completion Form` Page (`/auth/complete-profile`).
-    - [ ] Write tests for role selection and profile data submission.
-    - [ ] Build the `CompletionForm` component using Shadcn/UI Form.
-    - [ ] Implement the `completeProfile` action to persist user role and details.
+- [x] Task: Create `Completion Form` Page (`/auth/complete-profile`). [f57a33c]
+    - [x] Write tests for role selection and profile data submission.
+    - [x] Build the `CompletionForm` component using Shadcn/UI Form.
+    - [x] Implement the `completeProfile` action to persist user role and details.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Onboarding Flow & Profile Completion' (Protocol in workflow.md)
 
 ## Phase 3: UI Integration & Components
