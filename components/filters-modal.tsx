@@ -15,6 +15,7 @@ import { SlidersHorizontal } from 'lucide-react';
 import { useFilters } from '../hooks/use-filters';
 import { cn } from '@/lib/utils';
 import { LocationFilter } from './location-filter';
+import { PriceRangeFilter } from './price-range-filter';
 
 /**
  * Reusable modal component for property search filters.
@@ -42,6 +43,13 @@ export function FiltersModal() {
               Location
             </label>
             <LocationFilter />
+          </div>
+
+          <div className='space-y-2'>
+            <label className='text-xs font-semibold text-gray-500 uppercase tracking-wider'>
+              Price Range
+            </label>
+            <PriceRangeFilter />
           </div>
         </div>
 
