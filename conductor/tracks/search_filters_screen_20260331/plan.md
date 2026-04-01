@@ -19,9 +19,9 @@
 - [x] Task: Implement Location Input with Debounced Search. [f67d2d6]
     - [x] Write tests for input change and debounced callback.
     - [x] Build the `LocationFilter` component with real-time feedback.
-- [ ] Task: Implement Price Range Slider/Inputs.
-    - [ ] Write tests for min/max value boundaries and updates.
-    - [ ] Build the `PriceRangeFilter` component using Shadcn/UI Slider.
+- [x] Task: Implement Price Range Slider/Inputs. [489e99b]
+    - [x] Write tests for min/max value boundaries and updates.
+    - [x] Build the `PriceRangeFilter` component using Shadcn/UI Slider.
 - [ ] Task: Implement Property Type & Specs (Beds/Baths) Selectors.
     - [ ] Write tests for multiple selection and radio/select state.
     - [ ] Build `PropertyTypeFilter` and `SpecsFilter` components.
