@@ -4,9 +4,9 @@
 - [x] Task: Set up User Profile page route and initial shell. [72c9463]
     - [x] Create `/profile` page component.
     - [x] Add basic navigation links to the header if not present.
-- [ ] Task: Profile Data Integration.
-    - [ ] Write tests for fetching user data from Supabase `profiles` table.
-    - [ ] Implement `getProfile` server action or hook.
+- [x] Task: Profile Data Integration. [30cfaeb]
+    - [x] Write tests for fetching user data from Supabase `profiles` table.
+    - [x] Implement `getProfile` server action or hook.
 - [ ] Task: Build Profile Header UI.
     - [ ] Write tests for header layout and data display.
     - [ ] Build responsive header component using Shadcn/UI.
