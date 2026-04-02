@@ -2,14 +2,12 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
----
-
-- [~] **Track: Social Login and Registration**
-*Link: [./tracks/social_login_20260401/](./tracks/social_login_20260401/)*
-
----
-
 ## Archive
+
+- [x] **Track: Social Login and Registration**
+*Link: [./archive/social_login_20260401/](./archive/social_login_20260401/)*
+
+---
 
 - [x] **Track: Implement Search Filters Screen**
 *Link: [./archive/search_filters_screen_20260331/](./archive/search_filters_screen_20260331/)*
