@@ -27,9 +27,9 @@
 - [x] Task: Integrate Social Login into Auth Modals and Site Header. [f9a9fd7]
     - [x] Write tests for modal interaction and social login triggers.
     - [x] Update `AuthModals` and `SiteHeader` with social login options.
-- [ ] Task: Create dedicated `Login Page` (`/auth/login`).
-    - [ ] Write tests for the `LoginPage` layout and social login section.
-    - [ ] Build the `LoginPage` component with prominent social buttons.
+- [x] Task: Create dedicated `Login Page` (`/auth/login`). [f7a34dc]
+    - [x] Write tests for the `LoginPage` layout and social login section.
+    - [x] Build the `LoginPage` component with prominent social buttons.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: UI Integration & Components' (Protocol in workflow.md)
 
 ## Phase 4: Refinement & Mobile Optimization
