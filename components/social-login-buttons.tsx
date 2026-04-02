@@ -55,7 +55,7 @@ export function SocialLoginButtons({ className }: SocialLoginButtonsProps) {
           onClick={() => login(provider.id as any)}
           className="w-full"
         >
-          <provider.icon data-icon="inline-start" />
+          <provider.icon data-icon="inline-start" aria-hidden="true" />
           Continue with {provider.name}
         </Button>
       ))}
