@@ -22,14 +22,16 @@ export function UserNav() {
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
-        <DropdownMenuLabel className="font-normal">
-          <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none text-foreground">Alex Rivera</p>
-            <p className="text-xs leading-none text-muted-foreground">
-              alex@luxeestate.com
-            </p>
-          </div>
-        </DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="font-normal">
+            <div className="flex flex-col space-y-1">
+              <p className="text-sm font-medium leading-none text-foreground">Alex Rivera</p>
+              <p className="text-xs leading-none text-muted-foreground">
+                alex@luxeestate.com
+              </p>
+            </div>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>
@@ -38,9 +40,11 @@ export function UserNav() {
               <span>Dashboard</span>
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">
-            <User className="mr-2 h-4 w-4 text-muted-foreground" />
-            <span>Profile</span>
+          <DropdownMenuItem asChild>
+            <Link href="/profile" className="cursor-pointer flex items-center">
+              <User className="mr-2 h-4 w-4 text-muted-foreground" />
+              <span>Profile</span>
+            </Link>
           </DropdownMenuItem>
           <DropdownMenuItem className="cursor-pointer">
             <Settings className="mr-2 h-4 w-4 text-muted-foreground" />
