@@ -7,9 +7,9 @@
 - [x] Task: Profile Data Integration. [30cfaeb]
     - [x] Write tests for fetching user data from Supabase `profiles` table.
     - [x] Implement `getProfile` server action or hook.
-- [ ] Task: Build Profile Header UI.
-    - [ ] Write tests for header layout and data display.
-    - [ ] Build responsive header component using Shadcn/UI.
+- [x] Task: Build Profile Header UI. [6b06874]
+    - [x] Write tests for header layout and data display.
+    - [x] Build responsive header component using Shadcn/UI.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Header' (Protocol in workflow.md)
 
 ## Phase 2: Saved Properties Management
