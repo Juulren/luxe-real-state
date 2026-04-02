@@ -1,6 +1,5 @@
 import { createBrowserClient, createServerClient } from '@supabase/ssr';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
-import { cookies } from 'next/headers';
 
 // Browser client for client-side components
 export const createClient = () => {
@@ -12,6 +11,7 @@ export const createClient = () => {
 
 // Server client for Server Components, Actions, and Routes
 export const createServerSupabaseClient = async () => {
+    const { cookies } = await import('next/headers');
     const cookieStore = await cookies();
 
     return createServerClient(
