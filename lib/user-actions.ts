@@ -35,6 +35,28 @@ export const fetchUsers = async (): Promise<User[]> => {
 };
 
 /**
+ * Fetches a single user profile by its ID.
+ * 
+ * @param {string} userId - The ID of the user to fetch.
+ * @returns {Promise<User | null>} The user profile data, or null if not found.
+ */
+export const fetchUserProfile = async (userId: string): Promise<User | null> => {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', userId)
+    .single();
+
+  if (error) {
+    console.error(`Error fetching user profile ${userId}:`, error);
+    return null;
+  }
+
+  return data as User;
+};
+
+/**
  * Updates a user's profile information.
  * 
  * @param {string} userId - The ID of the user to update.

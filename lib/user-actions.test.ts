@@ -1,4 +1,4 @@
-import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, deleteProperty, fetchAgentProperties } from './user-actions';
+import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, deleteProperty, fetchAgentProperties, fetchUserProfile } from './user-actions';
 import { getSupabaseClient } from './supabase';
 
 // Mock the Supabase client
@@ -7,6 +7,46 @@ jest.mock('./supabase', () => ({
 }));
 
 describe('User Actions', () => {
+    describe('fetchUserProfile', () => {
+        it('should fetch a single user profile by ID', async () => {
+            const userId = 'user-123';
+            const mockUser = { id: userId, full_name: 'John Doe', email: 'john@example.com', role: 'Client' };
+
+            const mockSingle = jest.fn().mockResolvedValue({ data: mockUser, error: null });
+            const mockEq = jest.fn().mockReturnValue({
+                single: mockSingle,
+            });
+            const mockSelect = jest.fn().mockReturnValue({
+                eq: mockEq,
+            });
+
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: mockSelect,
+                }),
+            });
+
+            const user = await fetchUserProfile(userId);
+            expect(user).toEqual(mockUser);
+            expect(mockEq).toHaveBeenCalledWith('id', userId);
+        });
+
+        it('should return null if user not found or error occurs', async () => {
+            (getSupabaseClient as jest.Mock).mockReturnValue({
+                from: jest.fn().mockReturnValue({
+                    select: jest.fn().mockReturnValue({
+                        eq: jest.fn().mockReturnValue({
+                            single: jest.fn().mockResolvedValue({ data: null, error: { message: 'Not found' } }),
+                        }),
+                    }),
+                }),
+            });
+
+            const user = await fetchUserProfile('unknown');
+            expect(user).toBeNull();
+        });
+    });
+
     describe('deleteProperty', () => {
         it('should delete a property from Supabase', async () => {
             const propertyId = 'prop-1';
