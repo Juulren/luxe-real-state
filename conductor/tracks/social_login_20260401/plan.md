@@ -33,10 +33,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: UI Integration & Components' (Protocol in workflow.md) [ec348f9]
 
 ## Phase 4: Refinement & Mobile Optimization
-- [ ] Task: Accessibility & ARIA Audit for Social Login UI.
-    - [ ] Verify keyboard navigation and screen reader support for social buttons.
-    - [ ] Fix any identified accessibility issues.
-- [ ] Task: Mobile Layout Optimization for Auth Flow.
+- [x] Task: Accessibility & ARIA Audit for Social Login UI. [bacf4d6]
+    - [x] Verify keyboard navigation and screen reader support for social buttons.
+    - [x] Fix any identified accessibility issues.
+- [~] Task: Mobile Layout Optimization for Auth Flow.
     - [ ] Test the social login and onboarding flow on various mobile screen sizes.
     - [ ] Apply responsive styles to ensure a smooth mobile UX.
 - [ ] Task: Final End-to-End Testing & Performance Check.
