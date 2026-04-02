@@ -17,7 +17,7 @@ interface SocialLoginButtonsProps {
 }
 
 export function SocialLoginButtons({ className, columns = 1 }: SocialLoginButtonsProps) {
-  const { login, isLoading } = useSocialAuth()
+  const { signIn, isLoading } = useSocialAuth()
 
   const providers: { id: Provider; name: string; icon: any; variant: "outline" }[] = [
     { 
@@ -58,7 +58,7 @@ export function SocialLoginButtons({ className, columns = 1 }: SocialLoginButton
           variant={provider.variant}
           type="button"
           disabled={isLoading}
-          onClick={() => login(provider.id)}
+          onClick={() => signIn(provider.id)}
           className="w-full"
         >
           <provider.icon data-icon="inline-start" aria-hidden="true" />

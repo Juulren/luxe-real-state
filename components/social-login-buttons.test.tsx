@@ -7,12 +7,12 @@ jest.mock('@/hooks/use-social-auth', () => ({
 }));
 
 describe('SocialLoginButtons', () => {
-    let mockLogin: jest.Mock;
+    let mockSignIn: jest.Mock;
 
     beforeEach(() => {
-        mockLogin = jest.fn();
+        mockSignIn = jest.fn();
         (useSocialAuth as jest.Mock).mockReturnValue({
-            login: mockLogin,
+            signIn: mockSignIn,
             isLoading: false,
             error: null,
         });
@@ -34,25 +34,25 @@ describe('SocialLoginButtons', () => {
         expect(screen.getByRole('button', { name: /^Facebook$/i })).toBeInTheDocument();
     });
 
-    it('calls login with correct provider when clicked', () => {
+    it('calls signIn with correct provider when clicked', () => {
         render(<SocialLoginButtons />);
         
         fireEvent.click(screen.getByRole('button', { name: /Continue with Google/i }));
-        expect(mockLogin).toHaveBeenCalledWith('google');
+        expect(mockSignIn).toHaveBeenCalledWith('google');
 
         fireEvent.click(screen.getByRole('button', { name: /Continue with GitHub/i }));
-        expect(mockLogin).toHaveBeenCalledWith('github');
+        expect(mockSignIn).toHaveBeenCalledWith('github');
 
         fireEvent.click(screen.getByRole('button', { name: /Continue with LinkedIn/i }));
-        expect(mockLogin).toHaveBeenCalledWith('linkedin_oidc');
+        expect(mockSignIn).toHaveBeenCalledWith('linkedin_oidc');
 
         fireEvent.click(screen.getByRole('button', { name: /Continue with Facebook/i }));
-        expect(mockLogin).toHaveBeenCalledWith('facebook');
+        expect(mockSignIn).toHaveBeenCalledWith('facebook');
     });
 
     it('disables buttons when loading', () => {
         (useSocialAuth as jest.Mock).mockReturnValue({
-            login: mockLogin,
+            signIn: mockSignIn,
             isLoading: true,
             error: null,
         });

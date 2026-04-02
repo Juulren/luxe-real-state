@@ -25,14 +25,21 @@ describe('SiteHeader', () => {
         });
     });
 
-    it('renders login button when unauthenticated', () => {
+    it('renders login and signup buttons when unauthenticated', () => {
         render(<SiteHeader />);
         expect(screen.getByRole('button', { name: /Log In/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Sign Up/i })).toBeInTheDocument();
     });
 
-    it('opens auth modal when login button is clicked', () => {
+    it('opens auth modal with login view when login button is clicked', () => {
         render(<SiteHeader />);
         fireEvent.click(screen.getByRole('button', { name: /Log In/i }));
+        expect(screen.getByTestId('auth-modal')).toBeInTheDocument();
+    });
+
+    it('opens auth modal with signup view when signup button is clicked', () => {
+        render(<SiteHeader />);
+        fireEvent.click(screen.getByRole('button', { name: /Sign Up/i }));
         expect(screen.getByTestId('auth-modal')).toBeInTheDocument();
     });
 
@@ -43,6 +50,7 @@ describe('SiteHeader', () => {
         });
         render(<SiteHeader />);
         expect(screen.queryByRole('button', { name: /Log In/i })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Sign Up/i })).not.toBeInTheDocument();
         expect(screen.getByTestId('user-nav')).toBeInTheDocument();
     });
 });

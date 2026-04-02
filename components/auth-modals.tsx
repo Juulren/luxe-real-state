@@ -14,10 +14,19 @@ import { Separator } from "@/components/ui/separator"
 interface AuthModalsProps {
   isOpen: boolean
   onOpenChange: (open: boolean) => void
-  view?: "login" | "signup"
+  defaultView?: "login" | "signup"
 }
 
-export function AuthModals({ isOpen, onOpenChange, view = "login" }: AuthModalsProps) {
+export function AuthModals({ isOpen, onOpenChange, defaultView = "login" }: AuthModalsProps) {
+  const [view, setView] = React.useState<"login" | "signup">(defaultView)
+
+  // Sync internal view state with prop when modal opens
+  React.useEffect(() => {
+    if (isOpen) {
+      setView(defaultView)
+    }
+  }, [isOpen, defaultView])
+
   const isLogin = view === "login"
 
   return (
@@ -55,7 +64,7 @@ export function AuthModals({ isOpen, onOpenChange, view = "login" }: AuthModalsP
               Don't have an account?{" "}
               <button 
                 className="text-primary hover:underline font-medium"
-                onClick={() => {/* Toggle to signup if needed */}}
+                onClick={() => setView("signup")}
               >
                 Sign up
               </button>
@@ -65,7 +74,7 @@ export function AuthModals({ isOpen, onOpenChange, view = "login" }: AuthModalsP
               Already have an account?{" "}
               <button 
                 className="text-primary hover:underline font-medium"
-                onClick={() => {/* Toggle to login if needed */}}
+                onClick={() => setView("login")}
               >
                 Log in
               </button>

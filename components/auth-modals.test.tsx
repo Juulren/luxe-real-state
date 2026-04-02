@@ -17,14 +17,14 @@ jest.mock('@/components/ui/dialog', () => ({
 
 describe('AuthModals', () => {
     it('renders login view correctly', () => {
-        render(<AuthModals isOpen={true} onOpenChange={() => {}} view="login" />);
+        render(<AuthModals isOpen={true} onOpenChange={() => {}} defaultView="login" />);
         expect(screen.getByText(/Welcome back/i)).toBeInTheDocument();
         expect(screen.getByText(/Sign in to manage your properties/i)).toBeInTheDocument();
         expect(screen.getByTestId('social-buttons')).toBeInTheDocument();
     });
 
     it('renders signup view correctly', () => {
-        render(<AuthModals isOpen={true} onOpenChange={() => {}} view="signup" />);
+        render(<AuthModals isOpen={true} onOpenChange={() => {}} defaultView="signup" />);
         expect(screen.getByText(/Create an account/i)).toBeInTheDocument();
         expect(screen.getByText(/Join LuxeEstate to find and save/i)).toBeInTheDocument();
         expect(screen.getByTestId('social-buttons')).toBeInTheDocument();

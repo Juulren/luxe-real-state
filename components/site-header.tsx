@@ -11,6 +11,17 @@ import { AuthModals } from './auth-modals'
 export function SiteHeader() {
   const { user } = useSocialAuth()
   const [isAuthModalOpen, setIsAuthModalOpen] = React.useState(false)
+  const [authModalView, setAuthModalView] = React.useState<"login" | "signup">("login")
+
+  const openLogin = () => {
+    setAuthModalView("login")
+    setIsAuthModalOpen(true)
+  }
+
+  const openSignup = () => {
+    setAuthModalView("signup")
+    setIsAuthModalOpen(true)
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -35,15 +46,21 @@ export function SiteHeader() {
           {user ? (
             <UserNav />
           ) : (
-            <Button onClick={() => setIsAuthModalOpen(true)}>
-              Log In
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" onClick={openLogin}>
+                Log In
+              </Button>
+              <Button onClick={openSignup}>
+                Sign Up
+              </Button>
+            </div>
           )}
         </div>
       </div>
       <AuthModals 
         isOpen={isAuthModalOpen} 
         onOpenChange={setIsAuthModalOpen} 
+        defaultView={authModalView}
       />
     </header>
   )

@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { createClient } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
-import { Provider } from '@supabase/supabase-js';
+import { Provider, User } from '@supabase/supabase-js';
 
 /**
  * Custom hook to manage social authentication flows using Supabase.
@@ -13,8 +13,23 @@ import { Provider } from '@supabase/supabase-js';
 export function useSocialAuth() {
     const supabase = createClient();
     const router = useRouter();
+    const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        // Get initial session
+        supabase.auth.getSession().then(({ data: { session } }) => {
+            setUser(session?.user ?? null);
+        });
+
+        // Listen for changes
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            setUser(session?.user ?? null);
+        });
+
+        return () => subscription.unsubscribe();
+    }, [supabase]);
 
     /**
      * Initiates the OAuth login flow for a given provider.
@@ -59,9 +74,11 @@ export function useSocialAuth() {
     }, [supabase, router]);
 
     return {
+        user,
         signIn,
         signOut,
         loading,
+        isLoading: !!loading,
         error,
     };
 }
