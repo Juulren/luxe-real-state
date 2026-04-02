@@ -39,7 +39,7 @@
 - [x] Task: Mobile Layout Optimization for Auth Flow. [9a713c2]
     - [x] Test the social login and onboarding flow on various mobile screen sizes.
     - [x] Apply responsive styles to ensure a smooth mobile UX.
-- [~] Task: Final End-to-End Testing & Performance Check.
-    - [ ] Perform E2E tests for the complete social login and onboarding flow.
-    - [ ] Verify that redirects and profile persistence are smooth and performant.
+- [x] Task: Final End-to-End Testing & Performance Check. [fd91681]
+    - [x] Perform E2E tests for the complete social login and onboarding flow.
+    - [x] Verify that redirects and profile persistence are smooth and performant.
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Refinement & Mobile Optimization' (Protocol in workflow.md)
