@@ -24,9 +24,9 @@
 - [x] Task: Build reusable `SocialLoginButtons` component. [0670683]
     - [x] Write tests for button rendering and click handlers.
     - [x] Build the `SocialLoginButtons` component with provider icons.
-- [ ] Task: Integrate Social Login into Auth Modals and Site Header.
-    - [ ] Write tests for modal interaction and social login triggers.
-    - [ ] Update `AuthModals` and `SiteHeader` with social login options.
+- [x] Task: Integrate Social Login into Auth Modals and Site Header. [f9a9fd7]
+    - [x] Write tests for modal interaction and social login triggers.
+    - [x] Update `AuthModals` and `SiteHeader` with social login options.
 - [ ] Task: Create dedicated `Login Page` (`/auth/login`).
     - [ ] Write tests for the `LoginPage` layout and social login section.
     - [ ] Build the `LoginPage` component with prominent social buttons.
