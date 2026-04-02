@@ -1,9 +1,9 @@
 # Implementation Plan: User Profile Screen
 
 ## Phase 1: Foundation & Profile Header
-- [ ] Task: Set up User Profile page route and initial shell.
-    - [ ] Create `/profile` page component.
-    - [ ] Add basic navigation links to the header if not present.
+- [x] Task: Set up User Profile page route and initial shell. [72c9463]
+    - [x] Create `/profile` page component.
+    - [x] Add basic navigation links to the header if not present.
 - [ ] Task: Profile Data Integration.
     - [ ] Write tests for fetching user data from Supabase `profiles` table.
     - [ ] Implement `getProfile` server action or hook.
