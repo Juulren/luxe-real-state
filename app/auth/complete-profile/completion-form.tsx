@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { useForm, Controller } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
@@ -19,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { completeProfile } from "./actions"
+import { AlertCircle } from "lucide-react"
 
 const formSchema = z.object({
   fullName: z.string().min(1, "Full name is required"),
@@ -30,6 +32,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>
 
 export function CompletionForm() {
+  const [error, setError] = React.useState<string | null>(null)
   const {
     register,
     handleSubmit,
@@ -44,18 +47,27 @@ export function CompletionForm() {
   })
 
   async function onSubmit(data: FormValues) {
+    setError(null)
     const formData = new FormData()
     formData.append("fullName", data.fullName)
     formData.append("role", data.role)
     try {
         await completeProfile(formData)
-    } catch (error) {
-        console.error("Failed to complete profile:", error)
+    } catch (err: any) {
+        setError(err.message || "An unexpected error occurred. Please try again.")
+        console.error("Failed to complete profile:", err)
     }
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {error && (
+        <div className="flex items-center gap-2 p-3 text-sm text-destructive bg-destructive/10 rounded-md border border-destructive/20">
+          <AlertCircle className="size-4" />
+          <p>{error}</p>
+        </div>
+      )}
+
       <FieldGroup>
         <Field data-invalid={!!errors.fullName}>
           <FieldLabel htmlFor="fullName">Full Name</FieldLabel>

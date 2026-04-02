@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { useSocialAuth } from "@/hooks/use-social-auth"
 import { cn } from "@/lib/utils"
+import { Provider } from "@supabase/supabase-js"
 import { 
   Github, 
   Linkedin, 
@@ -18,30 +19,30 @@ interface SocialLoginButtonsProps {
 export function SocialLoginButtons({ className, columns = 1 }: SocialLoginButtonsProps) {
   const { login, isLoading } = useSocialAuth()
 
-  const providers = [
+  const providers: { id: Provider; name: string; icon: any; variant: "outline" }[] = [
     { 
       id: "google", 
       name: "Google", 
       icon: Chrome,
-      variant: "outline" as const
+      variant: "outline"
     },
     { 
       id: "github", 
       name: "GitHub", 
       icon: Github,
-      variant: "outline" as const
+      variant: "outline"
     },
     { 
-      id: "linkedin_oidc", 
+      id: "linkedin_oidc" as Provider, 
       name: "LinkedIn", 
       icon: Linkedin,
-      variant: "outline" as const
+      variant: "outline"
     },
     { 
       id: "facebook", 
       name: "Facebook", 
       icon: Facebook,
-      variant: "outline" as const
+      variant: "outline"
     }
   ]
 
@@ -57,7 +58,7 @@ export function SocialLoginButtons({ className, columns = 1 }: SocialLoginButton
           variant={provider.variant}
           type="button"
           disabled={isLoading}
-          onClick={() => login(provider.id as any)}
+          onClick={() => login(provider.id)}
           className="w-full"
         >
           <provider.icon data-icon="inline-start" aria-hidden="true" />
