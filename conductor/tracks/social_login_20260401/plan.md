@@ -20,7 +20,7 @@
     - [x] Implement the `completeProfile` action to persist user role and details.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Onboarding Flow & Profile Completion' (Protocol in workflow.md) [3790525]
 
-## Phase 3: UI Integration & Components
+## Phase 3: UI Integration & Components [checkpoint: ec348f9]
 - [x] Task: Build reusable `SocialLoginButtons` component. [0670683]
     - [x] Write tests for button rendering and click handlers.
     - [x] Build the `SocialLoginButtons` component with provider icons.
@@ -30,7 +30,7 @@
 - [x] Task: Create dedicated `Login Page` (`/auth/login`). [f7a34dc]
     - [x] Write tests for the `LoginPage` layout and social login section.
     - [x] Build the `LoginPage` component with prominent social buttons.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI Integration & Components' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: UI Integration & Components' (Protocol in workflow.md) [ec348f9]
 
 ## Phase 4: Refinement & Mobile Optimization
 - [ ] Task: Accessibility & ARIA Audit for Social Login UI.
