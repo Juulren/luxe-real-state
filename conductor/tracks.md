@@ -41,3 +41,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [x] **Track: Implement the Add/Edit Property Form**
 *Link: [./archive/add_edit_property_form_20260324/](./archive/add_edit_property_form_20260324/)*
+
+---
+
+- [ ] **Track: Implement User Profile Screen with saved properties, scheduled visits, and account preferences**
+*Link: [./tracks/user_profile_screen_20260401/](./tracks/user_profile_screen_20260401/)*
