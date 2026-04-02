@@ -1,22 +1,27 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getProfile } from './actions';
+import { ProfileHeader } from '@/components/profile-header';
+import { redirect } from 'next/navigation';
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+    const user = await getProfile();
+    
+    if (!user) {
+        redirect('/auth/login');
+    }
+
+    // Mock stats for now
+    const stats = {
+        saved: 12,
+        visits: 3,
+        sold: 1
+    };
+
     return (
         <div className="container mx-auto py-8 px-4">
-            <header className="mb-8">
-                <h1 className="text-3xl font-bold font-heading">User Profile</h1>
-            </header>
+            <ProfileHeader user={user} stats={stats} />
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* Profile Header Shell */}
-                <Card className="md:col-span-3">
-                    <CardHeader>
-                        <CardTitle>Profile Details</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground">Profile information will be displayed here.</p>
-                    </CardContent>
-                </Card>
+                {/* Tabbed content will go here */}
             </div>
         </div>
     );
