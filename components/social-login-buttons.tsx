@@ -12,9 +12,10 @@ import {
 
 interface SocialLoginButtonsProps {
   className?: string
+  columns?: 1 | 2
 }
 
-export function SocialLoginButtons({ className }: SocialLoginButtonsProps) {
+export function SocialLoginButtons({ className, columns = 1 }: SocialLoginButtonsProps) {
   const { login, isLoading } = useSocialAuth()
 
   const providers = [
@@ -45,7 +46,11 @@ export function SocialLoginButtons({ className }: SocialLoginButtonsProps) {
   ]
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn(
+      "grid gap-2", 
+      columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "flex flex-col",
+      className
+    )}>
       {providers.map((provider) => (
         <Button
           key={provider.id}
@@ -56,7 +61,7 @@ export function SocialLoginButtons({ className }: SocialLoginButtonsProps) {
           className="w-full"
         >
           <provider.icon data-icon="inline-start" aria-hidden="true" />
-          Continue with {provider.name}
+          {columns === 1 ? `Continue with ${provider.name}` : provider.name}
         </Button>
       ))}
     </div>

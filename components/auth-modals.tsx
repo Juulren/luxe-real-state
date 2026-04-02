@@ -35,7 +35,7 @@ export function AuthModals({ isOpen, onOpenChange, view = "login" }: AuthModalsP
         </DialogHeader>
         
         <div className="py-6">
-          <SocialLoginButtons />
+          <SocialLoginButtons columns={2} />
         </div>
 
         <div className="relative mb-4">

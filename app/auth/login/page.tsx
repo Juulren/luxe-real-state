@@ -18,7 +18,7 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <SocialLoginButtons />
+          <SocialLoginButtons columns={2} />
           
           <div className="relative py-4">
             <div className="absolute inset-0 flex items-center">

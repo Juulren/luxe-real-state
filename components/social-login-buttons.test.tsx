@@ -26,6 +26,14 @@ describe('SocialLoginButtons', () => {
         expect(screen.getByRole('button', { name: /Continue with Facebook/i })).toBeInTheDocument();
     });
 
+    it('renders simplified labels when using 2 columns', () => {
+        render(<SocialLoginButtons columns={2} />);
+        expect(screen.getByRole('button', { name: /^Google$/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /^GitHub$/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /^LinkedIn$/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /^Facebook$/i })).toBeInTheDocument();
+    });
+
     it('calls login with correct provider when clicked', () => {
         render(<SocialLoginButtons />);
         
