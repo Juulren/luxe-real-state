@@ -39,7 +39,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Implement the Add/Edit Property Form**
+- [x] **Track: Implement the Add/Edit Property Form**
 *Link: [./archive/add_edit_property_form_20260324/](./archive/add_edit_property_form_20260324/)*
 
 ---
