@@ -24,9 +24,7 @@ import { AlertCircle } from "lucide-react"
 
 const formSchema = z.object({
   fullName: z.string().min(1, "Full name is required"),
-  role: z.enum(["Client", "Agent"], {
-    required_error: "Please select a role",
-  }),
+  role: z.enum(["Client", "Agent"]),
 })
 
 type FormValues = z.infer<typeof formSchema>

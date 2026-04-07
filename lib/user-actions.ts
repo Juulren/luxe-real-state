@@ -17,7 +17,7 @@ export interface User {
 /**
  * Fetches all users from the profiles table.
  * 
- * @returns {Promise<User[]>} A list of users.
+ * @returns A list of users.
  */
 export const fetchUsers = async (): Promise<User[]> => {
   const supabase = getSupabaseClient();
@@ -37,8 +37,8 @@ export const fetchUsers = async (): Promise<User[]> => {
 /**
  * Fetches a single user profile by its ID.
  * 
- * @param {string} userId - The ID of the user to fetch.
- * @returns {Promise<User | null>} The user profile data, or null if not found.
+ * @param userId - The ID of the user to fetch.
+ * @returns The user profile data, or null if not found.
  */
 export const fetchUserProfile = async (userId: string): Promise<User | null> => {
   const supabase = getSupabaseClient();
@@ -59,9 +59,9 @@ export const fetchUserProfile = async (userId: string): Promise<User | null> => 
 /**
  * Updates a user's profile information.
  * 
- * @param {string} userId - The ID of the user to update.
- * @param {Partial<User>} updates - The fields to update.
- * @returns {Promise<PostgrestError | null>} An error object if the update failed, or null if successful.
+ * @param userId - The ID of the user to update.
+ * @param updates - The fields to update.
+ * @returns An error object if the update failed, or null if successful.
  */
 export const updateUser = async (userId: string, updates: Partial<User>): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();
@@ -81,8 +81,8 @@ export const updateUser = async (userId: string, updates: Partial<User>): Promis
 /**
  * Deletes a user profile.
  * 
- * @param {string} userId - The ID of the user to delete.
- * @returns {Promise<PostgrestError | null>} An error object if the deletion failed, or null if successful.
+ * @param userId - The ID of the user to delete.
+ * @returns An error object if the deletion failed, or null if successful.
  */
 export const deleteUser = async (userId: string): Promise<PostgrestError | null> => {
   const supabase = getSupabaseClient();

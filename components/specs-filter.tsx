@@ -21,7 +21,7 @@ export function SpecsFilter() {
       <div className='flex-1'>
         <Select
           value={filters.beds?.toString() || 'any'}
-          onValueChange={(value) => setFilters({ beds: value === 'any' ? undefined : parseInt(value, 10) })}
+          onValueChange={(value) => setFilters({ beds: !value || value === 'any' ? undefined : parseInt(value, 10) })}
         >
           <SelectTrigger className='w-full h-10' data-testid='beds-trigger' aria-label='Number of bedrooms'>
             <SelectValue placeholder='Any Beds' />
@@ -40,7 +40,7 @@ export function SpecsFilter() {
       <div className='flex-1'>
         <Select
           value={filters.baths?.toString() || 'any'}
-          onValueChange={(value) => setFilters({ baths: value === 'any' ? undefined : parseInt(value, 10) })}
+          onValueChange={(value) => setFilters({ baths: !value || value === 'any' ? undefined : parseInt(value, 10) })}
         >
           <SelectTrigger className='w-full h-10' data-testid='baths-trigger' aria-label='Number of bathrooms'>
             <SelectValue placeholder='Any Baths' />

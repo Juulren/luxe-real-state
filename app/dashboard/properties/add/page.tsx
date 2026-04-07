@@ -19,7 +19,7 @@ import { useEffect } from "react"
  * @returns {React.JSX.Element} The rendered page with all form sections.
  */
 export default function AddPropertyPage() {
-  const methods = useForm<PropertyFormData>({
+  const methods = useForm({
     resolver: zodResolver(propertySchema),
     defaultValues: {
       status: "for-sale",

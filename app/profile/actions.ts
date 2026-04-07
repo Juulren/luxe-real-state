@@ -6,7 +6,7 @@ import { fetchUserProfile, User } from '@/lib/user-actions';
 /**
  * Server action to fetch the current user's profile.
  * 
- * @returns {Promise<User | null>} The user profile data, or null if not authenticated or not found.
+ * @returns The user profile data, or null if not authenticated or not found.
  */
 export async function getProfile(): Promise<User | null> {
     const supabase = await createServerSupabaseClient();

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { FiltersModal } from '@/components/filters-modal';
+import { Suspense } from 'react';
 
 /**
  * Temporary test page to verify Phase 4: Refinement & Mobile Optimization.
@@ -16,7 +17,9 @@ export default function TestFiltersPage() {
         <p className='text-sm text-muted-foreground'>
           Verify that you can navigate the filters modal using only your keyboard (Tab, Enter, Arrow keys).
         </p>
-        <FiltersModal />
+        <Suspense fallback={<div className="h-10 w-24 bg-muted animate-pulse rounded-md" />}>
+          <FiltersModal />
+        </Suspense>
       </section>
 
       <section className='space-y-4 p-6 border rounded-xl bg-slate-50'>

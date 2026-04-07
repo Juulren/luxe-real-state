@@ -2,6 +2,7 @@ import { SiteHeader } from '@/components/site-header'
 import { PropertyGrid } from '@/components/property-grid'
 import { HeroSearch } from '@/components/hero-search'
 import { mockProperties } from '@/lib/mock-data'
+import { Suspense } from 'react'
 
 export default function Home() {
   return (
@@ -12,7 +13,9 @@ export default function Home() {
           <h1 className="text-6xl font-bold tracking-tighter max-w-3xl font-heading leading-[1.1]">
             Find your <span className="text-primary border-b-4 border-primary/20">sanctuary</span> in the world&apos;s most desirable locations.
           </h1>
-          <HeroSearch />
+          <Suspense fallback={<div className="h-14 w-full max-w-2xl bg-muted animate-pulse rounded-xl" />}>
+            <HeroSearch />
+          </Suspense>
         </div>
 
         <div className="space-y-8">

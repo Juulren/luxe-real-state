@@ -81,9 +81,11 @@ export function FiltersModal() {
           >
             Clear All
           </Button>
-          <DialogClose asChild>
-            <Button type='submit'>Show Results</Button>
-          </DialogClose>
+          <DialogClose
+            render={
+              <Button type='submit'>Show Results</Button>
+            }
+          />
         </DialogFooter>
       </DialogContent>
     </Dialog>

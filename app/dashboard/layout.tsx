@@ -18,12 +18,14 @@ export default function DashboardLayout({
         <header className="flex h-16 items-center border-b bg-card px-4 md:px-0">
           {/* Mobile Sidebar Trigger */}
           <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden mr-2">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
+            <SheetTrigger
+              render={
+                <Button variant="ghost" size="icon" className="md:hidden mr-2">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              }
+            />
             <SheetContent side="left" className="p-0 w-64">
               <DashboardSidebar className="border-none" />
             </SheetContent>

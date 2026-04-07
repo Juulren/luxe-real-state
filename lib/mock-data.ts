@@ -71,6 +71,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A charming family home in a quiet neighborhood with a spacious backyard and modern kitchen.',
+    amenities: ['Backyard', 'Modern Kitchen', 'Quiet Neighborhood'],
   },
   {
     id: '4',
@@ -84,6 +86,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Apartment',
+    description: 'A stylish urban loft with high ceilings, exposed brick walls, and large windows.',
+    amenities: ['High Ceilings', 'Exposed Brick', 'Large Windows'],
   },
   {
     id: '5',
@@ -97,6 +101,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A cozy mountain retreat with stunning views and easy access to hiking trails.',
+    amenities: ['Mountain Views', 'Hiking Trails', 'Fireplace'],
   },
   {
     id: '6',
@@ -110,6 +116,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Penthouse',
+    description: 'A luxurious penthouse with breathtaking ocean views and top-of-the-line finishes.',
+    amenities: ['Ocean Views', 'Private Balcony', 'Gourmet Kitchen'],
   },
   {
     id: '7',
@@ -123,6 +131,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'Apartment',
+    description: 'A modern studio apartment in the heart of the city, close to all major attractions.',
+    amenities: ['City Center', 'Modern Finishes', 'Public Transport Access'],
   },
   {
     id: '8',
@@ -136,6 +146,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Villa',
+    description: 'A peaceful villa with a beautiful garden, perfect for relaxation and outdoor living.',
+    amenities: ['Private Garden', 'Outdoor Seating', 'Quiet Location'],
   },
   {
     id: '9',
@@ -149,6 +161,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'Exclusive',
     type: 'Villa',
+    description: 'An elegant villa with stunning sunset views and a private pool.',
+    amenities: ['Private Pool', 'Sunset Views', 'Spacious Living Area'],
   },
   {
     id: '10',
@@ -162,6 +176,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Apartment',
+    description: 'A trendy apartment in Echo Park with modern amenities and easy access to local shops.',
+    amenities: ['Trendy Neighborhood', 'Modern Kitchen', 'Balcony'],
   },
   {
     id: '11',
@@ -175,6 +191,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A cozy cottage with a beautiful garden, perfect for a small family or as a getaway.',
+    amenities: ['Cozy Atmosphere', 'Private Garden', 'Near Parks'],
   },
   {
     id: '12',
@@ -188,6 +206,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'Exclusive',
     type: 'Apartment',
+    description: 'A luxurious suite in Grand Plaza with world-class amenities and stunning city views.',
+    amenities: ['24/7 Doorman', 'Gym', 'City Views', 'High-end Appliances'],
   },
   {
     id: '13',
@@ -201,6 +221,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'New Arrival',
     type: 'House',
+    description: 'A magnificent lakeside manor with private dock and expansive living spaces.',
+    amenities: ['Private Dock', 'Lakeside Views', 'Game Room', 'Guest House'],
   },
   {
     id: '14',
@@ -214,6 +236,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Apartment',
+    description: 'A modern flat in the vibrant Brick Lane area, close to markets and restaurants.',
+    amenities: ['Vibrant Area', 'Modern Decor', 'Close to Transport'],
   },
   {
     id: '15',
@@ -227,6 +251,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A traditional alpine chalet with breathtaking mountain views and a cozy fireplace.',
+    amenities: ['Mountain Views', 'Ski-in/Ski-out', 'Fireplace'],
   },
   {
     id: '16',
@@ -240,6 +266,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'New Arrival',
     type: 'Apartment',
+    description: 'A minimalist Zen loft in the heart of Shibuya, offering a peaceful retreat from the city.',
+    amenities: ['Minimalist Design', 'Central Location', 'High-speed Internet'],
   },
   {
     id: '17',
@@ -253,6 +281,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'Exclusive',
     type: 'Villa',
+    description: 'A stunning villa set amidst a private vineyard in the heart of Tuscany.',
+    amenities: ['Private Vineyard', 'Wine Cellar', 'Swimming Pool', 'Olive Grove'],
   },
   {
     id: '18',
@@ -266,6 +296,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'Exclusive',
     type: 'Penthouse',
+    description: 'A world-class penthouse with iconic views of the Sydney Opera House and Harbour Bridge.',
+    amenities: ['Iconic Views', 'Private Lift', 'Harbour Access', 'Home Automation'],
   },
   {
     id: '19',
@@ -279,6 +311,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A modern desert home with a private pool and stunning mountain views.',
+    amenities: ['Private Pool', 'Mountain Views', 'Open Floor Plan'],
   },
   {
     id: '20',
@@ -292,6 +326,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A beautifully designed minimalist home in the heart of Copenhagen.',
+    amenities: ['Nordic Design', 'Energy Efficient', 'Private Courtyard'],
   },
   {
     id: '21',
@@ -305,6 +341,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'Exclusive',
     type: 'Villa',
+    description: 'A grand Mediterranean estate with extensive gardens and stunning sea views.',
+    amenities: ['Sea Views', 'Tennis Court', 'Private Gym', 'Guest Suites'],
   },
   {
     id: '22',
@@ -318,6 +356,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Apartment',
+    description: 'A modern condo with stunning river views and easy access to the city center.',
+    amenities: ['River Views', 'Pool', 'Gym Access'],
   },
   {
     id: '23',
@@ -331,6 +371,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'New Arrival',
     type: 'House',
+    description: 'A luxurious ski lodge with private mountain access and a state-of-the-art wellness center.',
+    amenities: ['Ski-in/Ski-out', 'Wellness Center', 'Heated Pool', 'Private Chef Kitchen'],
   },
   {
     id: '24',
@@ -344,6 +386,8 @@ export const mockProperties: Property[] = [
     status: 'For Rent',
     badge: 'None',
     type: 'Apartment',
+    description: 'A stylish flat in the heart of Paris, featuring classic Parisian architecture and modern interiors.',
+    amenities: ['Central Location', 'Classic Architecture', 'Modern Kitchen'],
   },
   {
     id: '25',
@@ -357,6 +401,8 @@ export const mockProperties: Property[] = [
     status: 'For Sale',
     badge: 'None',
     type: 'House',
+    description: 'A charming coastal cottage with a private beach path and beautiful sunset views.',
+    amenities: ['Beach Path', 'Sunset Views', 'Outdoor Shower'],
   },
 ];
 

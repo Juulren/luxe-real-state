@@ -89,7 +89,7 @@ export function EditUserDialog({ user, open, onOpenChange, onSave }: EditUserDia
                 Role
               </Label>
               <div className="col-span-3">
-                <Select value={role} onValueChange={(value) => setRole(value)}>
+                <Select value={role} onValueChange={(value) => setRole(value ?? "")}>
                   <SelectTrigger id="role" className="w-full">
                     <SelectValue placeholder="Select a role" />
                   </SelectTrigger>

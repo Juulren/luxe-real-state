@@ -21,7 +21,7 @@ export function UserNav() {
           <AvatarFallback className="bg-primary/10 text-primary font-medium">AR</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56" align="end" forceMount>
+      <DropdownMenuContent className="w-56" align="end">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
@@ -34,18 +34,22 @@ export function UserNav() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href="/dashboard" className="cursor-pointer flex items-center">
-              <LayoutDashboard className="mr-2 h-4 w-4 text-muted-foreground" />
-              <span>Dashboard</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/profile" className="cursor-pointer flex items-center">
-              <User className="mr-2 h-4 w-4 text-muted-foreground" />
-              <span>Profile</span>
-            </Link>
-          </DropdownMenuItem>
+          <DropdownMenuItem
+            render={
+              <Link href="/dashboard" className="cursor-pointer flex items-center">
+                <LayoutDashboard className="mr-2 h-4 w-4 text-muted-foreground" />
+                <span>Dashboard</span>
+              </Link>
+            }
+          />
+          <DropdownMenuItem
+            render={
+              <Link href="/profile" className="cursor-pointer flex items-center">
+                <User className="mr-2 h-4 w-4 text-muted-foreground" />
+                <span>Profile</span>
+              </Link>
+            }
+          />
           <DropdownMenuItem className="cursor-pointer">
             <Settings className="mr-2 h-4 w-4 text-muted-foreground" />
             <span>Settings</span>

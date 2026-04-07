@@ -78,10 +78,10 @@ export function AgentPropertyList({ properties, onDelete }: AgentPropertyListPro
               </TableCell>
               <TableCell>
                 <Badge 
-                  variant={property.status === 'Active' ? 'default' : 'secondary'}
+                  variant={property.status === 'For Sale' ? 'default' : 'secondary'}
                   className={
-                    property.status === 'Active' ? 'bg-hint-green text-primary hover:bg-hint-green/80' : 
-                    property.status === 'Pending' ? 'bg-orange-100 text-orange-700 hover:bg-orange-100/80' : ''
+                    property.status === 'For Sale' ? 'bg-hint-green text-primary hover:bg-hint-green/80' : 
+                    property.status === 'For Rent' ? 'bg-orange-100 text-orange-700 hover:bg-orange-100/80' : ''
                   }
                 >
                   {property.status}

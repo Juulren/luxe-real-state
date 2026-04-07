@@ -39,12 +39,14 @@ export default function DashboardPage() {
         </div>
         
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="rounded-full px-6 font-semibold flex items-center gap-2">
-              <Plus className="h-5 w-5" />
-              Add New Property
-            </Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={
+              <Button className="rounded-full px-6 font-semibold flex items-center gap-2">
+                <Plus className="h-5 w-5" />
+                Add New Property
+              </Button>
+            }
+          />
           <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
               <DialogTitle>Add New Property</DialogTitle>
