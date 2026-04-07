@@ -29,17 +29,17 @@
 ## Phase: Review Fixes
 - [x] Task: Apply review suggestions (4f8b4fa)
 
-## Phase 3: Interactive Components (Gallery & Location)
-- [ ] Task: Implement Gallery Section with Mock Upload.
-    - [ ] Create the drag-and-drop upload area.
-    - [ ] Implement mock upload logic with progress bar simulation.
-    - [ ] Create image preview cards with Delete/Edit/Main tag functionality.
-    - [ ] **TDD:** Verify images can be "uploaded" (added to state) and deleted.
-- [ ] Task: Implement Location Section with Interactive Map.
-    - [ ] Add Address input field.
-    - [ ] Integrate a basic map component (e.g., Leaflet) that shows a location marker.
-    - [ ] **TDD:** Verify map component renders and responds to coordinate/address state changes.
-- [ ] Task: Conductor - User Manual Verification 'Interactive Components' (Protocol in workflow.md)
+## Phase 3: Interactive Components (Gallery & Location) [checkpoint: c0b9648]
+- [x] Task: Implement Gallery Section with Mock Upload. (80493f7)
+    - [x] Create the drag-and-drop upload area.
+    - [x] Implement mock upload logic with progress bar simulation.
+    - [x] Create image preview cards with Delete/Edit/Main tag functionality.
+    - [x] **TDD:** Verify images can be "uploaded" (added to state) and deleted.
+- [x] Task: Implement Location Section with Interactive Map. (d5e8f40)
+    - [x] Add Address input field.
+    - [x] Integrate a basic map component (e.g., Leaflet) that shows a location marker.
+    - [x] **TDD:** Verify map component renders and responds to coordinate/address state changes.
+- [x] Task: Conductor - User Manual Verification 'Interactive Components' (Protocol in workflow.md) (c0b9648)
 
 ## Phase 4: Form Actions & Validation
 - [ ] Task: Implement Form Validation Logic.
