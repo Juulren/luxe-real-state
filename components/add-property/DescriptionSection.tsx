@@ -3,6 +3,8 @@ import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
 import { FileText, Bold, Italic, List } from 'lucide-react'
+import { useFormContext } from "react-hook-form"
+import { PropertyFormData } from "@/lib/property-schema"
 
 /**
  * DescriptionSection component for capturing a rich text description
@@ -11,7 +13,8 @@ import { FileText, Bold, Italic, List } from 'lucide-react'
  * @returns {React.JSX.Element} The rendered description section.
  */
 export function DescriptionSection() {
-  const [description, setDescription] = React.useState('')
+  const { register, watch, formState: { errors } } = useFormContext<PropertyFormData>()
+  const description = watch("description") || ""
   const maxChars = 2000
 
   return (
@@ -38,11 +41,18 @@ export function DescriptionSection() {
           id="description" 
           placeholder="Describe the property features, neighborhood, and unique selling points..." 
           className="w-full px-4 py-3 rounded-md border-gray-200 bg-white text-nordic placeholder-gray-400 text-base leading-relaxed resize-y min-h-[200px]"
-          value={description}
-          onChange={(e) => setDescription(e.target.value.slice(0, maxChars))}
+          {...register("description")}
+          maxLength={maxChars}
         />
-        <div className="mt-2 text-right text-xs text-gray-400">
-          {description.length} / {maxChars} characters
+        <div className="flex justify-between mt-2">
+          {errors.description ? (
+            <p className="text-xs text-red-500">{errors.description.message}</p>
+          ) : (
+            <div />
+          )}
+          <div className="text-right text-xs text-gray-400">
+            {description.length} / {maxChars} characters
+          </div>
         </div>
       </CardContent>
     </Card>

@@ -14,6 +14,8 @@ import {
   AlertCircle 
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useFormContext } from "react-hook-form"
+import { PropertyFormData } from "@/lib/property-schema"
 
 export interface GalleryImage {
   id: string
@@ -21,12 +23,9 @@ export interface GalleryImage {
   isMain: boolean
 }
 
-interface GallerySectionProps {
-  images: GalleryImage[]
-  onImagesChange: (images: GalleryImage[]) => void
-}
-
-export function GallerySection({ images, onImagesChange }: GallerySectionProps) {
+export function GallerySection() {
+  const { setValue, watch, formState: { errors } } = useFormContext<PropertyFormData>()
+  const images = watch("images") || []
   const [uploading, setUploading] = useState<{ id: string; progress: number } | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -34,13 +33,11 @@ export function GallerySection({ images, onImagesChange }: GallerySectionProps) 
     const files = event.target.files
     if (!files || files.length === 0) return
 
-    // Take the first file for simplicity in this mock
     const file = files[0]
     const id = Math.random().toString(36).substring(7)
     
     setUploading({ id, progress: 0 })
 
-    // Simulate progress
     for (let i = 0; i <= 100; i += 20) {
       setUploading({ id, progress: i })
       await new Promise(resolve => setTimeout(resolve, 200))
@@ -49,10 +46,10 @@ export function GallerySection({ images, onImagesChange }: GallerySectionProps) 
     const newImage: GalleryImage = {
       id,
       url: URL.createObjectURL(file),
-      isMain: images.length === 0 // Make it main if it's the first one
+      isMain: images.length === 0
     }
 
-    onImagesChange([...images, newImage])
+    setValue("images", [...images, newImage], { shouldValidate: true })
     setUploading(null)
     
     if (fileInputRef.current) {
@@ -62,11 +59,10 @@ export function GallerySection({ images, onImagesChange }: GallerySectionProps) 
 
   const deleteImage = (id: string) => {
     const updatedImages = images.filter(img => img.id !== id)
-    // If we deleted the main image, make the first one the new main
     if (images.find(img => img.id === id)?.isMain && updatedImages.length > 0) {
         updatedImages[0].isMain = true
     }
-    onImagesChange(updatedImages)
+    setValue("images", updatedImages, { shouldValidate: true })
   }
 
   const setMainImage = (id: string) => {
@@ -74,7 +70,7 @@ export function GallerySection({ images, onImagesChange }: GallerySectionProps) 
       ...img,
       isMain: img.id === id
     }))
-    onImagesChange(updatedImages)
+    setValue("images", updatedImages, { shouldValidate: true })
   }
 
   return (
@@ -160,6 +156,7 @@ export function GallerySection({ images, onImagesChange }: GallerySectionProps) 
           </CardContent>
         </Card>
       </div>
+      {errors.images && <p className="text-xs text-red-500">{errors.images.message}</p>}
     </div>
   )
 }

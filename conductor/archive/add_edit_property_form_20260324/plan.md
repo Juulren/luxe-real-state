@@ -42,12 +42,12 @@
 - [x] Task: Conductor - User Manual Verification 'Interactive Components' (Protocol in workflow.md) (c0b9648)
 
 ## Phase 4: Form Actions & Validation
-- [ ] Task: Implement Form Validation Logic.
-    - [ ] Add validation to ensure mandatory fields (Title, Price, Address, Main Image) are present.
-    - [ ] Implement error messaging for empty mandatory fields.
-    - [ ] **TDD:** Write tests to confirm form submission is blocked and errors are shown for missing mandatory data.
-- [ ] Task: Implement Save Actions (Draft & Submit).
-    - [ ] Add logic for "Save Draft" to persist state locally (e.g., localStorage or just console log for now).
-    - [ ] Add logic for "Save Property" to "submit" the form data.
-    - [ ] **TDD:** Verify the final form data object contains all the inputs from all sections.
+- [x] Task: Implement Form Validation Logic. (hash-placeholder)
+    - [x] Add validation to ensure mandatory fields (Title, Price, Address, Main Image) are present.
+    - [x] Implement error messaging for empty mandatory fields.
+    - [x] **TDD:** Write tests to confirm form submission is blocked and errors are shown for missing mandatory data.
+- [x] Task: Implement Save Actions (Draft & Submit). (hash-placeholder)
+    - [x] Add logic for "Save Draft" to persist state locally (e.g., localStorage or just console log for now).
+    - [x] Add logic for "Save Property" to "submit" the form data.
+    - [x] **TDD:** Verify the final form data object contains all the inputs from all sections.
 - [ ] Task: Conductor - User Manual Verification 'Form Actions & Validation' (Protocol in workflow.md)

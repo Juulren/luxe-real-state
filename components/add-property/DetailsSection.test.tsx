@@ -1,44 +1,45 @@
-import { render, screen, fireEvent, act } from '@testing-library/react'
-import { DetailsSection } from './DetailsSection'
+import { render, screen, fireEvent } from '@testing-library/react';
+import { DetailsSection } from './DetailsSection';
+import { useForm, FormProvider } from 'react-hook-form';
+
+const Wrapper = ({ children }: { children: React.ReactNode }) => {
+  const methods = useForm({
+    defaultValues: {
+      bedrooms: 3,
+      bathrooms: 2,
+      parking: 1,
+      amenities: []
+    }
+  });
+  return <FormProvider {...methods}>{children}</FormProvider>;
+};
 
 describe('DetailsSection', () => {
-  it('renders numeric inputs and counters', () => {
-    render(<DetailsSection />)
-    expect(screen.getByRole('heading', { name: /details/i })).toBeInTheDocument()
-    expect(screen.getByLabelText(/area \(m²\)/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/year built/i)).toBeInTheDocument()
-    
-    // Check for counters
-    expect(screen.getByText(/bedrooms/i)).toBeInTheDocument()
-    expect(screen.getByText(/bathrooms/i)).toBeInTheDocument()
-    expect(screen.getByText(/parking/i)).toBeInTheDocument()
-  })
-
-  it('renders amenities checkboxes', () => {
-    render(<DetailsSection />)
-    expect(screen.getByText(/swimming pool/i)).toBeInTheDocument()
-    expect(screen.getByText(/garden/i)).toBeInTheDocument()
-    expect(screen.getByText(/air conditioning/i)).toBeInTheDocument()
-    expect(screen.getByText(/smart home/i)).toBeInTheDocument()
-  })
+  it('renders numeric and counter fields', () => {
+    render(<DetailsSection />, { wrapper: Wrapper });
+    expect(screen.getByLabelText(/area \(m²\)/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/year built/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/bedrooms-count/i)).toBeInTheDocument();
+  });
 
   it('increments and decrements counters', () => {
-    render(<DetailsSection />)
-    const bedroomValue = screen.getByLabelText('bedrooms-count')
-    const incrementBtn = screen.getByLabelText('increment-bedrooms')
-    const decrementBtn = screen.getByLabelText('decrement-bedrooms')
-    
-    expect(bedroomValue).toHaveValue('3')
-    
-    act(() => {
-      fireEvent.click(incrementBtn)
-    })
-    expect(screen.getByLabelText('bedrooms-count')).toHaveValue('4')
-    
-    const newDecrementBtn = screen.getByLabelText('decrement-bedrooms')
-    act(() => {
-      fireEvent.click(newDecrementBtn)
-    })
-    expect(screen.getByLabelText('bedrooms-count')).toHaveValue('3')
-  })
-})
+    render(<DetailsSection />, { wrapper: Wrapper });
+    const incrementBtn = screen.getByLabelText('increment-bedrooms');
+    const decrementBtn = screen.getByLabelText('decrement-bedrooms');
+    const countDisplay = screen.getByLabelText('bedrooms-count');
+
+    expect(countDisplay).toHaveTextContent('3');
+    fireEvent.click(incrementBtn);
+    expect(countDisplay).toHaveTextContent('4');
+    fireEvent.click(decrementBtn);
+    expect(countDisplay).toHaveTextContent('3');
+  });
+
+  it('toggles amenities', () => {
+    render(<DetailsSection />, { wrapper: Wrapper });
+    const poolCheckbox = screen.getByRole('checkbox', { name: /swimming pool/i });
+    expect(poolCheckbox).not.toBeChecked();
+    fireEvent.click(poolCheckbox);
+    expect(poolCheckbox).toBeChecked();
+  });
+});

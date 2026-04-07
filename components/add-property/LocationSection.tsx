@@ -4,13 +4,13 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { MapPin } from "lucide-react"
+import { useFormContext } from "react-hook-form"
+import { PropertyFormData } from "@/lib/property-schema"
 
-interface LocationSectionProps {
-  address: string
-  onAddressChange: (address: string) => void
-}
+export function LocationSection() {
+  const { register, watch, formState: { errors } } = useFormContext<PropertyFormData>()
+  const address = watch("address")
 
-export function LocationSection({ address, onAddressChange }: LocationSectionProps) {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
@@ -21,10 +21,10 @@ export function LocationSection({ address, onAddressChange }: LocationSectionPro
             id="address"
             placeholder="e.g. 123 Luxury Lane, Beverly Hills, CA"
             className="pl-9"
-            value={address}
-            onChange={(e) => onAddressChange(e.target.value)}
+            {...register("address")}
           />
         </div>
+        {errors.address && <p className="text-xs text-red-500">{errors.address.message}</p>}
       </div>
 
       <Card className="overflow-hidden border-2 border-muted/50">
@@ -42,7 +42,6 @@ export function LocationSection({ address, onAddressChange }: LocationSectionPro
             </div>
           </div>
           
-          {/* Mock Map UI Elements */}
           <div className="absolute bottom-4 right-4 flex flex-col gap-2">
             <div className="w-8 h-8 rounded bg-white shadow-sm border flex items-center justify-center font-bold text-lg cursor-pointer hover:bg-muted transition-colors">+</div>
             <div className="w-8 h-8 rounded bg-white shadow-sm border flex items-center justify-center font-bold text-lg cursor-pointer hover:bg-muted transition-colors">-</div>
