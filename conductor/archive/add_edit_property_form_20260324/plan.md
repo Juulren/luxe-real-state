@@ -11,7 +11,7 @@
     - [x] **TDD:** Verify base components render correctly with expected props.
 - [x] Task: Conductor - User Manual Verification 'Foundations & Scaffolding' (Protocol in workflow.md) (2912abb)
 
-## Phase 2: Core Form Sections (Basic Info, Description, Details)
+## Phase 2: Core Form Sections (Basic Info, Description, Details) [checkpoint: 40270f8]
 - [x] Task: Implement Basic Information Section.
     - [x] Add Title, Price, Status, and Property Type inputs.
     - [x] **TDD:** Write tests for input state changes and formatting (e.g., price prefix).
@@ -24,7 +24,7 @@
     - [x] Implement +/- counter controls for Bedrooms, Bathrooms, and Parking.
     - [x] Add Amenities checkbox list.
     - [x] **TDD:** Verify counter buttons increment/decrement values and checkboxes toggle state.
-- [ ] Task: Conductor - User Manual Verification 'Core Form Sections' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Core Form Sections' (Protocol in workflow.md) (40270f8)
 
 ## Phase: Review Fixes
 - [x] Task: Apply review suggestions (4f8b4fa)
