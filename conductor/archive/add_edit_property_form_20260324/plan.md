@@ -1,6 +1,6 @@
 # Implementation Plan: Add/Edit Property Form
 
-## Phase 1: Foundations & Scaffolding
+## Phase 1: Foundations & Scaffolding [checkpoint: 2912abb]
 - [x] Task: Create new page and layout for property form. (bcc6a8e)
     - [x] Setup `app/dashboard/properties/add/page.tsx` and `app/dashboard/properties/add/layout.tsx`.
     - [x] Define the overall page structure with the sticky header and mobile navigation.
@@ -9,7 +9,7 @@
     - [x] Install/Ensure necessary shadcn components are available (Input, Select, Textarea, Checkbox, Button, Card, Label).
     - [x] Create specialized sub-components for the form sections (e.g., `BasicInfoSection`, `DescriptionSection`, etc.).
     - [x] **TDD:** Verify base components render correctly with expected props.
-- [ ] Task: Conductor - User Manual Verification 'Foundations & Scaffolding' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Foundations & Scaffolding' (Protocol in workflow.md) (2912abb)
 
 ## Phase 2: Core Form Sections (Basic Info, Description, Details)
 - [x] Task: Implement Basic Information Section.
