@@ -16,6 +16,8 @@ To provide a modern, efficient, and user-friendly platform for real estate agent
 
 ## Key Features
 - **Property Listings Management:** Dynamic forms for adding and editing property details, including high-quality image uploads, geolocalized positions (PostGIS), and rich descriptions with amenities.
+- **Social Authentication:** Seamless login and registration using Google, GitHub, LinkedIn, and Facebook via Supabase Auth.
+- **Onboarding & Role Selection:** A lightweight onboarding flow for new social users to select their role (Agent or Client) and complete their profiles.
 - **Public Property Listings:** Comprehensive, SEO-optimized details for each property, including image galleries and specifications.
 - **Lead Generation:** Interactive tools for users to submit inquiries and schedule property visits directly from the listings.
 - **Agent Dashboard:** A comprehensive central hub for agents to manage their portfolio, including summary statistics, paginated property listings, and CRUD actions (Add, Edit, Delete) with live data synchronization.
