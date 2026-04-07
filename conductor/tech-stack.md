@@ -8,6 +8,8 @@
 
 ## UI Component Library
 - **Shadcn/UI:** A collection of re-usable components built with Radix UI and Tailwind CSS, used to build a consistent and accessible interface.
+- **React Hook Form:** For efficient, flexible and extensible forms with easy-to-use validation.
+- **Zod:** TypeScript-first schema declaration and validation library for form validation and data integrity.
 
 ## Programming Language
 - **TypeScript:** Strong typing and modern language features are used throughout the codebase for improved developer experience and code quality.
