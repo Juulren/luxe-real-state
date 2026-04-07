@@ -435,3 +435,43 @@ export const mockInquiries: Inquiry[] = [
     status: 'New',
   },
 ];
+
+export interface ScheduledVisit {
+  id: string;
+  propertyId: string;
+  propertyName: string;
+  propertyLocation: string;
+  propertyImage: string;
+  visitDate: string;
+  status: 'Upcoming' | 'Completed' | 'Cancelled';
+}
+
+export const mockVisits: ScheduledVisit[] = [
+  {
+    id: 'v1',
+    propertyId: '1',
+    propertyName: 'The Glass Pavilion',
+    propertyLocation: 'Beverly Hills, California',
+    propertyImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200&auto=format&fit=crop',
+    visitDate: '2026-04-15T10:30:00Z',
+    status: 'Upcoming',
+  },
+  {
+    id: 'v2',
+    propertyId: '2',
+    propertyName: 'Azure Heights Penthouse',
+    propertyLocation: 'Downtown, Vancouver',
+    propertyImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop',
+    visitDate: '2026-04-10T14:00:00Z',
+    status: 'Upcoming',
+  },
+  {
+    id: 'v3',
+    propertyId: '4',
+    propertyName: 'Urban Loft',
+    propertyLocation: '456 Elm Ave, Portland',
+    propertyImage: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop',
+    visitDate: '2026-03-25T11:00:00Z',
+    status: 'Completed',
+  },
+];

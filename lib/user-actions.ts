@@ -12,6 +12,7 @@ export interface User {
   avatar_url?: string;
   role: UserRole;
   created_at?: string;
+  location?: string;
 }
 
 /**

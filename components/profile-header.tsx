@@ -1,8 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
 import { User } from '@/lib/user-actions';
-import { MapPin, Edit2 } from 'lucide-react';
+import { MapPin, Edit2, Camera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ProfileEditDialog } from './profile-edit-dialog';
 
 interface ProfileHeaderProps {
     user: User;
@@ -35,16 +36,19 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
                         className="absolute bottom-0 right-0 w-8 h-8 lg:w-10 lg:h-10 bg-[#006655] text-white rounded-full flex items-center justify-center hover:bg-[#19322F] transition-colors shadow-md border-none"
                         aria-label="Edit profile picture"
                     >
-                        <Edit2 className="w-4 h-4 lg:w-5 lg:h-5" />
+                        <Camera className="w-4 h-4 lg:w-5 lg:h-5" />
                     </Button>
                 </div>
-                <div>
-                    <h1 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#19322F] mb-2">{user.full_name}</h1>
-                    <p className="text-[#19322F]/70 font-light flex items-center gap-2">
-                        <MapPin className="w-4 h-4" /> San Francisco, CA
-                        <span className="mx-2">•</span>
-                        Member since {memberSinceYear}
-                    </p>
+                <div className="space-y-3">
+                    <div>
+                        <h1 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#19322F] mb-1">{user.full_name}</h1>
+                        <p className="text-[#19322F]/70 font-light flex items-center gap-2">
+                            <MapPin className="w-4 h-4" /> {user.location || 'San Francisco, CA'}
+                            <span className="mx-2">•</span>
+                            Member since {memberSinceYear}
+                        </p>
+                    </div>
+                    <ProfileEditDialog user={user} />
                 </div>
             </div>
             
