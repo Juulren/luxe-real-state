@@ -8,6 +8,8 @@ import { Property } from '@/lib/mock-data';
 import { useFilters } from '@/hooks/use-filters';
 import { FiltersModal } from '@/components/filters-modal';
 import { fetchProperties } from '@/lib/user-actions';
+import { Skeleton } from '@/components/ui/skeleton';
+import { SearchX } from 'lucide-react';
 
 /**
  * Inner component that uses filters.
@@ -29,25 +31,46 @@ function PropertiesContent() {
   }, [filters]);
 
   return (
-    <div className='flex flex-col gap-8'>
-      <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold font-heading'>Properties</h1>
-          <p className='text-muted-foreground mt-1'>
-            {loading ? 'Searching...' : `${properties.length} results found`}
+    <div className='flex flex-col gap-10'>
+      <div className='flex flex-col md:flex-row md:items-end justify-between gap-6'>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
+            <div className="size-2 h-8 bg-primary rounded-full"></div>
+            <h1 className='text-4xl font-light'>Properties</h1>
+          </div>
+          <p className='text-muted-foreground font-light'>
+            {loading ? 'Finding your perfect match...' : `${properties.length} exclusive listings found`}
           </p>
         </div>
-        <FiltersModal />
+        <div className="bg-card p-1 rounded-2xl shadow-sm border flex items-center">
+          <FiltersModal />
+        </div>
       </div>
       
       {loading ? (
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
           {[...Array(8)].map((_, i) => (
-            <div key={i} className='h-[400px] bg-muted animate-pulse rounded-xl' />
+            <div key={i} className="flex flex-col gap-4">
+              <Skeleton className='aspect-[4/3] w-full rounded-2xl' />
+              <div className="flex flex-col gap-2">
+                <Skeleton className='h-6 w-2/3' />
+                <Skeleton className='h-4 w-1/3' />
+              </div>
+            </div>
           ))}
         </div>
-      ) : (
+      ) : properties.length > 0 ? (
         <PropertyGrid properties={properties} />
+      ) : (
+        <div className="py-32 text-center bg-card rounded-[2.5rem] border shadow-soft flex flex-col items-center">
+          <div className="size-20 bg-accent rounded-full flex items-center justify-center mb-6">
+            <SearchX className="size-10 text-primary" />
+          </div>
+          <h3 className="text-2xl font-light">No properties match your search</h3>
+          <p className="text-muted-foreground mt-2 max-w-xs mx-auto font-light">
+            Try adjusting your filters or search terms to find what you&apos;re looking for.
+          </p>
+        </div>
       )}
     </div>
   );
@@ -55,21 +78,31 @@ function PropertiesContent() {
 
 /**
  * Search results page with Suspense boundary.
+ * Refined for Luxe aesthetic.
  */
 export default function PropertiesPage() {
   return (
-    <div className='min-h-screen bg-background'>
+    <div className='min-h-screen bg-background text-foreground'>
       <SiteHeader />
-      <main className='container mx-auto px-8 py-12'>
+      <main className='max-w-7xl mx-auto px-6 lg:px-12 py-16'>
         <Suspense fallback={
-          <div className='flex flex-col gap-8'>
-            <div className='flex items-center justify-between'>
-              <div className='h-12 w-48 bg-muted animate-pulse rounded-md' />
-              <div className='h-10 w-24 bg-muted animate-pulse rounded-md' />
+          <div className='flex flex-col gap-10'>
+            <div className='flex items-end justify-between'>
+              <div className="flex flex-col gap-2">
+                <Skeleton className='h-10 w-48' />
+                <Skeleton className='h-4 w-32' />
+              </div>
+              <Skeleton className='h-12 w-24 rounded-2xl' />
             </div>
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
               {[...Array(8)].map((_, i) => (
-                <div key={i} className='h-[400px] bg-muted animate-pulse rounded-xl' />
+                <div key={i} className="flex flex-col gap-4">
+                  <Skeleton className='aspect-[4/3] w-full rounded-2xl' />
+                  <div className="flex flex-col gap-2">
+                    <Skeleton className='h-6 w-2/3' />
+                    <Skeleton className='h-4 w-1/3' />
+                  </div>
+                </div>
               ))}
             </div>
           </div>

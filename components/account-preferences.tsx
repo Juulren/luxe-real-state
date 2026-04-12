@@ -17,9 +17,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const preferencesSchema = z.object({
   email: z.string().email(),
-  language: z.string(),
-  currency: z.string(),
-  notifications: z.boolean().default(true),
+  language: z.string().min(1),
+  currency: z.string().min(1),
+  notifications: z.boolean(),
 });
 
 type PreferencesFormValues = z.infer<typeof preferencesSchema>;
@@ -74,7 +74,7 @@ export function AccountPreferences({ email }: AccountPreferencesProps) {
                 <Label htmlFor="language">Preferred Language</Label>
                 <Select
                   defaultValue={form.getValues('language')}
-                  onValueChange={(v) => form.setValue('language', v)}
+                  onValueChange={(v) => form.setValue('language', v || 'en')}
                 >
                   <SelectTrigger id="language" className="border-[#19322F]/10">
                     <SelectValue placeholder="Select language" />
@@ -92,7 +92,7 @@ export function AccountPreferences({ email }: AccountPreferencesProps) {
                 <Label htmlFor="currency">Display Currency</Label>
                 <Select
                   defaultValue={form.getValues('currency')}
-                  onValueChange={(v) => form.setValue('currency', v)}
+                  onValueChange={(v) => form.setValue('currency', v || 'USD')}
                 >
                   <SelectTrigger id="currency" className="border-[#19322F]/10">
                     <SelectValue placeholder="Select currency" />
@@ -130,3 +130,4 @@ export function AccountPreferences({ email }: AccountPreferencesProps) {
     </div>
   );
 }
+

@@ -19,7 +19,7 @@ describe('Complete Profile Action', () => {
                 getUser: jest.fn(),
             },
             from: jest.fn().mockReturnThis(),
-            insert: jest.fn(),
+            upsert: jest.fn(),
         };
         (createServerSupabaseClient as jest.Mock).mockResolvedValue(mockSupabase);
     });
@@ -28,9 +28,9 @@ describe('Complete Profile Action', () => {
         jest.clearAllMocks();
     });
 
-    it('should insert profile and redirect to dashboard for Agent', async () => {
+    it('should upsert profile and redirect to dashboard for Agent', async () => {
         mockSupabase.auth.getUser.mockResolvedValue({ data: { user: { id: 'user-123', email: 'test@example.com' } } });
-        mockSupabase.insert.mockResolvedValue({ error: null });
+        mockSupabase.upsert.mockResolvedValue({ error: null });
 
         const formData = new FormData();
         formData.append('fullName', 'John Doe');
@@ -39,18 +39,18 @@ describe('Complete Profile Action', () => {
         await completeProfile(formData);
 
         expect(mockSupabase.from).toHaveBeenCalledWith('profiles');
-        expect(mockSupabase.insert).toHaveBeenCalledWith({
+        expect(mockSupabase.upsert).toHaveBeenCalledWith(expect.objectContaining({
             id: 'user-123',
             full_name: 'John Doe',
             email: 'test@example.com',
             role: 'Agent',
-        });
+        }));
         expect(redirect).toHaveBeenCalledWith('/agent/dashboard');
     });
 
-    it('should insert profile and redirect to properties for Client', async () => {
+    it('should upsert profile and redirect to properties for Client', async () => {
         mockSupabase.auth.getUser.mockResolvedValue({ data: { user: { id: 'user-456', email: 'client@example.com' } } });
-        mockSupabase.insert.mockResolvedValue({ error: null });
+        mockSupabase.upsert.mockResolvedValue({ error: null });
 
         const formData = new FormData();
         formData.append('fullName', 'Jane Client');

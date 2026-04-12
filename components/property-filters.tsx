@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from '@/components/ui/button'
 import { PropertyType } from '@/lib/mock-data'
 import { cn } from '@/lib/utils'

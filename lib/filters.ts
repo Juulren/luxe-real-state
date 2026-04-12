@@ -5,6 +5,7 @@ export interface FilterState {
   beds?: number;
   baths?: number;
   propertyType?: string[];
+  status?: string;
 }
 
 /**
@@ -26,6 +27,7 @@ export function parseFilters(params: URLSearchParams): FilterState {
     beds: beds ? parseInt(beds, 10) : undefined,
     baths: baths ? parseInt(baths, 10) : undefined,
     propertyType: params.getAll('propertyType'),
+    status: params.get('status') || undefined,
   };
 }
 
@@ -58,6 +60,10 @@ export function serializeFilters(filters: FilterState): string {
     params.set('baths', filters.baths.toString());
   }
 
+  if (filters.status) {
+    params.set('status', filters.status);
+  }
+
   if (filters.propertyType && filters.propertyType.length > 0) {
     filters.propertyType.forEach((type) => {
       params.append('propertyType', type);
@@ -76,6 +82,7 @@ export function serializeFilters(filters: FilterState): string {
  */
 export function applyFilters<T extends { 
   ilike: (col: string, val: string) => T; 
+  eq: (col: string, val: any) => T;
   gte: (col: string, val: any) => T; 
   lte: (col: string, val: any) => T; 
   in: (col: string, val: any[]) => T; 
@@ -83,7 +90,12 @@ export function applyFilters<T extends {
   let updatedQuery = query;
 
   if (filters.location) {
-    updatedQuery = updatedQuery.ilike('location', `%${filters.location}%`);
+    // Search in both title and address
+    updatedQuery = updatedQuery.ilike('address', `%${filters.location}%`);
+  }
+
+  if (filters.status) {
+    updatedQuery = updatedQuery.eq('status', filters.status);
   }
 
   if (filters.minPrice !== undefined) {

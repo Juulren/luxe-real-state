@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { PropertyTypeFilter } from './property-type-filter';
-import { useFilters } from '../hooks/use-filters';
+import { useFilters } from '../../hooks/use-filters';
 
-jest.mock('../hooks/use-filters');
+jest.mock('../../hooks/use-filters');
 
 describe('PropertyTypeFilter Component', () => {
   let mockSetFilters: jest.Mock;

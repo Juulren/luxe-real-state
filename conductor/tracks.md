@@ -2,6 +2,16 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
+- [~] **Track: Project Refinement and Add Missing Features**
+*Link: [./tracks/refine_and_add_missing_features_20260412/](./tracks/refine_and_add_missing_features_20260412/)*
+
+---
+
+- [~] **Track: Social Login and Registration**
+*Link: [./tracks/social_login_20260401/](./tracks/social_login_20260401/)*
+
+---
+
 ## Archive
 
 - [x] **Track: Social Login and Registration**

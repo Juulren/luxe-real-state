@@ -6,16 +6,18 @@ export interface Property {
   id: string;
   title: string;
   price: number;
-  location: string;
+  location?: any; // PostGIS geometry
+  address?: string;
   beds: number;
   baths: number;
   area: number;
   images: string[];
+  main_image?: string;
   status: PropertyStatus;
   badge: PropertyBadge;
   type: PropertyType;
   description: string;
-  amenities: string[];
+  amenities?: string[];
 }
 
 export interface Inquiry {
@@ -172,7 +174,7 @@ export const mockProperties: Property[] = [
     beds: 1,
     baths: 1,
     area: 75,
-    images: ['https://images.unsplash.com/photo-1522708323590-d248b6d0267d?q=80&w=1200&auto=format&fit=crop'],
+    images: ['https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=1200&auto=format&fit=crop'],
     status: 'For Rent',
     badge: 'None',
     type: 'Apartment',

@@ -1,6 +1,10 @@
+"use client"
+
 import { PropertyCard } from './property-card'
 import { Property } from '@/lib/mock-data'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import Link from 'next/link'
+import { cn } from '@/lib/utils'
 
 interface PropertyGridProps {
   properties: Property[]
@@ -24,11 +28,14 @@ export function PropertyGrid({ properties, onAction, actionLabel, actionIcon }: 
         ))}
       </div>
       
-      {properties.length >= 25 && (
+      {properties.length >= 8 && (
         <div className="flex justify-center mt-4">
-          <Button variant="outline" className="px-8">
-            Load more properties
-          </Button>
+          <Link 
+            href="/properties" 
+            className={cn(buttonVariants({ variant: "outline" }), "px-8")}
+          >
+            Explore all properties
+          </Link>
         </div>
       )}
     </div>

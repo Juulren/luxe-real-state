@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Heart } from 'lucide-react';
 import { addFavorite, removeFavorite } from '@/lib/user-actions';
 import { cn } from '@/lib/utils';
+import { useTabSync } from '@/hooks/use-tab-sync';
 
 interface FavoriteButtonProps {
   propertyId: string;
@@ -24,6 +25,12 @@ export function FavoriteButton({
   const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
   const [isLoading, setIsLoading] = useState(false);
 
+  const { sendMessage } = useTabSync((type, payload) => {
+    if (type === 'favorites_updated' && payload?.id === propertyId) {
+      setIsFavorite(payload.isFavorite);
+    }
+  });
+
   const toggleFavorite = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -35,13 +42,14 @@ export function FavoriteButton({
 
     setIsLoading(true);
     try {
+      const newValue = !isFavorite;
       if (isFavorite) {
         await removeFavorite(userId, propertyId);
-        setIsFavorite(false);
       } else {
         await addFavorite(userId, propertyId);
-        setIsFavorite(true);
       }
+      setIsFavorite(newValue);
+      sendMessage('favorites_updated', { id: propertyId, isFavorite: newValue });
     } catch (error) {
       console.error('Error toggling favorite:', error);
     } finally {

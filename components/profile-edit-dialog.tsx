@@ -62,17 +62,15 @@ export function ProfileEditDialog({ user }: ProfileEditDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        render={
+      <DialogTrigger asChild>
           <Button
             variant="outline"
             size="sm"
-            className="rounded-full flex items-center gap-2 border-[#19322F]/10 text-[#19322F] hover:bg-[#19322F]/5"
+            className="rounded-full flex items-center gap-2"
           >
-            <Edit2 className="h-3.5 w-3.5" /> Edit Profile
+            <Edit2 data-icon="inline-start" className="size-3.5" /> Edit Profile
           </Button>
-        }
-      />
+      </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Edit Profile</DialogTitle>
@@ -80,15 +78,15 @@ export function ProfileEditDialog({ user }: ProfileEditDialogProps) {
             Update your name and location shown on your profile.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
-          <div className="space-y-2">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4 py-4">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="full_name">Full Name</Label>
             <Input id="full_name" {...form.register('full_name')} />
             {form.formState.errors.full_name && (
               <p className="text-xs text-destructive">{form.formState.errors.full_name.message}</p>
             )}
           </div>
-          <div className="space-y-2">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="location">Location</Label>
             <Input id="location" {...form.register('location')} placeholder="City, State" />
             {form.formState.errors.location && (
@@ -96,7 +94,7 @@ export function ProfileEditDialog({ user }: ProfileEditDialogProps) {
             )}
           </div>
           <DialogFooter className="pt-4">
-            <Button type="submit" disabled={isSubmitting} className="rounded-full bg-[#006655] hover:bg-[#19322F]">
+            <Button type="submit" disabled={isSubmitting} className="rounded-full bg-primary hover:bg-primary/90">
               {isSubmitting ? 'Saving...' : 'Save Changes'}
             </Button>
           </DialogFooter>

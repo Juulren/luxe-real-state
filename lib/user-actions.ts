@@ -1,4 +1,6 @@
-import { getSupabaseClient } from './supabase';
+'use server';
+
+import { createServerSupabaseClient } from './supabase';
 import { Property } from './mock-data';
 import { PostgrestError } from '@supabase/supabase-js';
 import { FilterState, applyFilters } from './filters';
@@ -21,7 +23,7 @@ export interface User {
  * @returns A list of users.
  */
 export const fetchUsers = async (): Promise<User[]> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
@@ -42,7 +44,7 @@ export const fetchUsers = async (): Promise<User[]> => {
  * @returns The user profile data, or null if not found.
  */
 export const fetchUserProfile = async (userId: string): Promise<User | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
@@ -65,7 +67,7 @@ export const fetchUserProfile = async (userId: string): Promise<User | null> => 
  * @returns An error object if the update failed, or null if successful.
  */
 export const updateUser = async (userId: string, updates: Partial<User>): Promise<PostgrestError | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase
     .from('profiles')
     .update(updates)
@@ -86,7 +88,7 @@ export const updateUser = async (userId: string, updates: Partial<User>): Promis
  * @returns An error object if the deletion failed, or null if successful.
  */
 export const deleteUser = async (userId: string): Promise<PostgrestError | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase
     .from('profiles')
     .delete()
@@ -107,7 +109,7 @@ export const deleteUser = async (userId: string): Promise<PostgrestError | null>
  * @returns {Promise<Property[]>} A list of favorite properties.
  */
 export const fetchFavorites = async (userId: string): Promise<Property[]> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
     .from('user_favorites')
     .select('property_id, properties (*)')
@@ -130,7 +132,7 @@ export const fetchFavorites = async (userId: string): Promise<Property[]> => {
  * @returns {Promise<PostgrestError | null>} An error object if the removal failed, or null if successful.
  */
 export const removeFavorite = async (userId: string, propertyId: string): Promise<PostgrestError | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase
     .from('user_favorites')
     .delete()
@@ -152,7 +154,7 @@ export const removeFavorite = async (userId: string, propertyId: string): Promis
  * @returns {Promise<PostgrestError | null>} An error object if the addition failed, or null if successful.
  */
 export const addFavorite = async (userId: string, propertyId: string): Promise<PostgrestError | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase
     .from('user_favorites')
     .insert({ user_id: userId, property_id: propertyId });
@@ -182,7 +184,7 @@ export interface InquiryData {
  * @returns {Promise<PostgrestError | null>} An error object if the submission failed, or null if successful.
  */
 export const submitInquiry = async (inquiryData: InquiryData): Promise<PostgrestError | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase
     .from('inquiries')
     .insert(inquiryData);
@@ -201,7 +203,7 @@ export const submitInquiry = async (inquiryData: InquiryData): Promise<Postgrest
  * @returns {Promise<{ total: number; active: number; pending: number }>} Dashboard stats.
  */
 export const fetchDashboardStats = async (): Promise<{ total: number; active: number; pending: number }> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   
   // Total properties
   const { count: total, error: totalError } = await supabase
@@ -250,7 +252,7 @@ export const fetchAgentProperties = async ({
   pageSize?: number;
   filters?: FilterState;
 }): Promise<{ data: Property[]; totalCount: number }> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
@@ -282,10 +284,14 @@ export const fetchAgentProperties = async ({
  * @returns {Promise<Property | null>} The property data, or null if not found.
  */
 export const fetchPropertyById = async (propertyId: string): Promise<Property | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
     .from('properties')
-    .select('*')
+    .select(`
+      *,
+      property_images (image_url, "order"),
+      property_amenities (amenities (name))
+    `)
     .eq('id', propertyId)
     .single();
 
@@ -294,7 +300,25 @@ export const fetchPropertyById = async (propertyId: string): Promise<Property | 
     return null;
   }
 
-  return data as Property;
+  // Transform the response to match the Property interface
+  interface PropertyImageData {
+    image_url: string;
+    order: number;
+  }
+  interface PropertyAmenityData {
+    amenities: { name: string };
+  }
+  interface JoinedPropertyData extends Property {
+    property_images?: PropertyImageData[];
+    property_amenities?: PropertyAmenityData[];
+  }
+
+  const property = data as unknown as JoinedPropertyData;
+  return {
+    ...property,
+    images: property.property_images?.sort((a, b) => a.order - b.order).map((img) => img.image_url) || [property.main_image],
+    amenities: property.property_amenities?.map((pa) => pa.amenities.name) || [],
+  } as Property;
 };
 
 /**
@@ -304,7 +328,7 @@ export const fetchPropertyById = async (propertyId: string): Promise<Property | 
  * @returns {Promise<PostgrestError | null>} An error object if the deletion failed, or null if successful.
  */
 export const deleteProperty = async (propertyId: string): Promise<PostgrestError | null> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   const { error } = await supabase
     .from('properties')
     .delete()
@@ -325,7 +349,7 @@ export const deleteProperty = async (propertyId: string): Promise<PostgrestError
  * @returns {Promise<Property[]>} A list of properties.
  */
 export const fetchProperties = async (filters?: FilterState): Promise<Property[]> => {
-  const supabase = getSupabaseClient();
+  const supabase = await createServerSupabaseClient();
   let query = supabase.from('properties').select('*');
 
   if (filters) {
@@ -341,3 +365,4 @@ export const fetchProperties = async (filters?: FilterState): Promise<Property[]
 
   return (data as Property[]) || [];
 };
+

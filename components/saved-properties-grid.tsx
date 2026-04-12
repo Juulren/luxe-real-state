@@ -2,6 +2,7 @@
 
 import { Property } from '@/lib/mock-data';
 import { PropertyCard } from './property-card';
+import { Heart } from 'lucide-react';
 
 interface SavedPropertiesGridProps {
   properties: Property[];
@@ -10,14 +11,17 @@ interface SavedPropertiesGridProps {
 
 /**
  * Component to display a grid of user's saved properties.
+ * Refined for Luxe aesthetic.
  */
 export function SavedPropertiesGrid({ properties, onRemove }: SavedPropertiesGridProps) {
   if (properties.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center bg-muted/30 rounded-2xl border border-dashed border-muted-foreground/20">
-        <div className="text-4xl mb-4">🏠</div>
-        <h3 className="text-xl font-bold text-foreground">No saved properties yet</h3>
-        <p className="text-muted-foreground mt-2 max-w-xs">
+      <div className="flex flex-col items-center justify-center py-24 text-center bg-white rounded-[2.5rem] border border-nordic-dark/5 shadow-soft">
+        <div className="w-20 h-20 bg-hint-green rounded-full flex items-center justify-center mb-6">
+          <Heart className="h-10 w-10 text-mosque" />
+        </div>
+        <h3 className="text-2xl font-light text-nordic-dark">No saved properties yet</h3>
+        <p className="text-nordic-muted mt-2 max-w-xs font-light">
           Start exploring and save properties you love to see them here.
         </p>
       </div>
@@ -25,21 +29,23 @@ export function SavedPropertiesGrid({ properties, onRemove }: SavedPropertiesGri
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {properties.map((property) => (
-        <div key={property.id} className="relative group">
-          <PropertyCard property={property} />
-          {onRemove && (
-            <button
-              onClick={() => onRemove(property.id)}
-              className="absolute top-4 right-4 z-10 bg-white/90 hover:bg-destructive hover:text-white p-2 rounded-full shadow-md transition-colors text-destructive"
-              aria-label={`Remove ${property.title} from favorites`}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-            </button>
-          )}
-        </div>
-      ))}
+    <div className="space-y-10">
+      <div className="flex items-center gap-3 mb-8">
+        <div className="w-2 h-8 bg-mosque rounded-full"></div>
+        <h2 className="text-3xl font-light text-nordic-dark">Saved Properties</h2>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {properties.map((property) => (
+          <div key={property.id} className="h-full">
+            <PropertyCard 
+              property={property} 
+              onAction={onRemove}
+              actionLabel="Remove from favorites"
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

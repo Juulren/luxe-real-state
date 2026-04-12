@@ -17,7 +17,7 @@ export function AgentDashboardActions() {
       <FiltersModal />
       <Button 
         className='rounded-lg px-4 font-semibold flex items-center gap-2'
-        onClick={() => router.push('/agent/properties/add')}
+        onClick={() => router.push('/dashboard/properties/add')}
       >
         <Plus className='h-5 w-5' />
         Add New Property

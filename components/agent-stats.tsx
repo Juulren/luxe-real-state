@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Building2, CheckCircle2, Clock } from 'lucide-react';
+import { Building2, CheckCircle2, Clock, TrendingUp } from 'lucide-react';
 
 interface AgentStatsProps {
   stats: {
@@ -11,59 +11,58 @@ interface AgentStatsProps {
 
 /**
  * Component to display agent dashboard statistics.
- * 
- * @param {AgentStatsProps} props - Component props.
- * @returns {JSX.Element} The rendered statistics cards.
+ * Refined for Luxe aesthetic.
  */
 export function AgentStats({ stats }: AgentStatsProps) {
   return (
-    <div className='grid gap-4 md:grid-cols-3'>
-      <Card className='border border-primary/10 shadow-sm'>
-        <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-sm font-medium text-muted-foreground uppercase tracking-wider'>
+    <div className='grid gap-6 md:grid-cols-3'>
+      <Card className='border border-nordic-dark/5 shadow-soft rounded-[2rem] bg-white dark:bg-card group hover:border-mosque/20 transition-all'>
+        <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-4'>
+          <CardTitle className='text-[10px] font-bold text-nordic-muted uppercase tracking-[0.2em]'>
             Total Listings
           </CardTitle>
-          <div className='h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary'>
-            <Building2 className='h-4 w-4' />
+          <div className='size-10 rounded-xl bg-nordic-dark/[0.03] dark:bg-white/5 flex items-center justify-center text-nordic-dark dark:text-white group-hover:bg-mosque group-hover:text-white transition-all'>
+            <Building2 data-icon="inline-start" className='size-5' />
           </div>
         </CardHeader>
-        <CardContent>
-          <div className='text-2xl font-bold'>{stats.total}</div>
-          <p className='text-xs text-muted-foreground mt-1'>
-            Total properties in portfolio
-          </p>
+        <CardContent className="flex flex-col gap-2">
+          <div className='text-3xl font-bold text-nordic-dark dark:text-white'>{stats.total}</div>
+          <div className='flex items-center gap-1.5 text-mosque font-bold text-[10px] uppercase tracking-wider'>
+            <TrendingUp data-icon="inline-start" className="size-3" />
+            +2 this month
+          </div>
         </CardContent>
       </Card>
       
-      <Card className='border border-primary/10 shadow-sm'>
-        <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-sm font-medium text-muted-foreground uppercase tracking-wider'>
-            Active Properties
+      <Card className='border border-nordic-dark/5 shadow-soft rounded-[2rem] bg-white dark:bg-card group hover:border-mosque/20 transition-all'>
+        <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-4'>
+          <CardTitle className='text-[10px] font-bold text-nordic-muted uppercase tracking-[0.2em]'>
+            Active Status
           </CardTitle>
-          <div className='h-8 w-8 rounded-full bg-green-100 flex items-center justify-center text-primary'>
-            <CheckCircle2 className='h-4 w-4' />
+          <div className='size-10 rounded-xl bg-mosque/5 flex items-center justify-center text-mosque group-hover:bg-mosque group-hover:text-white transition-all'>
+            <CheckCircle2 data-icon="inline-start" className='size-5' />
           </div>
         </CardHeader>
-        <CardContent>
-          <div className='text-2xl font-bold'>{stats.active}</div>
-          <p className='text-xs text-muted-foreground mt-1'>
+        <CardContent className="flex flex-col gap-2">
+          <div className='text-3xl font-bold text-nordic-dark dark:text-white'>{stats.active}</div>
+          <p className='text-xs text-nordic-muted font-medium'>
             Currently listed and active
           </p>
         </CardContent>
       </Card>
 
-      <Card className='border border-primary/10 shadow-sm'>
-        <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-sm font-medium text-muted-foreground uppercase tracking-wider'>
-            Pending Sale
+      <Card className='border border-nordic-dark/5 shadow-soft rounded-[2rem] bg-white dark:bg-card group hover:border-mosque/20 transition-all'>
+        <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-4'>
+          <CardTitle className='text-[10px] font-bold text-nordic-muted uppercase tracking-[0.2em]'>
+            Pending Deals
           </CardTitle>
-          <div className='h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600'>
-            <Clock className='h-4 w-4' />
+          <div className='size-10 rounded-xl bg-orange-500/5 flex items-center justify-center text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all'>
+            <Clock data-icon="inline-start" className='size-5' />
           </div>
         </CardHeader>
-        <CardContent>
-          <div className='text-2xl font-bold'>{stats.pending}</div>
-          <p className='text-xs text-muted-foreground mt-1'>
+        <CardContent className="flex flex-col gap-2">
+          <div className='text-3xl font-bold text-nordic-dark dark:text-white'>{stats.pending}</div>
+          <p className='text-xs text-nordic-muted font-medium'>
             Under offer or contract
           </p>
         </CardContent>

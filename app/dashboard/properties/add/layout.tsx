@@ -1,40 +1,54 @@
-import React from 'react'
+import { AgentSidebar } from '@/components/agent-sidebar';
+import { DashboardHeader } from '@/components/dashboard-header';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { Menu } from 'lucide-react';
+import { SiteHeader } from '@/components/site-header';
 
 export default function AddPropertyLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
-    <div className="relative min-h-screen pb-20 md:pb-0">
-      {/* Sticky Header */}
-      <div className="sticky top-0 z-30 -mx-4 md:-mx-8 px-4 md:px-8 bg-background/80 backdrop-blur-sm border-b mb-6">
-        <div className="flex h-16 items-center justify-between py-4">
-          <div className="flex items-center gap-4">
-             <h1 className="text-xl font-bold text-[#19322F]">Add New Property</h1>
+    <div className="min-h-screen bg-clear-day flex flex-col">
+      <SiteHeader />
+      
+      <div className='flex flex-1 max-w-7xl mx-auto w-full px-6 lg:px-12 py-8 gap-8'>
+        {/* Desktop Sidebar */}
+        <aside className='hidden md:block w-64 flex-shrink-0'>
+          <div className='sticky top-32'>
+            <AgentSidebar className='rounded-3xl border border-nordic-dark/5 shadow-soft bg-white' />
           </div>
-          <div className="flex items-center gap-3">
-            <button className="hidden md:inline-flex px-4 py-2 rounded-lg border border-gray-300 bg-white text-sm font-medium hover:bg-gray-50 transition-colors">
-              Save Draft
-            </button>
-            <button className="px-4 py-2 rounded-lg bg-[#006655] hover:bg-[#19322F] text-white text-sm font-medium shadow-sm transition-all flex items-center gap-2">
-              Save Property
-            </button>
-          </div>
+        </aside>
+
+        <div className='flex-1 flex flex-col min-w-0'>
+          <header className='flex items-center gap-4 mb-8'>
+            {/* Mobile Sidebar Trigger */}
+            <Sheet>
+              <SheetTrigger
+                render={
+                  <Button variant='ghost' size='icon' className='md:hidden'>
+                    <Menu className='h-6 w-6 text-nordic-dark' />
+                    <span className='sr-only'>Toggle Menu</span>
+                  </Button>
+                }
+              />
+              <SheetContent side='left' className='p-0 w-72 border-none'>
+                <AgentSidebar className='h-full border-none rounded-none' />
+              </SheetContent>
+            </Sheet>
+            
+            <div className='flex-1'>
+              <DashboardHeader />
+            </div>
+          </header>
+          
+          <main className='flex-1 pb-20'>
+            {children}
+          </main>
         </div>
       </div>
-
-      {children}
-
-      {/* Mobile Sticky Bar */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 shadow-xl md:hidden z-40 flex gap-3">
-        <button className="flex-1 py-3 rounded-lg border border-gray-300 bg-white text-[#19322F] font-medium text-sm">
-          Cancel
-        </button>
-        <button className="flex-1 py-3 rounded-lg bg-[#006655] text-white font-medium text-sm">
-          Save
-        </button>
-      </div>
     </div>
-  )
+  );
 }

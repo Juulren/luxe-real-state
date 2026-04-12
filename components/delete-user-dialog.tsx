@@ -2,15 +2,7 @@
 
 import * as React from "react"
 import { User } from "@/lib/user-actions"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
+import { ConfirmDialog } from "@/components/ui/confirm-dialog"
 
 interface DeleteUserDialogProps {
   user: User | null
@@ -23,23 +15,18 @@ export function DeleteUserDialog({ user, open, onOpenChange, onConfirm }: Delete
   if (!user) return null
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Delete User</DialogTitle>
-          <DialogDescription>
-            Are you sure you want to delete <span className="font-semibold text-slate-900">{user.full_name}</span>? This action cannot be undone.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="gap-2 sm:gap-0">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button variant="destructive" onClick={() => onConfirm(user.id)}>
-            Delete User
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmDialog
+      title="Delete User"
+      description={
+        <>
+          Are you sure you want to delete <span className="font-semibold text-slate-900">{user.full_name}</span>? This action cannot be undone.
+        </>
+      }
+      confirmLabel="Delete User"
+      variant="destructive"
+      open={open}
+      onOpenChange={onOpenChange}
+      onConfirm={() => onConfirm(user.id)}
+    />
   )
 }

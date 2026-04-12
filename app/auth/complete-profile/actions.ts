@@ -19,11 +19,12 @@ export async function completeProfile(formData: FormData) {
 
     const { error } = await supabase
         .from('profiles')
-        .insert({
+        .upsert({
             id: user.id,
             full_name: fullName,
             email: user.email,
             role: role,
+            updated_at: new Date().toISOString(),
         });
 
     if (error) {

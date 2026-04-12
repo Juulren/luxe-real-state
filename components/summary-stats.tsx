@@ -2,6 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { mockProperties, mockInquiries } from '@/lib/mock-data'
 import { Building2, MessageSquare, TrendingUp } from 'lucide-react'
 
+/**
+ * Summary statistics component for the dashboard.
+ * Refined for Luxe aesthetic.
+ */
 export function SummaryStats() {
   const totalListings = mockProperties.length
   const activeInquiries = mockInquiries.filter(i => i.status === 'New').length
@@ -16,46 +20,55 @@ export function SummaryStats() {
   }).format(totalValue)
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+    <div className="grid gap-6 md:grid-cols-3">
+      <Card className="border shadow-soft rounded-[2rem] bg-card group hover:border-primary/20 transition-all">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+          <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
             Total Listings
           </CardTitle>
-          <Building2 className="h-4 w-4 text-primary" />
+          <div className="size-10 rounded-2xl bg-muted flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+            <Building2 data-icon="inline-start" className="size-5" />
+          </div>
         </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{totalListings}</div>
-          <p className="text-xs text-muted-foreground mt-1">
-            +2 from last month
-          </p>
+        <CardContent className="flex flex-col gap-2">
+          <div className="text-3xl font-bold">{totalListings}</div>
+          <div className='flex items-center gap-1.5 text-primary font-bold text-[10px] uppercase tracking-wider'>
+            <TrendingUp data-icon="inline-start" className="size-3" />
+            Active Portfolio
+          </div>
         </CardContent>
       </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-            Active Inquiries
+
+      <Card className="border shadow-soft rounded-[2rem] bg-card group hover:border-primary/20 transition-all">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+          <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
+            New Inquiries
           </CardTitle>
-          <MessageSquare className="h-4 w-4 text-primary" />
+          <div className="size-10 rounded-2xl bg-accent flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+            <MessageSquare data-icon="inline-start" className="size-5" />
+          </div>
         </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{mockInquiries.length}</div>
-          <p className="text-xs text-muted-foreground mt-1">
+        <CardContent className="flex flex-col gap-2">
+          <div className="text-3xl font-bold">{mockInquiries.length}</div>
+          <p className="text-xs text-muted-foreground font-light">
             {activeInquiries} unread messages
           </p>
         </CardContent>
       </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-            Total Value
+
+      <Card className="border shadow-soft rounded-[2rem] bg-card group hover:border-primary/20 transition-all">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+          <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
+            Portfolio Value
           </CardTitle>
-          <TrendingUp className="h-4 w-4 text-primary" />
+          <div className="size-10 rounded-2xl bg-muted flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+            <TrendingUp data-icon="inline-start" className="size-5" />
+          </div>
         </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{formattedValue}</div>
-          <p className="text-xs text-muted-foreground mt-1">
-            Properties for sale
+        <CardContent className="flex flex-col gap-2">
+          <div className="text-3xl font-bold">{formattedValue}</div>
+          <p className="text-xs text-muted-foreground font-light">
+            Total assets for sale
           </p>
         </CardContent>
       </Card>

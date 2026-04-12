@@ -3,20 +3,31 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 
 // Browser client for client-side components
 export const createClient = () => {
-    return createBrowserClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!
-    );
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+    
+    if (!url || !key) {
+        throw new Error('Supabase URL or Key not found in environment variables');
+    }
+    
+    return createBrowserClient(url, key);
 };
 
-// Server client for Server Components, Actions, and Routes
+// Server client for server-side components (Actions, Metadata, Server Components)
 export const createServerSupabaseClient = async () => {
     const { cookies } = await import('next/headers');
     const cookieStore = await cookies();
 
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+
+    if (!url || !key) {
+        throw new Error('Supabase URL or Key not found in environment variables');
+    }
+
     return createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!,
+        url,
+        key,
         {
             cookies: {
                 getAll() {
@@ -38,10 +49,10 @@ export const createServerSupabaseClient = async () => {
     );
 };
 
-// Generic client for server-side or tests
+// Standard client for edge cases
 export const getSupabaseClient = () => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
     
     if (!url || !key) {
         throw new Error('Supabase URL or Key not found in environment variables');

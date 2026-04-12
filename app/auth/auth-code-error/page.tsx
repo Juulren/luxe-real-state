@@ -1,7 +1,10 @@
+"use client"
+
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { AlertCircle, ArrowLeft } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 export default function AuthCodeErrorPage() {
   return (
@@ -27,15 +30,19 @@ export default function AuthCodeErrorPage() {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-2">
-          <Button asChild className="w-full">
-            <Link href="/auth/login">Try Again</Link>
-          </Button>
-          <Button asChild variant="ghost" className="w-full">
-            <Link href="/" className="flex items-center gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Back to Home
-            </Link>
-          </Button>
+          <Link 
+            href="/auth/login" 
+            className={cn(buttonVariants({ className: "w-full" }))}
+          >
+            Try Again
+          </Link>
+          <Link 
+            href="/" 
+            className={cn(buttonVariants({ variant: "ghost", className: "w-full flex items-center gap-2" }))}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Home
+          </Link>
         </CardFooter>
       </Card>
     </div>

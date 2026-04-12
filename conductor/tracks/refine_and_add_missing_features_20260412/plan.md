@@ -4,11 +4,11 @@
 
 - [x] **Task 1.1:** Update `app/globals.css` with the complete refined palette and brand tokens.
 - [ ] **Task 1.2:** Enhance the current UI library (`components/ui/`) if necessary for premium look.
-- [~] **Task 1.3:** Setup the `BroadcastChannel` mechanism for cross-tab state synchronization (e.g., in a new `hooks/use-tab-sync.ts`).
+- [x] **Task 1.3:** Setup the `BroadcastChannel` mechanism for cross-tab state synchronization (e.g., in a new `hooks/use-tab-sync.ts`). (daaafe7)
 
 ## Phase 2: Home Screen (Discover) Refinement
 
-- [ ] **Task 2.1:** Redesign the `SiteHeader` to match the navigation layout in `home_discover_screen`.
+- [~] **Task 2.1:** Redesign the `SiteHeader` to match the navigation layout in `home_discover_screen`.
 - [ ] **Task 2.2:** Update `app/page.tsx` and the `HeroSearch` component with the sanctuary styling.
 - [ ] **Task 2.3:** Refine `PropertyGrid` and `PropertyCard` components to match the grid layout (including large featured cards).
 - [ ] **Task 2.4:** Implement functional category filtering (All, House, Apartment, Villa, Penthouse) on the Home page.

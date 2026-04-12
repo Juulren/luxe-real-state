@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { LocationFilter } from './location-filter';
-import { useFilters } from '../hooks/use-filters';
+import { useFilters } from '../../hooks/use-filters';
 
-jest.mock('../hooks/use-filters');
+jest.mock('../../hooks/use-filters');
 
 describe('LocationFilter Component', () => {
   let mockSetFilters: jest.Mock;

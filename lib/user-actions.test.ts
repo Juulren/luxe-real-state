@@ -1,9 +1,9 @@
 import { fetchUsers, updateUser, deleteUser, fetchFavorites, removeFavorite, addFavorite, submitInquiry, deleteProperty, fetchAgentProperties, fetchUserProfile } from './user-actions';
-import { getSupabaseClient } from './supabase';
+import { createServerSupabaseClient } from './supabase';
 
 // Mock the Supabase client
 jest.mock('./supabase', () => ({
-    getSupabaseClient: jest.fn(),
+    createServerSupabaseClient: jest.fn(),
 }));
 
 describe('User Actions', () => {
@@ -20,7 +20,7 @@ describe('User Actions', () => {
                 eq: mockEq,
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: mockSelect,
                 }),
@@ -32,7 +32,7 @@ describe('User Actions', () => {
         });
 
         it('should return null if user not found or error occurs', async () => {
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: jest.fn().mockReturnValue({
                         eq: jest.fn().mockReturnValue({
@@ -55,7 +55,7 @@ describe('User Actions', () => {
                 eq: jest.fn().mockResolvedValue({ error: null }),
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     delete: mockDelete,
                 }),
@@ -68,7 +68,7 @@ describe('User Actions', () => {
 
         it('should return an error when deletion fails', async () => {
             const mockError = { message: 'Property deletion failed' };
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     delete: jest.fn().mockReturnValue({
                         eq: jest.fn().mockResolvedValue({ error: mockError }),
@@ -92,7 +92,7 @@ describe('User Actions', () => {
                 order: jest.fn().mockResolvedValue({ data: mockUsers, error: null }),
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: mockSelect,
                 }),
@@ -106,7 +106,7 @@ describe('User Actions', () => {
         });
 
         it('should return an empty array on error', async () => {
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: jest.fn().mockReturnValue({
                         order: jest.fn().mockResolvedValue({ data: null, error: { message: 'Error' } }),
@@ -128,7 +128,7 @@ describe('User Actions', () => {
                 eq: jest.fn().mockResolvedValue({ error: null }),
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     update: mockUpdate,
                 }),
@@ -141,7 +141,7 @@ describe('User Actions', () => {
 
         it('should return an error when update fails', async () => {
             const mockError = { message: 'Update failed' };
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     update: jest.fn().mockReturnValue({
                         eq: jest.fn().mockResolvedValue({ error: mockError }),
@@ -162,7 +162,7 @@ describe('User Actions', () => {
                 eq: jest.fn().mockResolvedValue({ error: null }),
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     delete: mockDelete,
                 }),
@@ -175,7 +175,7 @@ describe('User Actions', () => {
 
         it('should return an error when deletion fails', async () => {
             const mockError = { message: 'Deletion failed' };
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     delete: jest.fn().mockReturnValue({
                         eq: jest.fn().mockResolvedValue({ error: mockError }),
@@ -199,7 +199,7 @@ describe('User Actions', () => {
                 eq: jest.fn().mockResolvedValue({ data: mockFavorites, error: null }),
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: mockSelect,
                 }),
@@ -212,7 +212,7 @@ describe('User Actions', () => {
         });
 
         it('should return an empty array on error', async () => {
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: jest.fn().mockReturnValue({
                         eq: jest.fn().mockResolvedValue({ data: null, error: { message: 'Error' } }),
@@ -234,7 +234,7 @@ describe('User Actions', () => {
                 match: jest.fn().mockResolvedValue({ error: null }),
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     delete: mockDelete,
                 }),
@@ -246,7 +246,7 @@ describe('User Actions', () => {
 
         it('should return an error when removal fails', async () => {
             const mockError = { message: 'Removal failed' };
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     delete: jest.fn().mockReturnValue({
                         match: jest.fn().mockResolvedValue({ error: mockError }),
@@ -266,7 +266,7 @@ describe('User Actions', () => {
 
             const mockInsert = jest.fn().mockResolvedValue({ error: null });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     insert: mockInsert,
                 }),
@@ -279,7 +279,7 @@ describe('User Actions', () => {
 
         it('should return an error when addition fails', async () => {
             const mockError = { message: 'Addition failed' };
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     insert: jest.fn().mockResolvedValue({ error: mockError }),
                 }),
@@ -301,7 +301,7 @@ describe('User Actions', () => {
 
             const mockInsert = jest.fn().mockResolvedValue({ error: null });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     insert: mockInsert,
                 }),
@@ -314,7 +314,7 @@ describe('User Actions', () => {
 
         it('should return an error when submission fails', async () => {
             const mockError = { message: 'Submission failed' };
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     insert: jest.fn().mockResolvedValue({ error: mockError }),
                 }),
@@ -350,7 +350,7 @@ describe('User Actions', () => {
                 range: mockRange,
             });
 
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: jest.fn().mockReturnValue({
                         order: mockOrder,
@@ -367,7 +367,7 @@ describe('User Actions', () => {
 
         it('should handle different pages correctly', async () => {
             const mockRange = jest.fn().mockResolvedValue({ data: [], error: null, count: 24 });
-            (getSupabaseClient as jest.Mock).mockReturnValue({
+            (createServerSupabaseClient as jest.Mock).mockResolvedValue({
                 from: jest.fn().mockReturnValue({
                     select: jest.fn().mockReturnValue({
                         order: jest.fn().mockReturnValue({

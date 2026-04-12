@@ -14,11 +14,6 @@ describe('LoginPage', () => {
         expect(screen.getByTestId('social-buttons')).toBeInTheDocument();
     });
 
-    it('renders the "Or continue with email" separator', () => {
-        render(<LoginPage />);
-        expect(screen.getByText(/Or continue with email/i)).toBeInTheDocument();
-    });
-
     it('renders a link to the home page', () => {
         render(<LoginPage />);
         expect(screen.getByRole('link', { name: /LuxeEstate/i })).toHaveAttribute('href', '/');

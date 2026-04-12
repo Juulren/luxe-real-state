@@ -1,57 +1,40 @@
-import { render, screen } from '@testing-library/react'
-import { AgentPropertyList } from './agent-property-list'
-import { Property } from '@/lib/mock-data'
+import { render, screen, fireEvent } from '@testing-library/react';
+import { AgentPropertyList } from './agent-property-list';
+import { mockProperties } from '@/lib/mock-data';
 
 describe('AgentPropertyList', () => {
-  const mockProperties: Property[] = [
-    {
-      id: '1',
-      title: 'The Glass Pavilion',
-      price: 5250000,
-      location: 'Beverly Hills, California',
-      beds: 5,
-      baths: 4.5,
-      area: 4200,
-      images: ['/img1.jpg'],
-      status: 'For Sale',
-      badge: 'Exclusive',
-      type: 'House',
-      description: 'Desc 1',
-      amenities: ['Pool']
-    },
-    {
-      id: '2',
-      title: 'Sunset Apartments',
-      price: 850000,
-      location: 'Miami, Florida',
-      beds: 2,
-      baths: 2,
-      area: 1100,
-      images: ['/img2.jpg'],
-      status: 'For Sale',
-      badge: 'None',
-      type: 'Apartment',
-      description: 'Desc 2',
-      amenities: ['Gym']
-    }
-  ]
+  const mockOnDelete = jest.fn();
+
+  beforeEach(() => {
+    mockOnDelete.mockClear();
+  });
 
   it('renders a list of properties', () => {
-    render(<AgentPropertyList properties={mockProperties} />)
-    expect(screen.getByText('The Glass Pavilion')).toBeInTheDocument()
-    expect(screen.getByText('Sunset Apartments')).toBeInTheDocument()
-  })
+    render(<AgentPropertyList properties={mockProperties.slice(0, 3)} />);
+    expect(screen.getByText(mockProperties[0].title)).toBeInTheDocument();
+    expect(screen.getByText(mockProperties[1].title)).toBeInTheDocument();
+    expect(screen.getByText(mockProperties[2].title)).toBeInTheDocument();
+  });
 
   it('displays correct property details', () => {
-    render(<AgentPropertyList properties={mockProperties} />)
-    expect(screen.getByText(/\$5,250,000/)).toBeInTheDocument()
-    expect(screen.getByText(/Beverly Hills, California/i)).toBeInTheDocument()
-    expect(screen.getByText(/5 Beds/i)).toBeInTheDocument()
-    expect(screen.getByText(/4.5 Baths/i)).toBeInTheDocument()
-  })
+    render(<AgentPropertyList properties={[mockProperties[0]]} />);
+    expect(screen.getByText(mockProperties[0].title)).toBeInTheDocument();
+    expect(screen.getByText(mockProperties[0].location)).toBeInTheDocument();
+    
+    // Find by the container or more specific role to avoid ambiguous "5" match
+    const bedsCell = screen.getByText(mockProperties[0].beds.toString(), { selector: 'span' });
+    expect(bedsCell).toBeInTheDocument();
+  });
 
-  it('renders an empty state when no properties are provided', () => {
-    render(<AgentPropertyList properties={[]} />)
-    expect(screen.getByText(/no properties found/i)).toBeInTheDocument()
-  })
-})
+  it('calls onDelete when delete button is clicked', () => {
+    render(<AgentPropertyList properties={[mockProperties[0]]} onDelete={mockOnDelete} />);
+    const deleteButton = screen.getByRole('button', { name: /delete/i });
+    fireEvent.click(deleteButton);
+    expect(mockOnDelete).toHaveBeenCalledWith(mockProperties[0]);
+  });
+
+  it('renders empty state when no properties are provided', () => {
+    render(<AgentPropertyList properties={[]} />);
+    expect(screen.getByText(/no properties found/i)).toBeInTheDocument();
+  });
+});

@@ -41,11 +41,11 @@ export function AgentPagination({
   };
 
   return (
-    <div className='flex items-center justify-between px-2 py-4'>
+    <div className='flex items-center justify-between px-2 py-6'>
       <div className='text-sm text-muted-foreground'>
-        Showing <span className='font-medium text-nordic'>{start}</span> to{' '}
-        <span className='font-medium text-nordic'>{end}</span> of{' '}
-        <span className='font-medium text-nordic'>{totalCount}</span> results
+        Showing <span className='font-medium text-foreground'>{start}</span> to{' '}
+        <span className='font-medium text-foreground'>{end}</span> of{' '}
+        <span className='font-medium text-foreground'>{totalCount}</span> results
       </div>
       <div className='flex items-center gap-2'>
         <Button
@@ -53,9 +53,9 @@ export function AgentPagination({
           size='sm'
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className='h-8 px-3'
+          className='rounded-xl h-9 px-4 border-muted hover:bg-muted transition-all'
         >
-          <ChevronLeft className='h-4 w-4 mr-1' />
+          <ChevronLeft data-icon="inline-start" className='size-4' />
           Previous
         </Button>
         <Button
@@ -63,10 +63,10 @@ export function AgentPagination({
           size='sm'
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className='h-8 px-3'
+          className='rounded-xl h-9 px-4 border-muted hover:bg-muted transition-all'
         >
           Next
-          <ChevronRight className='h-4 w-4 ml-1' />
+          <ChevronRight data-icon="inline-end" className='size-4' />
         </Button>
       </div>
     </div>

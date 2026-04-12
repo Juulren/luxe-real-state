@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { SocialLoginButtons } from "@/components/social-login-buttons"
-import { Separator } from "@/components/ui/separator"
 
 export default function SignupPage() {
   return (
@@ -18,20 +17,9 @@ export default function SignupPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <SocialLoginButtons columns={2} />
+          <SocialLoginButtons columns={1} />
           
-          <div className="relative py-4">
-            <div className="absolute inset-0 flex items-center">
-              <Separator className="w-full" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground">
-                Or continue with email
-              </span>
-            </div>
-          </div>
-          
-          <div className="text-center text-sm text-muted-foreground">
+          <div className="text-center text-sm text-muted-foreground pt-4">
             Already have an account?{" "}
             <Link href="/auth/login" className="text-primary hover:underline font-medium">
               Log in

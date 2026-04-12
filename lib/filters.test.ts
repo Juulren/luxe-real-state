@@ -101,7 +101,7 @@ describe('Filter State Schema & URL Sync Logic', () => {
 
     it('should apply location filter', () => {
       applyFilters(mockQuery, { ...defaultFilters, location: 'San Francisco' });
-      expect(mockQuery.ilike).toHaveBeenCalledWith('location', '%San Francisco%');
+      expect(mockQuery.ilike).toHaveBeenCalledWith('address', '%San Francisco%');
     });
 
     it('should apply price range filters', () => {

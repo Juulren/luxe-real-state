@@ -25,39 +25,39 @@ export default async function ProfilePage() {
     };
 
     return (
-        <div className="container mx-auto py-8 px-4">
+        <div className="max-w-7xl mx-auto py-12 px-6 lg:px-8">
             <ProfileHeader user={user} stats={stats} />
             
-            <Tabs defaultValue="saved" className="space-y-8">
-                <TabsList className="bg-[#19322F]/5 p-1 rounded-full border border-[#19322F]/10">
-                    <TabsTrigger value="saved" className="rounded-full data-[state=active]:bg-[#006655] data-[state=active]:text-white flex items-center gap-2 px-6">
-                        <Heart className="h-4 w-4" /> Saved
+            <Tabs defaultValue="saved" className="space-y-10 mt-12">
+                <TabsList className="bg-nordic-dark/5 p-1 rounded-full border border-nordic-dark/10 w-fit">
+                    <TabsTrigger value="saved" className="rounded-full data-[state=active]:bg-mosque data-[state=active]:text-white flex items-center gap-2 px-8 py-2.5 text-sm font-semibold">
+                        <Heart className="size-4" /> Saved
                     </TabsTrigger>
-                    <TabsTrigger value="visits" className="rounded-full data-[state=active]:bg-[#006655] data-[state=active]:text-white flex items-center gap-2 px-6">
-                        <Calendar className="h-4 w-4" /> Visits
+                    <TabsTrigger value="visits" className="rounded-full data-[state=active]:bg-mosque data-[state=active]:text-white flex items-center gap-2 px-8 py-2.5 text-sm font-semibold">
+                        <Calendar className="size-4" /> Visits
                     </TabsTrigger>
-                    <TabsTrigger value="settings" className="rounded-full data-[state=active]:bg-[#006655] data-[state=active]:text-white flex items-center gap-2 px-6">
-                        <Settings className="h-4 w-4" /> Settings
+                    <TabsTrigger value="settings" className="rounded-full data-[state=active]:bg-mosque data-[state=active]:text-white flex items-center gap-2 px-8 py-2.5 text-sm font-semibold">
+                        <Settings className="size-4" /> Settings
                     </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="saved" className="space-y-6">
+                <TabsContent value="saved" className="space-y-8 outline-none">
                     <div className="flex items-center justify-between mb-2">
-                        <h2 className="text-2xl font-bold font-heading text-[#19322F]">Saved Properties</h2>
-                        <span className="text-sm text-muted-foreground">{savedProperties.length} items</span>
+                        <h2 className="text-2xl font-light text-nordic-dark dark:text-white">Saved Properties</h2>
+                        <span className="text-sm text-nordic-muted font-medium">{savedProperties.length} items</span>
                     </div>
                     <SavedPropertiesContainer initialProperties={savedProperties} userId={user.id} />
                 </TabsContent>
 
-                <TabsContent value="visits" className="space-y-6">
+                <TabsContent value="visits" className="space-y-8 outline-none">
                     <div className="flex items-center justify-between mb-2">
-                        <h2 className="text-2xl font-bold font-heading text-[#19322F]">Scheduled Visits</h2>
-                        <span className="text-sm text-muted-foreground">{mockVisits.length} total</span>
+                        <h2 className="text-2xl font-light text-nordic-dark dark:text-white">Scheduled Visits</h2>
+                        <span className="text-sm text-nordic-muted font-medium">{mockVisits.length} total</span>
                     </div>
                     <ScheduledVisitsList visits={mockVisits} />
                 </TabsContent>
 
-                <TabsContent value="settings" className="space-y-6">
+                <TabsContent value="settings" className="space-y-8 outline-none">
                     <AccountPreferences email={user.email} />
                 </TabsContent>
             </Tabs>

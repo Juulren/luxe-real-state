@@ -3,11 +3,46 @@ import { AgentStats } from '@/components/agent-stats';
 import { AgentPropertyManagement } from '@/components/agent-property-management';
 import { AgentDashboardActions } from '@/components/agent-dashboard-actions';
 import { parseFilters } from '@/lib/filters';
+import { Suspense } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
+
+async function AgentPropertiesContent({ params }: { params: any }) {
+  const currentPage = Number(params.page) || 1;
+  const pageSize = 5;
+
+  // Convert plain params object to URLSearchParams for parseFilters
+  const urlParams = new URLSearchParams();
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach(v => urlParams.append(key, v));
+      } else if (value) {
+        urlParams.append(key, String(value));
+      }
+    });
+  }
+
+  const filters = parseFilters(urlParams);
+
+  const { data: properties, totalCount } = await fetchAgentProperties({ 
+    page: currentPage, 
+    pageSize,
+    filters
+  });
+
+  return (
+    <AgentPropertyManagement 
+      properties={properties}
+      totalCount={totalCount}
+      currentPage={currentPage}
+      pageSize={pageSize}
+    />
+  );
+}
 
 /**
  * Page component for the agent dashboard.
- * @param props - The component props.
- * @returns The rendered page.
+ * Refined for Luxe aesthetic with proper Suspense boundaries.
  */
 export default async function AgentDashboardPage({
   searchParams,
@@ -23,53 +58,36 @@ export default async function AgentDashboardPage({
   }>;
 }) {
   const params = await searchParams;
-  const currentPage = Number(params.page) || 1;
-  const pageSize = 5;
-
-  // Convert plain searchParams object to URLSearchParams for parseFilters
-  const urlParams = new URLSearchParams();
-  Object.entries(params).forEach(([key, value]) => {
-    if (Array.isArray(value)) {
-      value.forEach(v => urlParams.append(key, v));
-    } else if (value) {
-      urlParams.append(key, value);
-    }
-  });
-
-  const filters = parseFilters(urlParams);
-
   const stats = await fetchDashboardStats();
-  const { data: properties, totalCount } = await fetchAgentProperties({ 
-    page: currentPage, 
-    pageSize,
-    filters
-  });
 
   return (
-    <div className='flex flex-col gap-8'>
-      <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight text-nordic'>My Properties</h1>
-          <p className='text-muted-foreground mt-1'>
-            Manage your portfolio and track performance.
+    <div className='flex flex-col gap-12'>
+      <div className='flex flex-col md:flex-row md:items-end justify-between gap-6'>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-3">
+            <div className="size-2 h-8 bg-primary rounded-full"></div>
+            <h1 className='text-4xl font-light tracking-tight'>Agent Dashboard</h1>
+          </div>
+          <p className='text-muted-foreground font-light max-w-xl'>
+            Manage your exclusive property portfolio and track performance metrics.
           </p>
         </div>
-        <AgentDashboardActions />
+        <Suspense fallback={<Skeleton className="h-12 w-48 rounded-full" />}>
+          <AgentDashboardActions />
+        </Suspense>
       </div>
 
       <AgentStats stats={stats} />
 
-      <div className='space-y-4'>
-        <div className='flex items-center justify-between'>
-          <h2 className='text-xl font-bold text-nordic'>Recent Listings</h2>
+      <div className='flex flex-col gap-8'>
+        <div className='flex items-center gap-3'>
+          <div className="size-1.5 h-6 bg-primary/40 rounded-full"></div>
+          <h2 className='text-2xl font-light'>Recent Listings</h2>
         </div>
         
-        <AgentPropertyManagement 
-          properties={properties}
-          totalCount={totalCount}
-          currentPage={currentPage}
-          pageSize={pageSize}
-        />
+        <Suspense fallback={<Skeleton className="h-96 w-full rounded-[2rem]" />}>
+          <AgentPropertiesContent params={params} />
+        </Suspense>
       </div>
     </div>
   );

@@ -11,12 +11,13 @@ import { useForm, FormProvider } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { propertySchema, PropertyFormData } from "@/lib/property-schema"
 import { useEffect } from "react"
+import { Save, ChevronLeft, LayoutGrid } from 'lucide-react'
+import Link from 'next/link'
 
 /**
  * AddPropertyPage component that assembles the various form sections
  * for adding or editing a property.
- * 
- * @returns {React.JSX.Element} The rendered page with all form sections.
+ * Refined for Luxe aesthetic.
  */
 export default function AddPropertyPage() {
   const methods = useForm({
@@ -58,34 +59,52 @@ export default function AddPropertyPage() {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(onSubmit)} className="max-w-4xl mx-auto py-4 space-y-8">
-        <header className="mb-2 flex justify-between items-center">
-          <p className="text-base text-gray-500 max-w-2xl font-normal">
-            Fill in the details below to create a new listing. Fields marked with * are mandatory.
-          </p>
-          <Button variant="outline" type="button" onClick={saveDraft} className="text-primary border-primary">
+      <form onSubmit={methods.handleSubmit(onSubmit)} className="max-w-4xl mx-auto flex flex-col gap-10">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-3">
+              <div className="size-2 h-8 bg-primary rounded-full"></div>
+              <h1 className='text-4xl font-light tracking-tight'>List New Property</h1>
+            </div>
+            <p className="text-muted-foreground font-light max-w-xl">
+              Showcase your exclusive property to our discerning global clientele. Fields marked with * are required.
+            </p>
+          </div>
+          <Button 
+            variant="outline" 
+            type="button" 
+            onClick={saveDraft} 
+            className="rounded-xl font-bold text-xs uppercase tracking-widest h-11 px-6"
+          >
+            <Save data-icon="inline-start" className="size-4" />
             Save Draft
           </Button>
         </header>
 
-        <div className="space-y-8 pb-12">
+        <div className="flex flex-col gap-10 pb-32">
           <BasicInfoSection />
           <DescriptionSection />
           
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl font-heading">Gallery</CardTitle>
+          <Card className="border shadow-soft rounded-[2rem] overflow-hidden bg-card">
+            <CardHeader className="p-8 pb-4">
+              <div className="flex items-center gap-3">
+                <LayoutGrid data-icon="inline-start" className="size-5 text-primary/60" />
+                <CardTitle className="text-2xl font-light">Gallery & Media</CardTitle>
+              </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-8 pb-8">
               <GallerySection />
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl font-heading">Location</CardTitle>
+          <Card className="border shadow-soft rounded-[2rem] overflow-hidden bg-card">
+            <CardHeader className="p-8 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="size-1.5 h-1.5 rounded-full bg-primary" />
+                <CardTitle className="text-2xl font-light">Location Details</CardTitle>
+              </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-8 pb-8">
               <LocationSection />
             </CardContent>
           </Card>
@@ -93,9 +112,23 @@ export default function AddPropertyPage() {
           <DetailsSection />
         </div>
 
-        <div className="fixed bottom-0 left-0 right-0 bg-background border-t p-4 flex justify-between items-center max-w-4xl mx-auto shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.1)] z-50">
-          <Button variant="outline" type="button" className="px-8">Cancel</Button>
-          <Button type="submit" className="px-8 bg-primary text-white">Save Property</Button>
+        {/* Footer Actions */}
+        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-2xl px-6 z-50">
+          <div className="bg-card/80 backdrop-blur-xl border p-3 rounded-[2rem] shadow-soft flex items-center justify-between gap-4">
+            <Button 
+              variant="ghost" 
+              type="button" 
+              className="rounded-full px-8 font-bold text-xs uppercase tracking-widest text-muted-foreground hover:bg-accent"
+            >
+              Cancel
+            </Button>
+            <Button 
+              type="submit" 
+              className="rounded-full px-10 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs uppercase tracking-[0.15em] h-12 shadow-lg shadow-primary/20"
+            >
+              Publish Listing
+            </Button>
+          </div>
         </div>
       </form>
     </FormProvider>

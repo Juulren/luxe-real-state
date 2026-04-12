@@ -8,61 +8,67 @@ import {
   Github, 
   Linkedin, 
   Facebook, 
-  Chrome 
+  Chrome,
+  ArrowRight
 } from "lucide-react"
 
 interface SocialLoginButtonsProps {
-  className?: string
   columns?: 1 | 2
+  className?: string
 }
 
-export function SocialLoginButtons({ className, columns = 1 }: SocialLoginButtonsProps) {
-  const { signIn, isLoading } = useSocialAuth()
+export function SocialLoginButtons({ columns = 1, className }: SocialLoginButtonsProps) {
+  const { signIn, loading } = useSocialAuth()
 
-  const providers: { id: Provider; name: string; icon: any; variant: "outline" }[] = [
+  const providers = [
     { 
-      id: "google", 
+      id: "google" as Provider, 
       name: "Google", 
       icon: Chrome,
-      variant: "outline"
+      color: "hover:bg-red-50 hover:text-red-600 hover:border-red-100" 
     },
     { 
-      id: "github", 
+      id: "github" as Provider, 
       name: "GitHub", 
       icon: Github,
-      variant: "outline"
+      color: "hover:bg-slate-50 hover:text-slate-900 hover:border-slate-200" 
     },
     { 
-      id: "linkedin_oidc" as Provider, 
+      id: "linkedin" as Provider, 
       name: "LinkedIn", 
       icon: Linkedin,
-      variant: "outline"
+      color: "hover:bg-blue-50 hover:text-blue-700 hover:border-blue-100" 
     },
     { 
-      id: "facebook", 
+      id: "facebook" as Provider, 
       name: "Facebook", 
       icon: Facebook,
-      variant: "outline"
-    }
+      color: "hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-100" 
+    },
   ]
 
   return (
     <div className={cn(
-      "grid gap-2", 
-      columns === 2 ? "grid-cols-1 sm:grid-cols-2" : "flex flex-col",
+      "grid gap-4",
+      columns === 2 ? "grid-cols-2" : "grid-cols-1",
       className
     )}>
       {providers.map((provider) => (
         <Button
           key={provider.id}
-          variant={provider.variant}
-          type="button"
-          disabled={isLoading}
+          variant="outline"
+          disabled={!!loading}
           onClick={() => signIn(provider.id)}
-          className="w-full"
+          className={cn(
+            "h-14 rounded-2xl border-nordic-dark/10 text-nordic-dark font-bold text-sm transition-all group flex items-center justify-between px-6",
+            provider.color
+          )}
         >
-          <provider.icon data-icon="inline-start" aria-hidden="true" />
-          {columns === 1 ? `Continue with ${provider.name}` : provider.name}
+          <div className="flex items-center gap-3">
+            <provider.icon className="h-5 w-5 opacity-70 group-hover:opacity-100 transition-opacity" />
+            <span>Continue with {provider.name}</span>
+          </div>
+          <ArrowRight className="h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
         </Button>
       ))}
     </div>
