@@ -22,6 +22,9 @@
 - **PostgreSQL:** The primary relational database used for storing application data, with PostGIS extension for geographic features.
 - **Supabase CLI:** Managed database migrations and local development environment.
 
+## State Management & Synchronization
+- **BroadcastChannel API:** Used for real-time, cross-tab synchronization of application state (e.g., favorites, authentication) without requiring a backend round-trip or manual refresh.
+
 ## Tooling & Quality
 - **ESLint (v9):** Static analysis for code quality and consistency, following project-specific rules.
 - **npm:** Package management for project dependencies.
