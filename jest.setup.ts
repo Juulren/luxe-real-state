@@ -17,3 +17,18 @@ if (typeof window !== 'undefined' && !window.PointerEvent) {
     }
     (window as any).PointerEvent = PointerEvent;
 }
+
+if (typeof global !== 'undefined' && !global.BroadcastChannel) {
+    class MockBroadcastChannel {
+        name: string;
+        onmessage: ((ev: MessageEvent) => any) | null = null;
+        constructor(name: string) {
+            this.name = name;
+        }
+        postMessage(data: any) {}
+        close() {}
+        addEventListener(type: string, listener: any) {}
+        removeEventListener(type: string, listener: any) {}
+    }
+    (global as any).BroadcastChannel = MockBroadcastChannel;
+}

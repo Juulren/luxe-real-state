@@ -25,6 +25,6 @@ describe('AgentDashboardActions', () => {
     render(<AgentDashboardActions />);
     
     fireEvent.click(screen.getByText(/Add New Property/i));
-    expect(push).toHaveBeenCalledWith('/agent/properties/add');
+    expect(push).toHaveBeenCalledWith('/dashboard/properties/add');
   });
 });

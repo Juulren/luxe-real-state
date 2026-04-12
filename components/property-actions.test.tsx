@@ -12,7 +12,7 @@ describe('PropertyActions', () => {
 
   it('renders both buttons', () => {
     render(<PropertyActions propertyId={propertyId} propertyTitle={propertyTitle} />);
-    expect(screen.getByRole('button', { name: /schedule a visit/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /schedule a visit/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /contact agent/i })).toBeInTheDocument();
   });
 
@@ -23,10 +23,9 @@ describe('PropertyActions', () => {
     expect(screen.getByTestId('mock-modal')).toHaveTextContent('Inquiry');
   });
 
-  it('opens Visit modal when Schedule a Visit is clicked', () => {
+  it('has correct link for schedule a visit', () => {
     render(<PropertyActions propertyId={propertyId} propertyTitle={propertyTitle} />);
-    fireEvent.click(screen.getByRole('button', { name: /schedule a visit/i }));
-    
-    expect(screen.getByTestId('mock-modal')).toHaveTextContent('Visit');
+    const link = screen.getByRole('link', { name: /schedule a visit/i });
+    expect(link).toHaveAttribute('href', '/properties/1/schedule');
   });
 });

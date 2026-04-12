@@ -71,7 +71,7 @@ describe('FavoritesPage', () => {
       expect(screen.getByText('Modern Apartment')).toBeInTheDocument()
     })
 
-    const unfavoriteButton = screen.getByLabelText(/remove from favorites/i)
+    const unfavoriteButton = screen.getByLabelText(/Remove from favorites/)
     fireEvent.click(unfavoriteButton)
 
     await waitFor(() => {

@@ -114,6 +114,7 @@ export function PropertyCard({ property, onAction, actionLabel, actionIcon: Acti
         />
         <button 
           onClick={toggleFavorite}
+          aria-label={actionLabel || (isFavorite ? "Remove from favorites" : "Add to favorites")}
           className={cn(
             "absolute top-3 right-3 p-2 rounded-full transition-colors z-10 backdrop-blur-sm",
             isFavorite 

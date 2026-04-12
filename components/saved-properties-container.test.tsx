@@ -37,7 +37,7 @@ describe('SavedPropertiesContainer', () => {
     render(<SavedPropertiesContainer initialProperties={mockProperties} userId="user-1" />);
     
     // Search for button by label
-    const removeButton = screen.getByLabelText(/remove from favorites/i);
+    const removeButton = screen.getByLabelText(/Remove from favorites/);
     fireEvent.click(removeButton);
     
     await waitFor(() => {

@@ -35,6 +35,9 @@
 - [x] **Task 5.3:** Final refinement of the `Agent Dashboard` and `User Profile` screens. (a3a731a)
 - [x] **Task 5.4:** Comprehensive end-to-end testing and performance optimization. (a3a731a)
 
+## Phase: Review Fixes
+- [~] Task: Apply review suggestions
+
 ## Verification Strategy
 
 - **Design Review:** Side-by-side comparison of each screen with its `prd/resources/` design.

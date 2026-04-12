@@ -14,11 +14,10 @@ describe('AgentSidebar', () => {
 
   it('renders navigation links', () => {
     render(<AgentSidebar />)
-    expect(screen.getByText(/dashboard/i)).toBeInTheDocument()
-    // Use role or more specific matcher for "Listings" link to avoid ambiguity with support text
-    expect(screen.getByRole('link', { name: /listings/i })).toBeInTheDocument()
-    expect(screen.getByText(/tenants/i)).toBeInTheDocument()
-    expect(screen.getByText(/finance/i)).toBeInTheDocument()
+    expect(screen.getByText(/Dashboard/)).toBeInTheDocument()
+    expect(screen.getByText(/My Listings/)).toBeInTheDocument()
+    expect(screen.getByText(/Interests/)).toBeInTheDocument()
+    expect(screen.getByText(/Portfolio/)).toBeInTheDocument()
   })
 
   it('renders the LuxeEstate logo', () => {
