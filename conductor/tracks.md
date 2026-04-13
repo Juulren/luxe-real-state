@@ -2,17 +2,17 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
-- [x] **Track: Project Refinement and Add Missing Features**
-*Link: [./tracks/refine_and_add_missing_features_20260412/](./tracks/refine_and_add_missing_features_20260412/)*
-
----
-
 - [~] **Track: Social Login and Registration**
 *Link: [./tracks/social_login_20260401/](./tracks/social_login_20260401/)*
 
 ---
 
 ## Archive
+
+- [x] **Track: Project Refinement and Add Missing Features**
+*Link: [./archive/refine_and_add_missing_features_20260412/](./archive/refine_and_add_missing_features_20260412/)*
+
+---
 
 - [x] **Track: Social Login and Registration**
 *Link: [./archive/social_login_20260401/](./archive/social_login_20260401/)*
@@ -56,7 +56,3 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [x] **Track: Implement the Add/Edit Property Form**
 *Link: [./archive/add_edit_property_form_20260324/](./archive/add_edit_property_form_20260324/)*
-
-
-
-
