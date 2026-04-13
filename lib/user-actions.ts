@@ -18,6 +18,24 @@ export interface User {
 }
 
 /**
+ * Helper to transform property data from Supabase to match the Property interface.
+ * Handles PostGIS location objects and nested images/amenities.
+ */
+const transformProperty = (property: any): Property => {
+  if (!property) return property;
+
+  return {
+    ...property,
+    location: typeof property.location === 'object' && property.location !== null 
+      ? property.address || 'Unknown' 
+      : property.location,
+    images: property.property_images?.sort((a: any, b: any) => a.order - b.order).map((img: any) => img.image_url) || 
+            (property.main_image ? [property.main_image] : []),
+    amenities: property.property_amenities?.map((pa: any) => pa.amenities.name) || [],
+  } as Property;
+};
+
+/**
  * Fetches all users from the profiles table.
  * 
  * @returns A list of users.
@@ -112,7 +130,7 @@ export const fetchFavorites = async (userId: string): Promise<Property[]> => {
   const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
     .from('user_favorites')
-    .select('property_id, properties (*)')
+    .select('property_id, properties (*, property_images (image_url, "order"), property_amenities (amenities (name)))')
     .eq('user_id', userId);
 
   if (error) {
@@ -120,8 +138,8 @@ export const fetchFavorites = async (userId: string): Promise<Property[]> => {
     return [];
   }
 
-  // Map the join result to a flat array of properties
-  return (data as unknown as { properties: Property }[] | null)?.map((fav) => fav.properties) || [];
+  // Map the join result to a flat array of transformed properties
+  return (data as any[] | null)?.map((fav) => transformProperty(fav.properties)) || [];
 };
 
 /**
@@ -272,7 +290,7 @@ export const fetchAgentProperties = async ({
   }
 
   return {
-    data: (data as Property[]) || [],
+    data: (data as any[]).map(transformProperty),
     totalCount: count || 0,
   };
 };
@@ -300,25 +318,7 @@ export const fetchPropertyById = async (propertyId: string): Promise<Property | 
     return null;
   }
 
-  // Transform the response to match the Property interface
-  interface PropertyImageData {
-    image_url: string;
-    order: number;
-  }
-  interface PropertyAmenityData {
-    amenities: { name: string };
-  }
-  interface JoinedPropertyData extends Property {
-    property_images?: PropertyImageData[];
-    property_amenities?: PropertyAmenityData[];
-  }
-
-  const property = data as unknown as JoinedPropertyData;
-  return {
-    ...property,
-    images: property.property_images?.sort((a, b) => a.order - b.order).map((img) => img.image_url) || [property.main_image],
-    amenities: property.property_amenities?.map((pa) => pa.amenities.name) || [],
-  } as Property;
+  return transformProperty(data);
 };
 
 /**
@@ -363,6 +363,5 @@ export const fetchProperties = async (filters?: FilterState): Promise<Property[]
     return [];
   }
 
-  return (data as Property[]) || [];
+  return (data as any[]).map(transformProperty);
 };
-

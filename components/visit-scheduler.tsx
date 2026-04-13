@@ -62,9 +62,12 @@ export function VisitScheduler({ propertyId, propertyTitle }: VisitSchedulerProp
             Your viewing for <strong>{propertyTitle}</strong> on October {selectedDate} at {selectedTime} has been confirmed.
           </p>
         </div>
-        <Button asChild className="bg-mosque hover:bg-mosque/90 text-white rounded-xl px-8 py-6">
-          <a href="/dashboard">Go to Dashboard</a>
-        </Button>
+        <Link 
+          href="/dashboard"
+          className={cn(buttonVariants({ variant: "default" }), "bg-mosque hover:bg-mosque/90 text-white rounded-xl px-8 py-6 h-auto")}
+        >
+          Go to Dashboard
+        </Link>
       </div>
     );
   }

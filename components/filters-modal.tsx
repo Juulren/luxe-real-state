@@ -28,15 +28,17 @@ export function FiltersModal() {
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-          <Button 
-            variant="ghost" 
-            className="whitespace-nowrap flex items-center gap-2 px-5 h-11 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 dark:hover:bg-white/5 transition-colors border border-nordic-dark/10"
+      <DialogTrigger
+        render={(props) => (
+          <button 
+            {...props}
+            className="whitespace-nowrap flex items-center gap-2 px-5 h-11 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 dark:hover:bg-white/5 transition-colors border border-nordic-dark/10 outline-none focus-visible:ring-2 focus-visible:ring-mosque cursor-pointer"
           >
             <SlidersHorizontal data-icon="inline-start" className="size-4" />
             <span>Filters</span>
-          </Button>
-      </DialogTrigger>
+          </button>
+        )}
+      />
       <DialogContent className='sm:max-w-xl p-0 gap-0 border shadow-premium rounded-[2rem] overflow-hidden bg-white dark:bg-card'>
         <DialogHeader className='p-8 pb-4'>
           <DialogTitle className='text-3xl font-light text-nordic-dark dark:text-white'>Filters</DialogTitle>
@@ -82,11 +84,16 @@ export function FiltersModal() {
           >
             Clear All
           </Button>
-          <DialogClose asChild>
-            <Button className='bg-mosque hover:bg-mosque/90 text-white px-8 rounded-xl font-bold text-xs uppercase tracking-[0.15em] h-12 shadow-lg shadow-mosque/20 border-none'>
-              Show Results
-            </Button>
-          </DialogClose>
+          <DialogClose
+            render={(props) => (
+              <button 
+                {...props}
+                className='bg-mosque hover:bg-mosque/90 text-white px-8 rounded-xl font-bold text-xs uppercase tracking-[0.15em] h-12 shadow-lg shadow-mosque/20 border-none outline-none focus-visible:ring-2 focus-visible:ring-mosque cursor-pointer'
+              >
+                Show Results
+              </button>
+            )}
+          />
         </DialogFooter>
       </DialogContent>
     </Dialog>

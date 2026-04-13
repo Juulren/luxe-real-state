@@ -6,8 +6,9 @@ import { fetchProperties } from '@/lib/user-actions'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
 
 export default async function Home() {
   // Fetch properties from database
@@ -41,15 +42,12 @@ export default async function Home() {
               <h2 className="text-3xl md:text-4xl font-light text-nordic-dark dark:text-white tracking-tight">Featured Collections</h2>
               <p className="text-nordic-muted text-base">Curated properties for the discerning eye.</p>
             </div>
-            <Button 
-              asChild
-              variant="link" 
-              className="hidden sm:flex items-center gap-2 font-semibold text-mosque hover:text-mosque/80 p-0 h-auto"
+            <Link 
+              href="/properties"
+              className={cn(buttonVariants({ variant: "link" }), "hidden sm:flex items-center gap-2 font-semibold text-mosque hover:text-mosque/80 p-0 h-auto")}
             >
-              <Link href="/properties">
-                View all <ArrowRight data-icon="inline-end" className="size-4" />
-              </Link>
-            </Button>
+              View all <ArrowRight data-icon="inline-end" className="size-4" />
+            </Link>
           </div>
           
           {featuredProperties.length > 0 ? (
@@ -61,11 +59,12 @@ export default async function Home() {
           ) : (
             <div className="py-24 text-center bg-white dark:bg-card rounded-3xl border border-nordic-dark/5 shadow-soft flex flex-col gap-4 items-center">
               <p className="text-nordic-muted text-lg">No properties found in the database yet.</p>
-              <Button asChild variant="outline" className="border-nordic-dark/20 text-nordic-dark">
-                <Link href="/dashboard/properties/add">
-                  List your first property
-                </Link>
-              </Button>
+              <Link 
+                href="/dashboard/properties/add"
+                className={cn(buttonVariants({ variant: "outline" }), "border-nordic-dark/20 text-nordic-dark")}
+              >
+                List your first property
+              </Link>
             </div>
           )}
         </section>

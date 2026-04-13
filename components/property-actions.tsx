@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { InquiryModal } from '@/components/inquiry-modal';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 interface PropertyActionsProps {
   propertyId: string;
@@ -19,15 +20,15 @@ export function PropertyActions({ propertyId, propertyTitle }: PropertyActionsPr
   return (
     <>
       <div className="flex flex-col gap-3 mt-2">
-        <Button 
-          asChild
-          size="lg" 
-          className="w-full text-lg font-bold py-7 rounded-2xl bg-mosque hover:bg-mosque/90 text-white shadow-lg shadow-mosque/20"
+        <Link 
+          href={`/properties/${propertyId}/schedule`}
+          className={cn(
+            buttonVariants({ variant: "default", size: "lg" }),
+            "w-full text-lg font-bold py-7 rounded-2xl bg-mosque hover:bg-mosque/90 text-white shadow-lg shadow-mosque/20 flex items-center justify-center h-auto"
+          )}
         >
-          <Link href={`/properties/${propertyId}/schedule`}>
-            Schedule a Visit
-          </Link>
-        </Button>
+          Schedule a Visit
+        </Link>
         <Button 
           size="lg" 
           variant="outline" 

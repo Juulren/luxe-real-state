@@ -13,12 +13,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { User, updateUser } from '@/lib/user-actions';
 import { Edit2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { cn } from '@/lib/utils';
 
 const profileSchema = z.object({
   full_name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -62,39 +63,47 @@ export function ProfileEditDialog({ user }: ProfileEditDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-          <Button
-            variant="outline"
-            size="sm"
-            className="rounded-full flex items-center gap-2"
+      <DialogTrigger
+        render={(props) => (
+          <button
+            {...props}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "rounded-full flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-mosque cursor-pointer"
+            )}
           >
             <Edit2 data-icon="inline-start" className="size-3.5" /> Edit Profile
-          </Button>
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+          </button>
+        )}
+      />
+      <DialogContent className="sm:max-w-[425px] rounded-[2rem] border shadow-premium bg-white dark:bg-card">
         <DialogHeader>
-          <DialogTitle>Edit Profile</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-2xl font-light text-nordic-dark dark:text-white">Edit Profile</DialogTitle>
+          <DialogDescription className="text-nordic-muted">
             Update your name and location shown on your profile.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4 py-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="full_name">Full Name</Label>
-            <Input id="full_name" {...form.register('full_name')} />
+            <Label htmlFor="full_name" className="text-xs font-bold uppercase tracking-widest text-nordic-muted">Full Name</Label>
+            <Input id="full_name" {...form.register('full_name')} className="rounded-xl border-nordic-dark/10 focus-visible:ring-mosque" />
             {form.formState.errors.full_name && (
               <p className="text-xs text-destructive">{form.formState.errors.full_name.message}</p>
             )}
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="location">Location</Label>
-            <Input id="location" {...form.register('location')} placeholder="City, State" />
+            <Label htmlFor="location" className="text-xs font-bold uppercase tracking-widest text-nordic-muted">Location</Label>
+            <Input id="location" {...form.register('location')} placeholder="City, State" className="rounded-xl border-nordic-dark/10 focus-visible:ring-mosque" />
             {form.formState.errors.location && (
               <p className="text-xs text-destructive">{form.formState.errors.location.message}</p>
             )}
           </div>
           <DialogFooter className="pt-4">
-            <Button type="submit" disabled={isSubmitting} className="rounded-full bg-primary hover:bg-primary/90">
+            <Button 
+              type="submit" 
+              disabled={isSubmitting} 
+              className="rounded-xl bg-mosque hover:bg-mosque/90 text-white font-bold h-12 shadow-lg shadow-mosque/20 border-none"
+            >
               {isSubmitting ? 'Saving...' : 'Save Changes'}
             </Button>
           </DialogFooter>

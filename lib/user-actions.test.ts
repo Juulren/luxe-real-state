@@ -208,7 +208,13 @@ describe('User Actions', () => {
             const favorites = await fetchFavorites(userId);
             expect(Array.isArray(favorites)).toBe(true);
             expect(favorites.length).toBe(1);
-            expect(favorites[0].title).toBe('Prop 1');
+            expect(favorites[0]).toEqual({
+                id: 'prop-1',
+                title: 'Prop 1',
+                amenities: [],
+                images: [],
+                location: undefined
+            });
         });
 
         it('should return an empty array on error', async () => {
@@ -360,7 +366,12 @@ describe('User Actions', () => {
 
             const result = await fetchAgentProperties({ page: 1, pageSize: 5 });
             
-            expect(result.data).toEqual(mockProperties);
+            expect(result.data).toEqual(mockProperties.map(p => ({
+                ...p,
+                amenities: [],
+                images: [],
+                location: undefined
+            })));
             expect(result.totalCount).toBe(24);
             expect(mockRange).toHaveBeenCalledWith(0, 4); // Page 1, size 5: 0-4
         });

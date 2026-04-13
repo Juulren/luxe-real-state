@@ -28,15 +28,14 @@ export function UserNav() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button 
-          variant="ghost" 
-          className="relative size-10 rounded-full p-0 border hover:ring-2 hover:ring-primary/20 transition-all overflow-hidden" 
+        <button 
+          className="relative size-10 rounded-full p-0 border hover:ring-2 hover:ring-primary/20 transition-all overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary" 
         >
           <Avatar className="size-10">
             <AvatarImage src={user?.user_metadata?.avatar_url} alt={name} className="object-cover" />
             <AvatarFallback className="bg-primary text-primary-foreground font-bold text-xs">{initials}</AvatarFallback>
           </Avatar>
-        </Button>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-64 border shadow-soft rounded-2xl p-2" align="end">
         <DropdownMenuLabel className="font-normal p-4">
@@ -49,30 +48,34 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup className="py-2">
-          <DropdownMenuItem asChild>
-            <Link href="/agent/dashboard" className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors">
-              <LayoutDashboard data-icon="inline-start" className="mr-3 size-4 opacity-70" />
-              <span className="text-sm font-medium">Agent Dashboard</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/profile" className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors">
-              <User data-icon="inline-start" className="mr-3 size-4 opacity-70" />
-              <span className="text-sm font-medium">Your Profile</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/dashboard/favorites" className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors">
-              <Heart data-icon="inline-start" className="mr-3 size-4 opacity-70" />
-              <span className="text-sm font-medium">Saved Properties</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/profile" className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors">
-              <Settings data-icon="inline-start" className="mr-3 size-4 opacity-70" />
-              <span className="text-sm font-medium">Settings</span>
-            </Link>
-          </DropdownMenuItem>
+          <Link 
+            href="/agent/dashboard" 
+            className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors"
+          >
+            <LayoutDashboard data-icon="inline-start" className="mr-3 size-4 opacity-70" />
+            <span className="text-sm font-medium">Agent Dashboard</span>
+          </Link>
+          <Link 
+            href="/profile" 
+            className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors"
+          >
+            <User data-icon="inline-start" className="mr-3 size-4 opacity-70" />
+            <span className="text-sm font-medium">Your Profile</span>
+          </Link>
+          <Link 
+            href="/dashboard/favorites" 
+            className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors"
+          >
+            <Heart data-icon="inline-start" className="mr-3 size-4 opacity-70" />
+            <span className="text-sm font-medium">Saved Properties</span>
+          </Link>
+          <Link 
+            href="/profile" 
+            className="cursor-pointer flex items-center w-full px-3 py-2 rounded-xl hover:bg-primary/5 hover:text-primary transition-colors"
+          >
+            <Settings data-icon="inline-start" className="mr-3 size-4 opacity-70" />
+            <span className="text-sm font-medium">Settings</span>
+          </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <div className="p-2">

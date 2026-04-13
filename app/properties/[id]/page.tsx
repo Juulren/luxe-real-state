@@ -12,7 +12,7 @@ import { createServerSupabaseClient } from '@/lib/supabase';
 import { SiteHeader } from '@/components/site-header';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -46,11 +46,12 @@ export default async function PropertyDetailsPage({ params }: Props) {
         <div className="container mx-auto py-24 px-6 text-center flex flex-col items-center gap-4">
           <h1 className="text-4xl font-light">Property Not Found</h1>
           <p className="text-muted-foreground text-lg">The property you are looking for does not exist or has been removed.</p>
-          <Button asChild variant="outline" className="mt-4">
-            <Link href="/properties">
-              Back to All Properties
-            </Link>
-          </Button>
+          <Link 
+            href="/properties"
+            className={cn(buttonVariants({ variant: "outline" }), "mt-4")}
+          >
+            Back to All Properties
+          </Link>
         </div>
       </div>
     );
@@ -71,12 +72,13 @@ export default async function PropertyDetailsPage({ params }: Props) {
       <SiteHeader />
       
       <main className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
-        <Button asChild variant="ghost" className="mb-8 group p-0 hover:bg-transparent text-nordic-muted hover:text-mosque font-medium transition-colors">
-          <Link href="/properties" className="flex items-center gap-2">
-            <ChevronLeft data-icon="inline-start" className="size-5 transition-transform group-hover:-translate-x-1" />
-            Back to Listings
-          </Link>
-        </Button>
+        <Link 
+          href="/properties"
+          className={cn(buttonVariants({ variant: "ghost" }), "mb-8 group p-0 hover:bg-transparent text-nordic-muted hover:text-mosque font-medium transition-colors")}
+        >
+          <ChevronLeft data-icon="inline-start" className="size-5 transition-transform group-hover:-translate-x-1" />
+          Back to Listings
+        </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Main Content */}

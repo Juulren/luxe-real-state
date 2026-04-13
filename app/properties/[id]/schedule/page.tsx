@@ -21,9 +21,12 @@ export default async function ScheduleVisitPage({ params }: Props) {
         <SiteHeader />
         <div className="max-w-7xl mx-auto py-24 text-center">
           <h1 className="text-3xl font-light">Property Not Found</h1>
-          <Button asChild variant="outline" className="mt-6">
-            <Link href="/properties">Back to Listings</Link>
-          </Button>
+          <Link 
+            href="/properties"
+            className={cn(buttonVariants({ variant: "outline" }), "mt-6")}
+          >
+            Back to Listings
+          </Link>
         </div>
       </div>
     );
@@ -35,12 +38,13 @@ export default async function ScheduleVisitPage({ params }: Props) {
       
       <main className="flex-grow flex flex-col items-center py-12 px-4 md:px-8">
         <div className="w-full max-w-7xl mb-8">
-          <Button asChild variant="ghost" className="group text-nordic-dark/60 hover:text-mosque p-0 hover:bg-transparent">
-            <Link href={`/properties/${id}`} className="flex items-center gap-2">
-              <ChevronLeft className="size-5 group-hover:-translate-x-1 transition-transform" />
-              <span className="font-medium">Back to property details</span>
-            </Link>
-          </Button>
+          <Link 
+            href={`/properties/${id}`}
+            className={cn(buttonVariants({ variant: "ghost" }), "group text-nordic-dark/60 hover:text-mosque p-0 hover:bg-transparent")}
+          >
+            <ChevronLeft className="size-5 group-hover:-translate-x-1 transition-transform" />
+            <span className="font-medium">Back to property details</span>
+          </Link>
         </div>
 
         <div className="w-full max-w-6xl bg-white dark:bg-card rounded-2xl shadow-premium overflow-hidden flex flex-col md:flex-row border border-nordic-dark/5">

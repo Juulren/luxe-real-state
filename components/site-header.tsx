@@ -83,28 +83,22 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:gap-5">
-          <Button 
-            asChild
-            variant="ghost" 
-            size="icon" 
-            className="rounded-full text-nordic-dark/80 hover:text-mosque"
+          <Link 
+            href="/properties" 
+            aria-label="search"
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full text-nordic-dark/80 hover:text-mosque")}
           >
-            <Link href="/properties" aria-label="search">
-              <Search data-icon="inline-start" className="size-5" />
-            </Link>
-          </Button>
+            <Search data-icon="inline-start" className="size-5" />
+          </Link>
           
-          <Button 
-            asChild
-            variant="ghost" 
-            size="icon" 
-            className="rounded-full text-nordic-dark/80 hover:text-mosque relative"
+          <Link 
+            href="/agent/dashboard" 
+            aria-label="notifications"
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full text-nordic-dark/80 hover:text-mosque relative")}
           >
-            <Link href="/agent/dashboard" aria-label="notifications">
-              <Bell data-icon="inline-start" className="size-5" />
-              <span className="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full border-2 border-background"></span>
-            </Link>
-          </Button>
+            <Bell data-icon="inline-start" className="size-5" />
+            <span className="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full border-2 border-background"></span>
+          </Link>
           
           <Separator orientation="vertical" className="h-9 mx-2 opacity-10" />
           
