@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Button } from './ui/button';
+import { buttonVariants } from './ui/button-variants';
 import { Textarea } from './ui/textarea';
 import { ChevronLeft, ChevronRight, CheckCircle2, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';

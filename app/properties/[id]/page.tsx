@@ -12,7 +12,8 @@ import { createServerSupabaseClient } from '@/lib/supabase';
 import { SiteHeader } from '@/components/site-header';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button-variants';
 
 interface Props {
   params: Promise<{ id: string }>;

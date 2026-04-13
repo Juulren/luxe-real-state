@@ -45,18 +45,30 @@ export function PropertyCard({ property, onAction, actionLabel, actionIcon: Acti
 
   const priceDisplay = property.status === 'For Rent' ? `${formattedPrice}/mo` : formattedPrice
 
-  const displayImage = property.main_image || (property.images && property.images.length > 0 ? property.images[0] : 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop')
+  const DEFAULT_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop'
+  
+  // Use state for imgSrc to allow fallback on error
+  const [imgSrc, setImgSrc] = React.useState(
+    property.main_image || 
+    (property.images && property.images.length > 0 ? property.images[0] : DEFAULT_FALLBACK_IMAGE)
+  )
+
+  // Update imgSrc if property changes (relevant for client-side filtering/updates)
+  React.useEffect(() => {
+    setImgSrc(property.main_image || (property.images && property.images.length > 0 ? property.images[0] : DEFAULT_FALLBACK_IMAGE))
+  }, [property.main_image, property.images])
 
   if (featured) {
     return (
       <Link href={`/properties/${property.id}`} className="block group relative rounded-2xl overflow-hidden shadow-soft bg-white dark:bg-white/5 cursor-pointer transform hover:-translate-y-1 transition-all duration-500">
         <div className="aspect-[4/3] w-full overflow-hidden relative">
           <Image
-            src={displayImage}
+            src={imgSrc}
             alt={property.title}
             fill
             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
             sizes="(max-width: 1200px) 100vw, 50vw"
+            onError={() => setImgSrc(DEFAULT_FALLBACK_IMAGE)}
           />
           <div className="absolute top-4 left-4 flex gap-2 z-10">
             <Badge variant="secondary" className="bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark dark:text-white border-none">
@@ -65,6 +77,7 @@ export function PropertyCard({ property, onAction, actionLabel, actionIcon: Acti
           </div>
           <button 
             onClick={toggleFavorite}
+            aria-label={actionLabel || (isFavorite ? "Remove from favorites" : "Add to favorites")}
             className={cn(
               "absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-all z-10 backdrop-blur-sm",
               isFavorite 
@@ -106,11 +119,12 @@ export function PropertyCard({ property, onAction, actionLabel, actionIcon: Acti
     <Link href={`/properties/${property.id}`} className="bg-white dark:bg-white/5 rounded-2xl overflow-hidden shadow-card hover:shadow-premium transition-all duration-500 group cursor-pointer h-full flex flex-col transform hover:-translate-y-1 border border-nordic-dark/5">
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
-          src={displayImage}
+          src={imgSrc}
           alt={property.title}
           fill
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
+          onError={() => setImgSrc(DEFAULT_FALLBACK_IMAGE)}
         />
         <button 
           onClick={toggleFavorite}

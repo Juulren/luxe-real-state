@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Property } from '@/lib/mock-data';
 import { PropertyGrid } from './property-grid';
 import { Button } from './ui/button';
+import { buttonVariants } from './ui/button-variants';
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
 
 interface HomePropertySectionProps {

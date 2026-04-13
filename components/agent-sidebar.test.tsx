@@ -17,7 +17,7 @@ describe('AgentSidebar', () => {
     expect(screen.getByText(/Dashboard/)).toBeInTheDocument()
     expect(screen.getByText(/My Listings/)).toBeInTheDocument()
     expect(screen.getByText(/Interests/)).toBeInTheDocument()
-    expect(screen.getByText(/Portfolio/)).toBeInTheDocument()
+    expect(screen.getByText(/Performance/)).toBeInTheDocument()
   })
 
   it('renders the LuxeEstate logo', () => {

@@ -65,10 +65,10 @@ export default async function AgentDashboardPage({
       <div className='flex flex-col md:flex-row md:items-end justify-between gap-6'>
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
-            <div className="size-2 h-8 bg-primary rounded-full"></div>
-            <h1 className='text-4xl font-light tracking-tight'>Agent Dashboard</h1>
+            <div className="size-2 h-8 bg-mosque rounded-full"></div>
+            <h1 className='text-4xl font-light tracking-tight text-nordic-dark dark:text-white'>Agent Dashboard</h1>
           </div>
-          <p className='text-muted-foreground font-light max-w-xl'>
+          <p className='text-nordic-muted font-light max-w-xl'>
             Manage your exclusive property portfolio and track performance metrics.
           </p>
         </div>
@@ -77,12 +77,14 @@ export default async function AgentDashboardPage({
         </Suspense>
       </div>
 
-      <AgentStats stats={stats} />
+      <div id="stats" className="scroll-mt-32">
+        <AgentStats stats={stats} />
+      </div>
 
-      <div className='flex flex-col gap-8'>
+      <div id="listings" className='flex flex-col gap-8 scroll-mt-32'>
         <div className='flex items-center gap-3'>
-          <div className="size-1.5 h-6 bg-primary/40 rounded-full"></div>
-          <h2 className='text-2xl font-light'>Recent Listings</h2>
+          <div className="size-1.5 h-6 bg-mosque/40 rounded-full"></div>
+          <h2 className='text-2xl font-light text-nordic-dark dark:text-white'>Recent Listings</h2>
         </div>
         
         <Suspense fallback={<Skeleton className="h-96 w-full rounded-[2rem]" />}>

@@ -2,7 +2,8 @@
 
 import { PropertyCard } from './property-card'
 import { Property } from '@/lib/mock-data'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button-variants'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 

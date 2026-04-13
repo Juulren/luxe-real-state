@@ -21,53 +21,53 @@ export function SummaryStats() {
 
   return (
     <div className="grid gap-6 md:grid-cols-3">
-      <Card className="border shadow-soft rounded-[2rem] bg-card group hover:border-primary/20 transition-all">
+      <Card className="border border-nordic-dark/5 shadow-soft rounded-[2rem] bg-white dark:bg-card group hover:border-mosque/20 transition-all">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
+          <CardTitle className="text-[10px] font-bold text-nordic-muted uppercase tracking-[0.2em]">
             Total Listings
           </CardTitle>
-          <div className="size-10 rounded-2xl bg-muted flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+          <div className="size-10 rounded-xl bg-nordic-dark/[0.03] dark:bg-white/5 flex items-center justify-center text-nordic-dark dark:text-white group-hover:bg-mosque group-hover:text-white transition-all">
             <Building2 data-icon="inline-start" className="size-5" />
           </div>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
-          <div className="text-3xl font-bold">{totalListings}</div>
-          <div className='flex items-center gap-1.5 text-primary font-bold text-[10px] uppercase tracking-wider'>
+          <div className="text-3xl font-bold text-nordic-dark dark:text-white">{totalListings}</div>
+          <div className='flex items-center gap-1.5 text-mosque font-bold text-[10px] uppercase tracking-wider'>
             <TrendingUp data-icon="inline-start" className="size-3" />
             Active Portfolio
           </div>
         </CardContent>
       </Card>
 
-      <Card className="border shadow-soft rounded-[2rem] bg-card group hover:border-primary/20 transition-all">
+      <Card className="border border-nordic-dark/5 shadow-soft rounded-[2rem] bg-white dark:bg-card group hover:border-mosque/20 transition-all">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
+          <CardTitle className="text-[10px] font-bold text-nordic-muted uppercase tracking-[0.2em]">
             New Inquiries
           </CardTitle>
-          <div className="size-10 rounded-2xl bg-accent flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+          <div className="size-10 rounded-xl bg-mosque/5 flex items-center justify-center text-mosque group-hover:bg-mosque group-hover:text-white transition-all">
             <MessageSquare data-icon="inline-start" className="size-5" />
           </div>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
-          <div className="text-3xl font-bold">{mockInquiries.length}</div>
-          <p className="text-xs text-muted-foreground font-light">
+          <div className="text-3xl font-bold text-nordic-dark dark:text-white">{mockInquiries.length}</div>
+          <p className="text-xs text-nordic-muted font-medium">
             {activeInquiries} unread messages
           </p>
         </CardContent>
       </Card>
 
-      <Card className="border shadow-soft rounded-[2rem] bg-card group hover:border-primary/20 transition-all">
+      <Card className="border border-nordic-dark/5 shadow-soft rounded-[2rem] bg-white dark:bg-card group hover:border-mosque/20 transition-all">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
+          <CardTitle className="text-[10px] font-bold text-nordic-muted uppercase tracking-[0.2em]">
             Portfolio Value
           </CardTitle>
-          <div className="size-10 rounded-2xl bg-muted flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+          <div className="size-10 rounded-xl bg-nordic-dark/[0.03] dark:bg-white/5 flex items-center justify-center text-nordic-dark dark:text-white group-hover:bg-mosque group-hover:text-white transition-all">
             <TrendingUp data-icon="inline-start" className="size-5" />
           </div>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
-          <div className="text-3xl font-bold">{formattedValue}</div>
-          <p className="text-xs text-muted-foreground font-light">
+          <div className="text-3xl font-bold text-nordic-dark dark:text-white">{formattedValue}</div>
+          <p className="text-xs text-nordic-muted font-medium">
             Total assets for sale
           </p>
         </CardContent>

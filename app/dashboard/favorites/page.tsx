@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Property } from "@/lib/mock-data"
 import { fetchFavorites, removeFavorite } from "@/lib/user-actions"
 import { PropertyGrid } from "@/components/property-grid"
-import { buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button-variants"
 import { cn } from "@/lib/utils"
 import { HeartOff, Loader2, CheckCircle2, AlertCircle } from "lucide-react"
 

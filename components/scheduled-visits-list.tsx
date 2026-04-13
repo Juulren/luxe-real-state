@@ -4,7 +4,8 @@ import { ScheduledVisit } from '@/lib/mock-data';
 import Image from 'next/image';
 import { Calendar, MapPin, Clock, MoreVertical, Navigation, User } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,11 +87,17 @@ export function ScheduledVisitsList({ visits, onReschedule, onCancel }: Schedule
             <div className="flex gap-3 w-full md:w-auto">
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  render={
-                    <Button variant="outline" className="flex-1 md:flex-none px-6 rounded-full border-nordic-dark/10 text-nordic-dark hover:bg-nordic-dark/5 font-bold text-xs uppercase tracking-widest h-11">
+                  render={(props) => (
+                    <button 
+                      {...props}
+                      className={cn(
+                        buttonVariants({ variant: "outline" }),
+                        "flex-1 md:flex-none px-6 rounded-full border-nordic-dark/10 text-nordic-dark hover:bg-nordic-dark/5 font-bold text-xs uppercase tracking-widest h-11 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-mosque"
+                      )}
+                    >
                       Reschedule
-                    </Button>
-                  }
+                    </button>
+                  )}
                 />
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onClick={() => onReschedule?.(visit.id)}>
