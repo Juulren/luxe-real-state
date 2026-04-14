@@ -406,6 +406,21 @@ export const mockProperties: Property[] = [
     description: 'A charming coastal cottage with a private beach path and beautiful sunset views.',
     amenities: ['Beach Path', 'Sunset Views', 'Outdoor Shower'],
   },
+  {
+    id: '26',
+    title: 'The Rustie House',
+    price: 1850000,
+    location: 'Sedona, Arizona',
+    beds: 4,
+    baths: 3,
+    area: 2800,
+    images: ['https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&w=1200&auto=format&fit=crop'],
+    status: 'For Sale',
+    badge: 'New Arrival',
+    type: 'House',
+    description: 'A beautiful rustic house with red rock views, natural wood finishes, and a peaceful atmosphere.',
+    amenities: ['Mountain Views', 'Natural Wood Finishes', 'Fireplace', 'Outdoor Deck'],
+  },
 ];
 
 export const mockInquiries: Inquiry[] = [

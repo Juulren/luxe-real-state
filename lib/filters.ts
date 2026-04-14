@@ -1,4 +1,5 @@
 export interface FilterState {
+  search?: string;
   location?: string;
   minPrice?: number;
   maxPrice?: number;
@@ -21,6 +22,7 @@ export function parseFilters(params: URLSearchParams): FilterState {
   const baths = params.get('baths');
 
   return {
+    search: params.get('search') || '',
     location: params.get('location') || '',
     minPrice: minPrice ? parseInt(minPrice, 10) : undefined,
     maxPrice: maxPrice ? parseInt(maxPrice, 10) : undefined,
@@ -39,6 +41,10 @@ export function parseFilters(params: URLSearchParams): FilterState {
  */
 export function serializeFilters(filters: FilterState): string {
   const params = new URLSearchParams();
+
+  if (filters.search) {
+    params.set('search', filters.search);
+  }
 
   if (filters.location) {
     params.set('location', filters.location);
@@ -89,8 +95,11 @@ export function applyFilters<T extends {
 }>(query: T, filters: FilterState): T {
   let updatedQuery = query;
 
+  if (filters.search) {
+    updatedQuery = updatedQuery.ilike('title', `%${filters.search}%`);
+  }
+
   if (filters.location) {
-    // Search in both title and address
     updatedQuery = updatedQuery.ilike('address', `%${filters.location}%`);
   }
 

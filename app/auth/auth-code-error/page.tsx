@@ -6,7 +6,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { AlertCircle, ArrowLeft } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+import { useSearchParams } from "next/navigation"
+
 export default function AuthCodeErrorPage() {
+  const searchParams = useSearchParams()
+  const message = searchParams.get('message') || 'An unexpected error occurred during authentication.'
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
       <Card className="w-full max-w-md shadow-lg border-destructive/20">
@@ -21,12 +26,11 @@ export default function AuthCodeErrorPage() {
         </CardHeader>
         <CardContent className="space-y-4 text-center">
           <p className="text-sm text-muted-foreground">
-            This could be due to an expired session, invalid configuration, or an issue with the authentication provider.
+            There was an issue with the authentication provider or the communication between Supabase and the provider.
           </p>
-          <div className="rounded-md bg-muted p-3 text-left text-xs font-mono">
-            <p>Error: exchangeCodeForSession failed</p>
-            <p>Check: REDIRECT_URI matches Supabase settings</p>
-            <p>Check: SUPABASE_ANON_KEY is valid</p>
+          <div className="rounded-md bg-muted p-3 text-left text-xs font-mono break-all">
+            <p className="font-bold mb-1">Error Message:</p>
+            <p>{message}</p>
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-2">

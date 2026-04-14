@@ -6,12 +6,15 @@ import { Input } from '@/components/ui/input'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useSocialAuth } from '@/hooks/use-social-auth'
 
+import { useFilters } from '@/hooks/use-filters'
+
 /**
  * Header component for dashboards.
  * Refined for Luxe aesthetic.
  */
 export function DashboardHeader() {
   const { user } = useSocialAuth()
+  const { filters, setFilters, submitFilters } = useFilters()
   
   const initials = user?.email?.split('@')[0].substring(0, 2).toUpperCase() || 'AR'
   const name = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User'
@@ -23,9 +26,12 @@ export function DashboardHeader() {
         <Search data-icon="inline-start" className="absolute left-4 top-3.5 size-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
         <Input
           type="search"
-          placeholder="Search listings, inquiries..."
+          placeholder="Search by property name, features..."
           className="w-full bg-card border pl-11 h-11 rounded-xl shadow-sm focus-visible:ring-primary/20"
           aria-label="search"
+          value={filters.search || ''}
+          onChange={(e) => setFilters({ search: e.target.value })}
+          onKeyDown={(e) => e.key === 'Enter' && submitFilters()}
         />
       </div>
       

@@ -43,14 +43,19 @@ describe('useSocialAuth Hook', () => {
         expect(result.current.isLoading).toBe(false);
     });
 
-    it('should redirect to agent dashboard on signIn (Demo Mode Bypass)', async () => {
+    it('should call signInWithOAuth with correct parameters', async () => {
         const { result } = renderHook(() => useSocialAuth());
         
         await act(async () => {
-            await result.current.signIn('google' as any);
+            await result.current.signIn('github' as any);
         });
 
-        expect(mockRouter.push).toHaveBeenCalledWith('/agent/dashboard');
+        expect(mockSupabase.auth.signInWithOAuth).toHaveBeenCalledWith({
+            provider: 'github',
+            options: {
+                redirectTo: expect.stringContaining('/auth/callback'),
+            },
+        });
     });
 
     it('should call signOut and redirect to home', async () => {

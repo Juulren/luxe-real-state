@@ -17,6 +17,7 @@ export default function TestAuthPage() {
             provider,
             options: {
                 redirectTo: `${window.location.origin}/auth/callback`,
+                scopes: provider === 'github' ? 'read:user user:email' : undefined,
             },
         });
 

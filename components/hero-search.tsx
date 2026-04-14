@@ -22,10 +22,10 @@ export function HeroSearch() {
           <Search className='absolute left-4 top-3.5 h-5 w-5 text-nordic-muted transition-colors group-focus-within:text-mosque' />
           <Input
             type='text'
-            placeholder='Search by city, neighborhood, or address...'
+            placeholder='Search by property name, features...'
             className='h-12 pl-12 border-none shadow-none focus-visible:ring-0 text-lg font-light placeholder:text-nordic-muted/40 bg-transparent text-nordic-dark dark:text-white'
-            value={filters.location || ''}
-            onChange={(e) => setFilters({ location: e.target.value })}
+            value={filters.search || ''}
+            onChange={(e) => setFilters({ search: e.target.value })}
             onKeyDown={(e) => e.key === 'Enter' && submitFilters('/properties')}
           />
         </div>

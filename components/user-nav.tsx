@@ -27,25 +27,22 @@ export function UserNav() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button 
-          className="relative size-10 rounded-full p-0 border hover:ring-2 hover:ring-primary/20 transition-all overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary" 
-        >
-          <Avatar className="size-10">
-            <AvatarImage src={user?.user_metadata?.avatar_url} alt={name} className="object-cover" />
-            <AvatarFallback className="bg-primary text-primary-foreground font-bold text-xs">{initials}</AvatarFallback>
-          </Avatar>
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-64 border shadow-soft rounded-2xl p-2" align="end">
-        <DropdownMenuLabel className="font-normal p-4">
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-bold">{name}</p>
-            <p className="text-xs font-light text-muted-foreground truncate">
-              {user?.email}
-            </p>
-          </div>
-        </DropdownMenuLabel>
+      <DropdownMenuTrigger className="relative size-10 rounded-full p-0 border hover:ring-2 hover:ring-primary/20 transition-all overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+        <Avatar className="size-10">
+          <AvatarImage src={user?.user_metadata?.avatar_url} alt={name} className="object-cover" />
+          <AvatarFallback className="bg-primary text-primary-foreground font-bold text-xs">{initials}</AvatarFallback>
+        </Avatar>
+      </DropdownMenuTrigger>      <DropdownMenuContent className="w-64 border shadow-soft rounded-2xl p-2" align="end">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="font-normal p-4">
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-bold">{name}</p>
+              <p className="text-xs font-light text-muted-foreground truncate">
+                {user?.email}
+              </p>
+            </div>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup className="py-2">
           <Link 

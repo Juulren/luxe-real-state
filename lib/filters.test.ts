@@ -2,6 +2,7 @@ import { parseFilters, serializeFilters, applyFilters, FilterState } from './fil
 
 describe('Filter State Schema & URL Sync Logic', () => {
   const defaultFilters: FilterState = {
+    search: '',
     location: '',
     minPrice: undefined,
     maxPrice: undefined,
@@ -14,6 +15,14 @@ describe('Filter State Schema & URL Sync Logic', () => {
     it('should parse empty search params into default filters', () => {
       const params = new URLSearchParams('');
       expect(parseFilters(params)).toEqual(defaultFilters);
+    });
+
+    it('should parse search query', () => {
+      const params = new URLSearchParams('search=Modern+Villa');
+      expect(parseFilters(params)).toEqual({
+        ...defaultFilters,
+        search: 'Modern Villa',
+      });
     });
 
     it('should parse location', () => {
@@ -54,6 +63,11 @@ describe('Filter State Schema & URL Sync Logic', () => {
   describe('serializeFilters', () => {
     it('should serialize empty filters to empty string', () => {
       expect(serializeFilters(defaultFilters)).toBe('');
+    });
+
+    it('should serialize search query', () => {
+      const filters = { ...defaultFilters, search: 'Modern Villa' };
+      expect(serializeFilters(filters)).toBe('search=Modern+Villa');
     });
 
     it('should serialize location', () => {
@@ -97,6 +111,11 @@ describe('Filter State Schema & URL Sync Logic', () => {
       expect(mockQuery.lte).not.toHaveBeenCalled();
       expect(mockQuery.eq).not.toHaveBeenCalled();
       expect(mockQuery.in).not.toHaveBeenCalled();
+    });
+
+    it('should apply search filter', () => {
+      applyFilters(mockQuery, { ...defaultFilters, search: 'Modern Villa' });
+      expect(mockQuery.ilike).toHaveBeenCalledWith('title', '%Modern Villa%');
     });
 
     it('should apply location filter', () => {

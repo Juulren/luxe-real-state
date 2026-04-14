@@ -17,12 +17,12 @@ describe('SocialLoginButtons', () => {
     })
   })
 
-  it('renders all social login buttons', () => {
+  it('renders only github login button', () => {
     render(<SocialLoginButtons />)
-    expect(screen.getByText(/continue with google/i)).toBeInTheDocument()
+    expect(screen.queryByText(/continue with google/i)).not.toBeInTheDocument()
     expect(screen.getByText(/continue with github/i)).toBeInTheDocument()
-    expect(screen.getByText(/continue with linkedin/i)).toBeInTheDocument()
-    expect(screen.getByText(/continue with facebook/i)).toBeInTheDocument()
+    expect(screen.queryByText(/continue with linkedin/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/continue with facebook/i)).not.toBeInTheDocument()
   })
 
   it('calls signIn with correct provider when clicked', () => {
@@ -35,7 +35,7 @@ describe('SocialLoginButtons', () => {
   it('disables buttons when loading', () => {
     (useSocialAuth as jest.Mock).mockReturnValue({
       signIn: mockSignIn,
-      loading: 'google',
+      loading: 'github',
     })
     render(<SocialLoginButtons />)
     const buttons = screen.getAllByRole('button')

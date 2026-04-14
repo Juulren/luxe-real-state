@@ -36,6 +36,7 @@ describe('useFilters Hook', () => {
   it('should initialize with default filters when no search params', () => {
     const { result } = renderHook(() => useFilters());
     expect(result.current.filters).toEqual({
+      search: '',
       location: '',
       minPrice: undefined,
       maxPrice: undefined,
@@ -46,8 +47,9 @@ describe('useFilters Hook', () => {
   });
 
   it('should initialize with filters from URL', () => {
-    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('location=London&minPrice=100000'));
+    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('search=Villa&location=London&minPrice=100000'));
     const { result } = renderHook(() => useFilters());
+    expect(result.current.filters.search).toBe('Villa');
     expect(result.current.filters.location).toBe('London');
     expect(result.current.filters.minPrice).toBe(100000);
   });
@@ -61,6 +63,25 @@ describe('useFilters Hook', () => {
 
     expect(result.current.filters.minPrice).toBe(200000);
     expect(mockRouter.replace).toHaveBeenCalledWith('/test?minPrice=200000', { scroll: false });
+  });
+
+  it('should debounce search updates', () => {
+    const { result } = renderHook(() => useFilters());
+    
+    act(() => {
+      result.current.setFilters({ search: 'Modern Villa' });
+    });
+
+    // Should update state immediately but NOT the URL
+    expect(result.current.filters.search).toBe('Modern Villa');
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+
+    // Fast-forward time
+    act(() => {
+      jest.advanceTimersByTime(500);
+    });
+
+    expect(mockRouter.replace).toHaveBeenCalledWith('/test?search=Modern+Villa', { scroll: false });
   });
 
   it('should debounce location updates', () => {
@@ -83,7 +104,7 @@ describe('useFilters Hook', () => {
   });
 
   it('should clear all filters', () => {
-    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('location=London&minPrice=100000'));
+    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('search=Villa&location=London&minPrice=100000'));
     const { result } = renderHook(() => useFilters());
     
     act(() => {
@@ -91,6 +112,7 @@ describe('useFilters Hook', () => {
     });
 
     expect(result.current.filters).toEqual({
+      search: '',
       location: '',
       minPrice: undefined,
       maxPrice: undefined,
@@ -113,13 +135,13 @@ describe('useFilters Hook', () => {
   });
 
   it('should navigate to target path when submitFilters is called', () => {
-    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('location=Berlin'));
+    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams('search=Villa&location=Berlin'));
     const { result } = renderHook(() => useFilters());
     
     act(() => {
       result.current.submitFilters('/properties');
     });
 
-    expect(mockRouter.push).toHaveBeenCalledWith('/properties?location=Berlin');
+    expect(mockRouter.push).toHaveBeenCalledWith('/properties?search=Villa&location=Berlin');
   });
 });

@@ -9,13 +9,14 @@ import { useFilters } from '@/hooks/use-filters';
 import { FiltersModal } from '@/components/filters-modal';
 import { fetchProperties } from '@/lib/user-actions';
 import { Skeleton } from '@/components/ui/skeleton';
-import { SearchX } from 'lucide-react';
+import { Search, SearchX } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 /**
  * Inner component that uses filters.
  */
 function PropertiesContent() {
-  const { filters } = useFilters();
+  const { filters, setFilters } = useFilters();
   const [properties, setProperties] = React.useState<Property[]>([]);
   const [loading, setLoading] = React.useState(true);
 
@@ -42,8 +43,20 @@ function PropertiesContent() {
             {loading ? 'Finding your perfect match...' : `${properties.length} exclusive listings found`}
           </p>
         </div>
-        <div className="bg-card p-1 rounded-2xl shadow-sm border flex items-center">
-          <FiltersModal />
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="relative group w-full sm:w-80">
+            <Search data-icon="inline-start" className="absolute left-4 top-3 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+            <Input
+              type="text"
+              placeholder="Search by name..."
+              value={filters.search || ''}
+              onChange={(e) => setFilters({ search: e.target.value })}
+              className="h-10 pl-10 pr-4 rounded-xl border-border bg-card shadow-sm focus-visible:ring-primary/20 font-light"
+            />
+          </div>
+          <div className="bg-card p-1 rounded-2xl shadow-sm border flex items-center shrink-0">
+            <FiltersModal />
+          </div>
         </div>
       </div>
       

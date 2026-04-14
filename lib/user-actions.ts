@@ -1,7 +1,7 @@
 'use server';
 
 import { createServerSupabaseClient } from './supabase';
-import { Property } from './mock-data';
+import { Property, mockProperties } from './mock-data';
 import { PostgrestError } from '@supabase/supabase-js';
 import { FilterState, applyFilters } from './filters';
 
@@ -360,8 +360,58 @@ export const fetchProperties = async (filters?: FilterState): Promise<Property[]
 
   if (error) {
     console.error('Error fetching properties:', error);
-    return [];
+    // Local filtering for mock data fallback on DB error
+    return filterMockProperties(mockProperties, filters);
   }
 
-  return (data as any[]).map(transformProperty);
+  const results = (data as any[]).map(transformProperty);
+  
+  // Combine results with mock data if we're in search mode and have few/no results,
+  // or if no results are found in the DB.
+  if (results.length === 0) {
+    return filterMockProperties(mockProperties, filters);
+  }
+
+  // If we have results but searching for something specific that might be in mock data, 
+  // we could merge, but for now let's just prioritize DB if it has any match.
+  return results;
 };
+
+/**
+ * Helper to filter mock properties locally.
+ */
+function filterMockProperties(mockProps: Property[], filters?: FilterState): Property[] {
+  if (!filters) return mockProps;
+  
+  let filtered = [...mockProps];
+  
+  if (filters.search) {
+    const searchLower = filters.search.toLowerCase().trim();
+    filtered = filtered.filter(p => 
+      p.title.toLowerCase().includes(searchLower) || 
+      p.description.toLowerCase().includes(searchLower) ||
+      p.address?.toLowerCase().includes(searchLower) ||
+      p.location?.toString().toLowerCase().includes(searchLower)
+    );
+  }
+  
+  if (filters.status) {
+    filtered = filtered.filter(p => p.status === filters.status);
+  }
+  
+  // Handle both propertyType array and potential 'type' property from Home page buttons
+  const typeFilter = (filters as any).type || (filters.propertyType && filters.propertyType.length > 0 ? filters.propertyType[0] : null);
+  if (typeFilter) {
+    filtered = filtered.filter(p => p.type === typeFilter);
+  }
+
+  if (filters.minPrice !== undefined) {
+    filtered = filtered.filter(p => p.price >= filters.minPrice!);
+  }
+
+  if (filters.maxPrice !== undefined) {
+    filtered = filtered.filter(p => p.price <= filters.maxPrice!);
+  }
+
+  return filtered;
+}

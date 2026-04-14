@@ -46,31 +46,21 @@ export function useSocialAuth() {
         setError(null);
 
         try {
-            // DEMO MODE: Instead of calling Supabase OAuth, 
-            // we simulate a login or use a demo account.
-            // For a "flawless" flow, we'll use a standard test account.
+            const { error } = await supabase.auth.signInWithOAuth({
+                provider,
+                options: {
+                    redirectTo: `${window.location.origin}/auth/callback`,
+                },
+            });
             
-            console.log(`Demo Mode: Bypassing ${provider} OAuth...`);
-            
-            // Note: In a real Supabase environment, we'd use signInWithPassword 
-            // with a hidden demo account, but for this "Instant" request, 
-            // we will redirect to the profile completion with a "Mock" flag 
-            // or simply sign in if an account exists.
-            
-            // To make it truly "Instant", we'll use the existing Supabase sign-in 
-            // but point it to a dedicated demo flow.
-            
-            // For now, let's keep the UI interactive but skip the real OAuth popup
-            // and go straight to the app as an Admin.
-            
-            router.push('/agent/dashboard'); 
+            if (error) throw error;
             
         } catch (err: any) {
             setError(err.message || 'An unexpected error occurred during sign in');
         } finally {
             setLoading(null);
         }
-    }, [router]);
+    }, [supabase]);
 
     const signOut = useCallback(async () => {
         try {

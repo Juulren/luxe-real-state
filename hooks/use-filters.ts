@@ -37,14 +37,11 @@ export function useFilters() {
       const newFilters = { ...prev, ...updates };
       
       // Side effect: Update URL (debounced if needed)
-      // We do this outside the setState return to keep it relatively clean,
-      // though doing it here is still slightly impure. 
-      // But since we need the computed newFilters, this is a common pattern in hooks.
       if (debounceTimer.current) {
         clearTimeout(debounceTimer.current);
       }
 
-      if (updates.location !== undefined) {
+      if (updates.location !== undefined || updates.search !== undefined) {
         debounceTimer.current = setTimeout(() => {
           updateUrl(newFilters);
         }, 500);
@@ -58,6 +55,7 @@ export function useFilters() {
 
   const clearFilters = useCallback(() => {
     const defaultFilters: FilterState = {
+      search: '',
       location: '',
       minPrice: undefined,
       maxPrice: undefined,
